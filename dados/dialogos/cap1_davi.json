@@ -5,13 +5,13 @@
 		},
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		},
 		"DAVI": {
 			"nome": "Davi",
 			"cor": "#a8c8ff",
-			"retrato": "res://assets/retratos/davi_base.jpeg"
+			"retrato": "res://assets/retratos/davi_base.png"
 		}
 	},
 	"nos": {
@@ -23,6 +23,7 @@
 		},
 		"d1": {
 			"quem": "DAVI",
+			"retrato": "davi_preocupado",
 			"texto": "Eu queria ter dito não. Eu sempre acho que vou ser o chato.",
 			"proximo": "b1"
 		},
@@ -33,6 +34,7 @@
 		},
 		"d2": {
 			"quem": "DAVI",
+			"retrato": "davi_preocupado",
 			"texto": "É que se eu discordo, as pessoas se afastam. Foi assim no colégio.",
 			"proximo": "escolha"
 		},
@@ -64,21 +66,25 @@
 		},
 		"r1": {
 			"quem": "DAVI",
+			"retrato": "davi_serio",
 			"texto": "(respira) A gente não devia ter chamado ela. Pronto. Falei.",
 			"proximo": "junto"
 		},
 		"r2": {
 			"quem": "DAVI",
+			"retrato": "davi_preocupado",
 			"texto": "(fecha o caderno) Claro. Desculpa.",
 			"proximo": "junto"
 		},
 		"r3": {
 			"quem": "DAVI",
+			"retrato": "davi_preocupado",
 			"texto": "(baixa os olhos) Você também não disse.",
 			"proximo": "junto"
 		},
 		"junto": {
 			"quem": "DAVI",
+			"retrato": "davi_sorrindo",
 			"texto": "(abrindo o caderno) Se tiver código nessas portas, deixa comigo.",
 			"efeitos": {
 				"flag": "seguindo:davi"

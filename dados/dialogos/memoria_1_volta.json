@@ -2,12 +2,12 @@
 	"personagens": {
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		},
 		"RAIMUNDO": {
 			"nome": "Rádio",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		}
 	},
@@ -20,12 +20,14 @@
 		},
 		"b2": {
 			"quem": "BIA",
+			"retrato": "bia_assustada",
 			"tipo": "pensamento",
 			"texto": "O que foi isso? Eu estava… dentro dela.",
 			"proximo": "r1"
 		},
 		"r1": {
 			"quem": "RAIMUNDO",
+			"retrato": "zelador_serio",
 			"texto": "(rádio, baixo) Viu, né? As coisas dela guardam aquela noite. Encosta nelas e você vê o que ela viveu. É assim que ela conta.",
 			"efeitos": {
 				"flag": "viu_memoria_1"

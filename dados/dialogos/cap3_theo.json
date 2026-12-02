@@ -5,27 +5,27 @@
 		},
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		},
 		"THEO": {
 			"nome": "Théo",
 			"cor": "#ffd0a8",
-			"retrato": "res://assets/retratos/theo_base.jpeg"
+			"retrato": "res://assets/retratos/theo_base.png"
 		},
 		"YASMIN": {
 			"nome": "Yasmin",
 			"cor": "#ffb8d8",
-			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+			"retrato": "res://assets/retratos/yasmin_base.png"
 		},
 		"DAVI": {
 			"nome": "Davi",
 			"cor": "#a8c8ff",
-			"retrato": "res://assets/retratos/davi_base.jpeg"
+			"retrato": "res://assets/retratos/davi_base.png"
 		},
 		"MARINA": {
 			"nome": "Marina",
-			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.png",
 			"cor": "#ffe6a8"
 		},
 		"LOIRA": {
@@ -38,12 +38,12 @@
 		},
 		"RAIMUNDO": {
 			"nome": "Rádio",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		},
 		"RAIMUNDO2": {
 			"nome": "Seu Raimundo",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		},
 		"S1": {
@@ -93,6 +93,7 @@
 		},
 		"n6": {
 			"quem": "THEO",
+			"retrato": "theo_triste",
 			"texto": "(para a tela, baixo) Eu ri. Eu achei que era só uma história. Desculpa, Marina.",
 			"proximo": "n7"
 		},
@@ -104,6 +105,7 @@
 		},
 		"n8": {
 			"quem": "THEO",
+			"retrato": "theo_triste",
 			"texto": "\"Loirinha do pacote.\" \"Algodãozinho.\" Eu falava assim do Caio. Era engraçado.",
 			"proximo": "n9"
 		},
@@ -114,11 +116,13 @@
 		},
 		"n10": {
 			"quem": "THEO",
+			"retrato": "theo_triste",
 			"texto": "Um menino do colégio. Eu dei um apelido pra ele e pegou. Durou anos. Ele ria junto.",
 			"proximo": "n11"
 		},
 		"n11": {
 			"quem": "THEO",
+			"retrato": "theo_triste",
 			"texto": "Será que ele ria porque achava engraçado, ou porque não tinha outro jeito?",
 			"proximo": "escolha"
 		},
@@ -156,11 +160,13 @@
 		},
 		"a2": {
 			"quem": "THEO",
+			"retrato": "theo_brincalhao",
 			"texto": "Pronto. Agora eu tenho que sobreviver, senão vai parecer mensagem de despedida, visse?",
 			"proximo": "junto"
 		},
 		"b1": {
 			"quem": "THEO",
+			"retrato": "theo_alivio",
 			"texto": "É... É, né? Já é alguma coisa.",
 			"proximo": "b2"
 		},
@@ -172,6 +178,7 @@
 		},
 		"c1": {
 			"quem": "THEO",
+			"retrato": "theo_brincalhao",
 			"texto": "(com um sorriso de máscara) Sim, senhora. Foco.",
 			"proximo": "junto"
 		},

@@ -26,7 +26,7 @@ func interagir() -> void:
 		nos["inicio"] = {"quem": "BIA", "tipo": "pensamento", "texto": texto, "proximo": "pergunta"}
 		comeco = "inicio"
 	Dialogo.iniciar_dados({
-		"personagens": {"BIA": {"nome": "Bia", "retrato": "res://assets/retratos/bia_base.jpeg", "cor": "#e8dcff"}},
+		"personagens": {"BIA": {"nome": "Bia", "retrato": "res://assets/retratos/bia_base.png", "cor": "#e8dcff"}},
 		"nos": nos,
 	}, comeco, "ponto seguro")
 	Dialogo.escolheu.connect(_ao_escolher, CONNECT_ONE_SHOT)

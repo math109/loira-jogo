@@ -5,27 +5,27 @@
 		},
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		},
 		"THEO": {
 			"nome": "Théo",
 			"cor": "#ffd0a8",
-			"retrato": "res://assets/retratos/theo_base.jpeg"
+			"retrato": "res://assets/retratos/theo_base.png"
 		},
 		"YASMIN": {
 			"nome": "Yasmin",
 			"cor": "#ffb8d8",
-			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+			"retrato": "res://assets/retratos/yasmin_base.png"
 		},
 		"DAVI": {
 			"nome": "Davi",
 			"cor": "#a8c8ff",
-			"retrato": "res://assets/retratos/davi_base.jpeg"
+			"retrato": "res://assets/retratos/davi_base.png"
 		},
 		"MARINA": {
 			"nome": "Marina",
-			"retrato": "res://assets/retratos/marina_viva_base.jpeg",
+			"retrato": "res://assets/retratos/marina_viva_base.png",
 			"cor": "#ffe6a8"
 		},
 		"LOIRA": {
@@ -38,12 +38,12 @@
 		},
 		"RAIMUNDO": {
 			"nome": "Rádio",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		},
 		"RAIMUNDO2": {
 			"nome": "Seu Raimundo",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		},
 		"S1": {

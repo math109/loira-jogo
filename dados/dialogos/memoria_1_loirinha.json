@@ -2,7 +2,7 @@
 	"personagens": {
 		"MARINA": {
 			"nome": "Marina",
-			"retrato": "res://assets/retratos/marina_viva_base.jpeg",
+			"retrato": "res://assets/retratos/marina_viva_base.png",
 			"cor": "#ffe6a8"
 		}
 	},
@@ -15,12 +15,14 @@
 		},
 		"m1": {
 			"quem": "MARINA",
+			"retrato": "marina_viva_triste",
 			"tipo": "pensamento",
 			"texto": "Atrás de mim, um grupo se afasta rindo. Não olha. Finge que não viu.",
 			"proximo": "m2"
 		},
 		"m2": {
 			"quem": "MARINA",
+			"retrato": "marina_viva_triste",
 			"texto": "…",
 			"efeitos": {
 				"fragmento": "F03"

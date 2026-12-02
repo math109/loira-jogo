@@ -88,7 +88,7 @@ func _fala(quem: String, texto: String) -> void:
 	Dialogo.iniciar_dados({
 		"personagens": {
 			"NARRADOR": {"nome": ""},
-			"MARINA": {"nome": "Marina", "retrato": "res://assets/retratos/marina_viva_base.jpeg", "cor": "#ffe6a8"},
+			"MARINA": {"nome": "Marina", "retrato": "res://assets/retratos/marina_viva_base.png", "cor": "#ffe6a8"},
 			"VOZ": {"nome": "Rádio", "cor": "#9a9a9a"},
 		},
 		"nos": {"inicio": no},

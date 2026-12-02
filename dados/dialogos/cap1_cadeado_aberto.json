@@ -2,18 +2,19 @@
 	"personagens": {
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		},
 		"RAIMUNDO": {
 			"nome": "Rádio",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		}
 	},
 	"nos": {
 		"inicio": {
 			"quem": "BIA",
+			"retrato": "bia_relaxada",
 			"tipo": "pensamento",
 			"texto": "Abriu! Zero, oito, cinco, nove... alguém deixou essa senha aqui de propósito.",
 			"proximo": "r1"

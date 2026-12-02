@@ -17,6 +17,12 @@ const CENA_FINAL := "res://cenas/finais/final.tscn"
 
 const LETRAS_POR_SEGUNDO := 45.0
 
+## Na fala o retrato é grande, na frente da cena; no pensamento, pequeno na caixa.
+const RETRATO_FALA := Rect2(12, 70, 200, 200)
+const RETRATO_PENSAMENTO := Rect2(20, 278, 48, 48)
+const ENTRADA := 0.18
+const PASTA_RETRATOS := "res://assets/retratos/"
+
 var ativo := false
 var _grafo := {}            # { id_do_no: {dados do nó} }
 var _personagens := {}      # { "BIA": {nome, retrato, cor} }
@@ -24,6 +30,7 @@ var _no_atual := {}
 var _digitando := false
 var _letras := 0.0
 var _esperando_escolha := false
+var _quem_anterior := ""
 
 @onready var painel: Control = $Painel
 @onready var retrato: TextureRect = $Painel/Retrato
@@ -62,9 +69,9 @@ func iniciar_dados(dados: Dictionary, no_inicial := "inicio", origem := "diálog
 ## Atalho: um pensamento curto da Bia, de um nó só (usado ao inspecionar objetos).
 ## Numa memória de 1998, quem pensa é a Marina.
 func pensar(texto_do_pensamento: String) -> void:
-	var quem := {"nome": "Bia", "retrato": "res://assets/retratos/bia_base.jpeg", "cor": "#e8dcff"}
+	var quem := {"nome": "Bia", "retrato": "res://assets/retratos/bia_base.png", "cor": "#e8dcff"}
 	if Memoria.ativa:
-		quem = {"nome": "Marina", "retrato": "res://assets/retratos/marina_viva_base.jpeg", "cor": "#ffe6a8"}
+		quem = {"nome": "Marina", "retrato": "res://assets/retratos/marina_viva_base.png", "cor": "#ffe6a8"}
 	iniciar_dados({
 		"personagens": {"EU": quem},
 		"nos": {"inicio": {"quem": "EU", "tipo": "pensamento", "texto": texto_do_pensamento, "proximo": "fim"}},
@@ -119,11 +126,13 @@ func _mostrar(no: Dictionary) -> void:
 	texto.text = ("[i][color=#aab0c8]%s[/color][/i]" % t) if pensamento else t
 
 	# Retrato: aparece se o personagem tiver um. No pensamento, fica mais escuro.
-	var caminho_retrato: String = p.get("retrato", "")
+	var caminho_retrato := _caminho_do_retrato(no, p)
 	retrato.visible = caminho_retrato != ""
 	if retrato.visible:
 		retrato.texture = load(caminho_retrato)
 		retrato.material.set_shader_parameter("escurecer", 0.6 if pensamento else 0.0)
+		_colocar_retrato(RETRATO_PENSAMENTO if pensamento else RETRATO_FALA, quem)
+	_quem_anterior = quem if retrato.visible else ""
 
 	# Efeito máquina de escrever: começa sem nenhuma letra visível.
 	texto.visible_characters = 0
@@ -131,6 +140,40 @@ func _mostrar(no: Dictionary) -> void:
 	_digitando = true
 	seta.hide()
 	_limpar_opcoes()
+
+
+## A fala pode ter um "retrato" próprio (a expressão); sem isso vale o do personagem.
+## Aceita nome com ou sem extensão, e procura .png antes de .jpeg.
+func _caminho_do_retrato(no: Dictionary, p: Dictionary) -> String:
+	var bruto: String = no.get("retrato", p.get("retrato", ""))
+	if bruto == "":
+		return ""
+	if not bruto.begins_with("res://"):
+		bruto = PASTA_RETRATOS + bruto
+	if ResourceLoader.exists(bruto):
+		return bruto
+	for extensao: String in [".png", ".jpeg", ".jpg", ".webp"]:
+		var tentativa: String = bruto.get_basename() + extensao
+		if ResourceLoader.exists(tentativa):
+			return tentativa
+	push_warning("Retrato não encontrado: " + bruto)
+	return ""
+
+
+## Posiciona o retrato. Ao trocar de personagem, ele entra subindo.
+func _colocar_retrato(area: Rect2, quem: String) -> void:
+	retrato.size = area.size
+	if quem == _quem_anterior or get_tree().paused:
+		retrato.position = area.position
+		retrato.modulate.a = 1.0
+		return
+	retrato.position = area.position + Vector2(0, 10)
+	retrato.modulate.a = 0.0
+	var entrada := create_tween().set_parallel()
+	entrada.tween_property(retrato, "modulate:a", 1.0, ENTRADA)
+	var subida := entrada.tween_property(retrato, "position", area.position, ENTRADA)
+	subida.set_trans(Tween.TRANS_SINE)
+	subida.set_ease(Tween.EASE_OUT)
 
 
 func _process(delta: float) -> void:
@@ -239,6 +282,7 @@ func _limpar_opcoes() -> void:
 func _fechar() -> void:
 	ativo = false
 	_esperando_escolha = false
+	_quem_anterior = ""
 	_limpar_opcoes()
 	painel.hide()
 	terminou.emit()

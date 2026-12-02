@@ -2,7 +2,7 @@
 	"personagens": {
 		"MARINA": {
 			"nome": "Marina",
-			"retrato": "res://assets/retratos/marina_viva_base.jpeg",
+			"retrato": "res://assets/retratos/marina_viva_base.png",
 			"cor": "#ffe6a8"
 		}
 	},

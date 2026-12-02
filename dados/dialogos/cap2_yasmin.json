@@ -5,22 +5,22 @@
 		},
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		},
 		"YASMIN": {
 			"nome": "Yasmin",
 			"cor": "#ffb8d8",
-			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+			"retrato": "res://assets/retratos/yasmin_base.png"
 		},
 		"DAVI": {
 			"nome": "Davi",
 			"cor": "#a8c8ff",
-			"retrato": "res://assets/retratos/davi_base.jpeg"
+			"retrato": "res://assets/retratos/davi_base.png"
 		},
 		"MARINA": {
 			"nome": "Marina",
-			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.png",
 			"cor": "#ffe6a8"
 		},
 		"LOIRA": {
@@ -29,7 +29,7 @@
 		},
 		"RAIMUNDO": {
 			"nome": "Rádio",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		},
 		"S1": {
@@ -63,6 +63,7 @@
 		},
 		"y2": {
 			"quem": "YASMIN",
+			"retrato": "yasmin_ironica",
 			"texto": "(rindo sem graça) Só que agora ela quer fazer o mesmo comigo, né? Genial.",
 			"proximo": "b0"
 		},
@@ -73,6 +74,7 @@
 		},
 		"y3": {
 			"quem": "YASMIN",
+			"retrato": "yasmin_ironica",
 			"texto": "Três anos, Bia. Cabelo, sotaque, bolsa. Ninguém nunca fez nada.",
 			"proximo": "escolha"
 		},
@@ -104,6 +106,7 @@
 		},
 		"a1": {
 			"quem": "BIA",
+			"retrato": "bia_chorando",
 			"texto": "Uma menina da minha sala, a Júlia. Fizeram um grupo só pra rir dela. Eu li tudo e não falei nada. Me desculpa.",
 			"proximo": "a2"
 		},
@@ -125,11 +128,13 @@
 		},
 		"b2": {
 			"quem": "YASMIN",
+			"retrato": "yasmin_alivio",
 			"texto": "...Tá. Valeu.",
 			"proximo": "bilhete"
 		},
 		"c1": {
 			"quem": "YASMIN",
+			"retrato": "yasmin_ironica",
 			"texto": "(o rosto fecha) É. Nunca tem.",
 			"proximo": "c2"
 		},
@@ -150,6 +155,7 @@
 		},
 		"pede": {
 			"quem": "YASMIN",
+			"retrato": "yasmin_medo",
 			"texto": "Eu não sei fazer isso sozinha. Pode ficar comigo?",
 			"proximo": "posso"
 		},

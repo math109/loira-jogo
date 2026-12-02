@@ -75,8 +75,8 @@ func _montar_dialogo(falas: Array) -> Dictionary:
 	return {
 		"personagens": {
 			"NARRADOR": {"nome": ""},
-			"BIA": {"nome": "Bia", "retrato": "res://assets/retratos/bia_base.jpeg", "cor": "#e8dcff"},
-			"MARINA": {"nome": "Marina", "retrato": "res://assets/retratos/marina_viva_base.jpeg" if qual == "bom" else "res://assets/retratos/marina_loira_fantasma_base.jpeg", "cor": "#ffe6a8"},
+			"BIA": {"nome": "Bia", "retrato": "res://assets/retratos/bia_base.png", "cor": "#e8dcff"},
+			"MARINA": {"nome": "Marina", "retrato": "res://assets/retratos/marina_viva_base.png" if qual == "bom" else "res://assets/retratos/marina_loira_fantasma_base.png", "cor": "#ffe6a8"},
 			"DAVI": {"nome": "Davi", "cor": "#a8c8ff"},
 		},
 		"nos": nos,

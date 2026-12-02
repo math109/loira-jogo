@@ -2,12 +2,12 @@
 	"personagens": {
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		},
 		"RAIMUNDO": {
 			"nome": "Rádio",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		},
 		"VETERANO": {
@@ -21,12 +21,12 @@
 		"THEO": {
 			"nome": "Théo",
 			"cor": "#ffd08a",
-			"retrato": "res://assets/retratos/theo_base.jpeg"
+			"retrato": "res://assets/retratos/theo_base.png"
 		},
 		"YASMIN": {
 			"nome": "Yasmin",
 			"cor": "#9ad8ff",
-			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+			"retrato": "res://assets/retratos/yasmin_base.png"
 		},
 		"NARRADOR": {
 			"nome": ""
@@ -34,7 +34,7 @@
 		"DAVI": {
 			"nome": "Davi",
 			"cor": "#a8c8ff",
-			"retrato": "res://assets/retratos/davi_base.jpeg"
+			"retrato": "res://assets/retratos/davi_base.png"
 		}
 	},
 	"nos": {
@@ -50,11 +50,13 @@
 		},
 		"theo": {
 			"quem": "THEO",
+			"retrato": "theo_brincalhao",
 			"texto": "Eu topo. Se der certo, vou ter a melhor história do semestre.",
 			"proximo": "yasmin"
 		},
 		"yasmin": {
 			"quem": "YASMIN",
+			"retrato": "yasmin_ironica",
 			"texto": "Isso é uma péssima ideia, Théo.",
 			"proximo": "v3"
 		},
@@ -99,6 +101,7 @@
 		},
 		"r_embora2": {
 			"quem": "YASMIN",
+			"retrato": "yasmin_alivio",
 			"texto": "(baixinho) Valeu por tentar.",
 			"proximo": "saida1"
 		},

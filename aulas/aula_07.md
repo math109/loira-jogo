@@ -11,7 +11,7 @@ também cifrada com a chave 3: **"CHUR RLWR FLQFR QRYH"** = "ZERO OITO CINCO NOV
 |---|---|
 | Comp 9 — aritmética modular: Cifra de César (mod 26) | `scripts/puzzles/cifra.gd` |
 | Comp 9 — aritmética modular: discos do cadeado (depois do 9 vem o 0, mod 10) | `scripts/puzzles/tela_cadeado.gd` |
-| Puzzle "cada um numa tela própria" (PLANO.md, etapa 7) | `scripts/puzzles/tela_puzzle.gd` |
+| Puzzle "cada um numa tela própria" | `scripts/puzzles/tela_puzzle.gd` |
 
 **Arquivos novos:**
 `scripts/puzzles/cifra.gd`, `tela_puzzle.gd`, `tela_bilhete.gd`, `tela_cadeado.gd`,

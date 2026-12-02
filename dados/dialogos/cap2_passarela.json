@@ -5,22 +5,22 @@
 		},
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		},
 		"YASMIN": {
 			"nome": "Yasmin",
 			"cor": "#ffb8d8",
-			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+			"retrato": "res://assets/retratos/yasmin_base.png"
 		},
 		"DAVI": {
 			"nome": "Davi",
 			"cor": "#a8c8ff",
-			"retrato": "res://assets/retratos/davi_base.jpeg"
+			"retrato": "res://assets/retratos/davi_base.png"
 		},
 		"MARINA": {
 			"nome": "Marina",
-			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.png",
 			"cor": "#ffe6a8"
 		},
 		"LOIRA": {
@@ -29,7 +29,7 @@
 		},
 		"RAIMUNDO": {
 			"nome": "Rádio",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		},
 		"S1": {
@@ -73,6 +73,7 @@
 		},
 		"n3": {
 			"quem": "BIA",
+			"retrato": "bia_assustada",
 			"texto": "Não corre. Não corre. Ela ouve.",
 			"proximo": "n4",
 			"tipo": "pensamento"

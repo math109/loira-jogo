@@ -2,7 +2,7 @@
 	"personagens": {
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		}
 	},
@@ -26,6 +26,7 @@
 		},
 		"papel3": {
 			"quem": "BIA",
+			"retrato": "bia_assustada",
 			"texto": "\"Loirinha, cadê o tom?\"",
 			"efeitos": {
 				"flag": "viu_quadro_1998",

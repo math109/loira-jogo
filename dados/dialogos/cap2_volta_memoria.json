@@ -2,7 +2,7 @@
 	"personagens": {
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		}
 	},
@@ -15,6 +15,7 @@
 		},
 		"n1": {
 			"quem": "BIA",
+			"retrato": "bia_assustada",
 			"tipo": "pensamento",
 			"texto": "Tem mais alguém aqui. Na cabine de estudo, lá no fundo.",
 			"proximo": "fim"

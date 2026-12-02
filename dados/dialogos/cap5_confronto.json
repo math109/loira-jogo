@@ -2,38 +2,41 @@
 	"personagens": {
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		},
 		"MARINA": {
 			"nome": "Marina",
-			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.png",
 			"cor": "#ffe6a8"
 		},
 		"RAIMUNDO": {
 			"nome": "Seu Raimundo",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		},
 		"DAVI": {
 			"nome": "Davi",
 			"cor": "#a8c8ff",
-			"retrato": "res://assets/retratos/davi_base.jpeg"
+			"retrato": "res://assets/retratos/davi_base.png"
 		}
 	},
 	"nos": {
 		"inicio": {
 			"quem": "MARINA",
+			"retrato": "marina_loira_fantasma_sombria",
 			"texto": "...",
 			"proximo": "m1"
 		},
 		"m1": {
 			"quem": "MARINA",
+			"retrato": "marina_loira_fantasma_sombria",
 			"texto": "Eu chamei. Três vezes. Você também ouviu, não foi?",
 			"proximo": "escolha"
 		},
 		"escolha": {
 			"quem": "BIA",
+			"retrato": "bia_assustada",
 			"tipo": "escolha",
 			"id_escolha": "marina",
 			"texto": "O que eu digo para ela?",
@@ -83,11 +86,13 @@
 		},
 		"desc1": {
 			"quem": "BIA",
+			"retrato": "bia_chorando",
 			"texto": "Eu ouvi. Eu vi. E fiquei calada. Me desculpa, Marina.",
 			"proximo": "desc2"
 		},
 		"desc2": {
 			"quem": "BIA",
+			"retrato": "bia_chorando",
 			"texto": "(mais baixo) Eu vi. Eu sempre vi. Eu só... nunca falei.",
 			"proximo": "desc3"
 		},
@@ -113,6 +118,7 @@
 		},
 		"bil3": {
 			"quem": "MARINA",
+			"retrato": "marina_loira_fantasma_tranquila",
 			"texto": "(a voz embargada) Posso... sim. Pode.",
 			"efeitos": {
 				"final": true
@@ -121,11 +127,13 @@
 		},
 		"rec1": {
 			"quem": "BIA",
+			"retrato": "bia_raiva",
 			"texto": "Isso foi há 28 anos. Não é culpa minha.",
 			"proximo": "rec2"
 		},
 		"rec2": {
 			"quem": "BIA",
+			"retrato": "bia_assustada",
 			"tipo": "pensamento",
 			"texto": "O espelho embaça de uma vez. Eu recuo até a porta, sem conseguir olhar para ela.",
 			"efeitos": {
@@ -135,16 +143,19 @@
 		},
 		"gri1": {
 			"quem": "BIA",
+			"retrato": "bia_raiva",
 			"texto": "Some! Some daqui!",
 			"proximo": "gri2"
 		},
 		"gri2": {
 			"quem": "MARINA",
+			"retrato": "marina_loira_fantasma_sombria",
 			"texto": "Por que você riu?",
 			"proximo": "gri3"
 		},
 		"gri3": {
 			"quem": "BIA",
+			"retrato": "bia_assustada",
 			"tipo": "pensamento",
 			"texto": "O vidro racha de ponta a ponta. Ela avança até encostar no espelho.",
 			"efeitos": {

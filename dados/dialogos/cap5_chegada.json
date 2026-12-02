@@ -2,33 +2,35 @@
 	"personagens": {
 		"BIA": {
 			"nome": "Bia",
-			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"retrato": "res://assets/retratos/bia_base.png",
 			"cor": "#e8dcff"
 		},
 		"MARINA": {
 			"nome": "Marina",
-			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.png",
 			"cor": "#ffe6a8"
 		},
 		"RAIMUNDO": {
 			"nome": "Seu Raimundo",
-			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"retrato": "res://assets/retratos/zelador_base.png",
 			"cor": "#b8e0a8"
 		},
 		"DAVI": {
 			"nome": "Davi",
 			"cor": "#a8c8ff",
-			"retrato": "res://assets/retratos/davi_base.jpeg"
+			"retrato": "res://assets/retratos/davi_base.png"
 		}
 	},
 	"nos": {
 		"inicio": {
 			"quem": "RAIMUNDO",
+			"retrato": "zelador_serio",
 			"texto": "Faz vinte e oito anos que eu não subo essa escada.",
 			"proximo": "b1"
 		},
 		"b1": {
 			"quem": "BIA",
+			"retrato": "bia_assustada",
 			"tipo": "pensamento",
 			"texto": "Azulejos, uma lâmpada, o espelho trincado. E ela. Do outro lado do vidro.",
 			"proximo": "b2"
