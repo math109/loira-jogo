@@ -16,7 +16,7 @@ const SOM_NOTIFICACAO := preload("res://assets/audio/sfx/35_celular_notificacao.
 const SOM_MOVER := preload("res://assets/audio/sfx/30_menu_mover.wav")
 const SOM_CONFIRMAR := preload("res://assets/audio/sfx/31_menu_confirmar.wav")
 
-const ABAS := ["ITENS", "MSGS", "NOTAS"]
+const ABAS := ["ITENS", "MSGS", "NOTAS", "MURAL"]
 const COR_FUNDO := Color(0.05, 0.06, 0.09)
 const COR_BORDA := Color(0.17, 0.19, 0.29)
 const COR_DESTAQUE := Color(0.85, 0.82, 1.0)
@@ -37,6 +37,7 @@ var _desc_item: RichTextLabel
 var _texto_msgs: RichTextLabel
 var _texto_notas: RichTextLabel
 var _bateria: Label
+var _botao_mural: Button
 var _painel_hash: PanelContainer
 var _texto_hash: Label
 var _som: AudioStreamPlayer
@@ -115,6 +116,8 @@ func _mudar_aba(i: int) -> void:
 		2:
 			_atualizar_notas()
 			_botoes_aba[2].grab_focus()
+		3:
+			_botao_mural.grab_focus()
 
 
 # ─────────────────────────────────────────────────────────────
@@ -172,6 +175,12 @@ func _usar_selecionado() -> void:
 # ─────────────────────────────────────────────────────────────
 # ABAS MSGS E NOTAS
 # ─────────────────────────────────────────────────────────────
+## O mural abre numa tela própria (TelaMural); o celular fecha antes.
+func _abrir_mural() -> void:
+	fechar()
+	get_tree().current_scene.add_child(TelaMural.new())
+
+
 func receber_mensagem(conversa: String, autor: String, texto: String) -> void:
 	var alvo: Dictionary = {}
 	for c in conversas:
@@ -256,7 +265,7 @@ func _montar_tela() -> void:
 		var b := Button.new()
 		b.text = ABAS[i]
 		b.toggle_mode = true
-		b.custom_minimum_size = Vector2(64, 20)
+		b.custom_minimum_size = Vector2(47, 20)
 		b.add_theme_font_override("font", FONTE_PEQUENA)
 		b.add_theme_font_size_override("font_size", 8)
 		b.pressed.connect(_mudar_aba.bind(i))
@@ -288,6 +297,26 @@ func _montar_tela() -> void:
 	# Páginas MSGS e NOTAS: um texto com rolagem
 	_texto_msgs = _pagina_texto(corpo)
 	_texto_notas = _pagina_texto(corpo)
+
+	# Página MURAL (Aula 8): explica e abre o mural de pistas
+	var mural := Control.new()
+	mural.position = Vector2(14, 54)
+	mural.size = Vector2(200, 244)
+	corpo.add_child(mural)
+	_paginas.append(mural)
+	var explica := RichTextLabel.new()
+	explica.bbcode_enabled = true
+	explica.position = Vector2(2, 0)
+	explica.size = Vector2(198, 150)
+	explica.add_theme_font_size_override("normal_font_size", 16)
+	explica.text = "Cada memória vira um cartão. Ligue os cartões na ordem em que as coisas aconteceram."
+	mural.add_child(explica)
+	_botao_mural = Button.new()
+	_botao_mural.text = "Abrir o mural"
+	_botao_mural.position = Vector2(20, 160)
+	_botao_mural.size = Vector2(160, 30)
+	_botao_mural.pressed.connect(_abrir_mural)
+	mural.add_child(_botao_mural)
 
 	var dica := _label("TAB fechar  E usar  F3 hash", FONTE_PEQUENA, 8, Vector2(16, 302))
 	dica.modulate = Color(1, 1, 1, 0.5)

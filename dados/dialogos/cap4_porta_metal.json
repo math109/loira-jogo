@@ -1,0 +1,108 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"THEO": {
+			"nome": "Théo",
+			"cor": "#ffd0a8",
+			"retrato": "res://assets/retratos/theo_base.jpeg"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"TELA": {
+			"nome": "Tela verde",
+			"cor": "#7dff8a"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"RAIMUNDO2": {
+			"nome": "Seu Raimundo",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"EST": {
+			"nome": "Estudante",
+			"cor": "#9a9a9a"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"texto": "Bia atravessa a porta de metal e tranca por dentro. Silêncio. Do outro lado, três batidas.",
+			"proximo": "n1",
+			"tipo": "pensamento",
+			"efeitos": {
+				"flag": "passou_porta_metal"
+			}
+		},
+		"n1": {
+			"quem": "LOIRA",
+			"texto": "(do outro lado) Abre a porta.",
+			"proximo": "n2"
+		},
+		"n2": {
+			"quem": "NARRADOR",
+			"texto": "Mais três batidas, mais fracas. Bia está de costas contra a porta e não abre.",
+			"proximo": "n3",
+			"tipo": "pensamento"
+		},
+		"n3": {
+			"quem": "BIA",
+			"texto": "Eu sou o outro lado da porta.",
+			"proximo": "n4",
+			"tipo": "pensamento"
+		},
+		"n4": {
+			"quem": "NARRADOR",
+			"texto": "Os passos se afastam.",
+			"proximo": "n5",
+			"tipo": "pensamento"
+		},
+		"n5": {
+			"quem": "THEO",
+			"texto": "(sentando no chão) Se eu sair daqui, nunca mais faço piada com lenda, visse?",
+			"proximo": "n6"
+		},
+		"n6": {
+			"quem": "THEO",
+			"texto": "(um pouco depois) Piada que só um ri, não é piada.",
+			"proximo": "n7"
+		},
+		"n7": {
+			"quem": "NARRADOR",
+			"texto": "A porta dava para a guarita: vazia, com o rádio ligado e uma foto antiga na parede. Chiado. Três coisas aqui guardam a outra metade da história.",
+			"proximo": "fim",
+			"tipo": "pensamento"
+		}
+	}
+}

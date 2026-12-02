@@ -1,0 +1,77 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"THEO": {
+			"nome": "Théo",
+			"cor": "#ffd0a8",
+			"retrato": "res://assets/retratos/theo_base.jpeg"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"TELA": {
+			"nome": "Tela verde",
+			"cor": "#7dff8a"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"RAIMUNDO2": {
+			"nome": "Seu Raimundo",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"EST": {
+			"nome": "Estudante",
+			"cor": "#9a9a9a"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"texto": "Um corredor baixo e úmido, com pintura descascada e canos que pingam. A lanterna é a única luz quente.",
+			"proximo": "n1",
+			"tipo": "pensamento"
+		},
+		"n1": {
+			"quem": "NARRADOR",
+			"texto": "De algum lugar acima, uma voz de menina canta:",
+			"proximo": "n2",
+			"tipo": "pensamento"
+		},
+		"n2": {
+			"quem": "LOIRA",
+			"texto": "Uma vez eu chamei, duas vezes eu pedi, três vezes eu esperei... e ninguém, ninguém, ninguém.",
+			"proximo": "fim"
+		}
+	}
+}

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c3f7b47o50ho1"]
+
+[ext_resource type="Script" uid="uid://dbhi231ogyjd2" path="res://scripts/objetos/ponto_seguro.gd" id="1_cde7w"]
+[ext_resource type="Texture2D" uid="uid://cgkbrxn26g6id" path="res://assets/items/caderno_davi.png" id="2_lb88l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbdj7"]
+size = Vector2(28, 28)
+
+[node name="CadernoSalvar" type="Area2D" unique_id=983079922]
+script = ExtResource("1_cde7w")
+altura_do_aviso = 20.0
+
+[node name="Forma" type="CollisionShape2D" parent="." unique_id=741787075]
+shape = SubResource("RectangleShape2D_tbdj7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1374059490]
+scale = Vector2(2, 2)
+texture = ExtResource("2_lb88l")

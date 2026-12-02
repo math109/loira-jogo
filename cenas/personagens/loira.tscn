@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/loira/loira.gd" id="1_loira"]
+[ext_resource type="Texture2D" path="res://assets/personagens/loira.png" id="2_sprite"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/49_loira_arrasta.wav" id="3_arrasta"]
+
+[sub_resource type="RectangleShape2D" id="Shape_pes"]
+size = Vector2(12, 6)
+
+[node name="Loira" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_loira")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_sprite")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+
+[node name="Pes" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("Shape_pes")
+
+[node name="Som" type="AudioStreamPlayer2D" parent="."]
+max_distance = 500.0
+bus = &"SFX"
+
+[node name="Arrasto" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_arrasta")
+volume_db = -8.0
+max_distance = 300.0
+bus = &"SFX"

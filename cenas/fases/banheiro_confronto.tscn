@@ -1,0 +1,261 @@
+[gd_scene load_steps=33 format=3]
+
+[ext_resource type="Script" path="res://scripts/fases/fase.gd" id="1_fase"]
+[ext_resource type="Texture2D" path="res://assets/cenarios/banheiro_antigo_2026.png" id="2_fundo"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
+[ext_resource type="AudioStream" path="res://assets/audio/musica/03_tensao_camada_1.ogg" id="4_amb"]
+[ext_resource type="PackedScene" path="res://cenas/ui/hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
+[ext_resource type="Script" path="res://scripts/objetos/porta.gd" id="8_porta"]
+[ext_resource type="Script" path="res://scripts/fases/entrada.gd" id="9_entrada"]
+[ext_resource type="Script" path="res://scripts/fases/recorte.gd" id="10_recorte"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambiente/16_lampada_piscando.wav" id="s0"]
+[ext_resource type="Texture2D" path="res://assets/personagens/marina.png" id="20_marina"]
+[ext_resource type="Script" path="res://scripts/objetos/reflexo_marina.gd" id="21_reflexo"]
+[ext_resource type="Texture2D" path="res://assets/personagens/raimundo.png" id="30_raimundo"]
+[ext_resource type="Texture2D" path="res://assets/personagens/davi.png" id="31_davi"]
+[ext_resource type="Texture2D" path="res://assets/personagens/yasmin.png" id="32_yasmin"]
+[ext_resource type="Texture2D" path="res://assets/personagens/theo.png" id="33_theo"]
+
+[ext_resource type="Script" path="res://scripts/efeitos/particulas.gd" id="40_part"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/passosMolhados.mp3" id="snd_passos"]
+
+[sub_resource type="AtlasTexture" id="Reflexo"]
+atlas = ExtResource("20_marina")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="RectangleShape2D" id="S_Pessoa"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_ParedeTopo"]
+size = Vector2(640, 194)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_ParedeEsquerda"]
+size = Vector2(16, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_ParedeDireita"]
+size = Vector2(16, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_ParedeBaixoEsquerda"]
+size = Vector2(78, 94)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_ParedeBaixoDireita"]
+size = Vector2(506, 94)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_FundoDaPorta"]
+size = Vector2(56, 50)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Pias"]
+size = Vector2(157, 20)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Lixeira"]
+size = Vector2(27, 17)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Cabines"]
+size = Vector2(258, 53)
+
+[sub_resource type="RectangleShape2D" id="A_Espelho"]
+size = Vector2(150, 16)
+
+[sub_resource type="RectangleShape2D" id="A_Cabines"]
+size = Vector2(240, 14)
+
+[sub_resource type="RectangleShape2D" id="P_Saida"]
+size = Vector2(56, 14)
+
+[node name="BanheiroConfronto" type="Node2D"]
+script = ExtResource("1_fase")
+som_dos_passos = ExtResource("snd_passos")
+volume_dos_passos = -11.5
+dialogo_ao_entrar = "res://dados/dialogos/cap5_chegada.json"
+sem_seguidores = true
+
+[node name="Escuridao" type="CanvasModulate" parent="."]
+color = Color(0.2, 0.2, 0.28, 1)
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("2_fundo")
+centered = false
+
+[node name="Paredes" type="StaticBody2D" parent="."]
+
+[node name="ParedeTopo" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(320.0, 97.0)
+shape = SubResource("S_Paredes_ParedeTopo")
+
+[node name="ParedeEsquerda" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(8.0, 214.0)
+shape = SubResource("S_Paredes_ParedeEsquerda")
+
+[node name="ParedeDireita" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(632.0, 214.0)
+shape = SubResource("S_Paredes_ParedeDireita")
+
+[node name="ParedeBaixoEsquerda" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(39.0, 381.0)
+shape = SubResource("S_Paredes_ParedeBaixoEsquerda")
+
+[node name="ParedeBaixoDireita" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(387.0, 381.0)
+shape = SubResource("S_Paredes_ParedeBaixoDireita")
+
+[node name="FundoDaPorta" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(106.0, 403.0)
+shape = SubResource("S_Paredes_FundoDaPorta")
+
+[node name="Moveis" type="StaticBody2D" parent="."]
+
+[node name="Pias" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(158.5, 204.0)
+shape = SubResource("S_Moveis_Pias")
+
+[node name="Lixeira" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(253.5, 208.5)
+shape = SubResource("S_Moveis_Lixeira")
+
+[node name="Cabines" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(496.0, 220.5)
+shape = SubResource("S_Moveis_Cabines")
+
+[node name="Interagiveis" type="Node2D" parent="."]
+
+[node name="Espelho" type="Area2D" parent="Interagiveis"]
+position = Vector2(158, 222)
+script = ExtResource("7_inter")
+acao = 1
+dialogo = "res://dados/dialogos/cap5_confronto.json"
+so_uma_vez = true
+altura_do_aviso = 110.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Espelho"]
+shape = SubResource("A_Espelho")
+
+[node name="Cabines" type="Area2D" parent="Interagiveis"]
+position = Vector2(496, 256)
+script = ExtResource("7_inter")
+texto = "Três portas de cabine. Nos azulejos, riscos de muitos anos: \"chame três vezes\"."
+altura_do_aviso = 90.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Cabines"]
+shape = SubResource("A_Cabines")
+
+[node name="Portas" type="Node2D" parent="."]
+
+[node name="Saida" type="Area2D" parent="Portas"]
+position = Vector2(106, 370)
+script = ExtResource("8_porta")
+trancada = true
+texto = "A porta não abre. Não agora."
+altura_do_aviso = 30.0
+
+[node name="Forma" type="CollisionShape2D" parent="Portas/Saida"]
+shape = SubResource("P_Saida")
+
+[node name="Entradas" type="Node2D" parent="."]
+
+[node name="corredor" type="Marker2D" parent="Entradas"]
+position = Vector2(106, 318)
+script = ExtResource("9_entrada")
+olhando = Vector2(0, -1)
+
+[node name="Recortes" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Lixeira" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 217)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -217)
+polygon = PackedVector2Array(240, 168, 268, 168, 268, 218, 240, 218)
+base = 217.0
+
+[node name="Cabines" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 246)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -246)
+polygon = PackedVector2Array(366, 100, 626, 100, 626, 248, 366, 248)
+base = 246.0
+
+[node name="MarinaNoEspelho" type="Sprite2D" parent="."]
+modulate = Color(1.7, 1.8, 2.1, 0.7)
+position = Vector2(158, 126)
+texture = SubResource("Reflexo")
+script = ExtResource("21_reflexo")
+
+[node name="Grupo" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Raimundo" type="StaticBody2D" parent="Grupo"]
+position = Vector2(150, 322)
+
+[node name="Sprite" type="Sprite2D" parent="Grupo/Raimundo"]
+texture = ExtResource("30_raimundo")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 9
+
+[node name="Forma" type="CollisionShape2D" parent="Grupo/Raimundo"]
+shape = SubResource("S_Pessoa")
+
+[node name="Davi" type="StaticBody2D" parent="Grupo"]
+position = Vector2(196, 300)
+
+[node name="Sprite" type="Sprite2D" parent="Grupo/Davi"]
+texture = ExtResource("31_davi")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 9
+
+[node name="Forma" type="CollisionShape2D" parent="Grupo/Davi"]
+shape = SubResource("S_Pessoa")
+
+[node name="Yasmin" type="StaticBody2D" parent="Grupo"]
+position = Vector2(236, 318)
+
+[node name="Sprite" type="Sprite2D" parent="Grupo/Yasmin"]
+texture = ExtResource("32_yasmin")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 9
+
+[node name="Forma" type="CollisionShape2D" parent="Grupo/Yasmin"]
+shape = SubResource("S_Pessoa")
+
+[node name="Theo" type="StaticBody2D" parent="Grupo"]
+position = Vector2(282, 302)
+
+[node name="Sprite" type="Sprite2D" parent="Grupo/Theo"]
+texture = ExtResource("33_theo")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 9
+
+[node name="Forma" type="CollisionShape2D" parent="Grupo/Theo"]
+shape = SubResource("S_Pessoa")
+
+[node name="Algodao" type="CPUParticles2D" parent="."]
+position = Vector2(160, 150)
+script = ExtResource("40_part")
+tipo = 1
+area = Vector2(140, 40)
+
+[node name="Bia" parent="."instance=ExtResource("3_bia")]
+position = Vector2(106, 318)
+
+[node name="Ambiente" type="AudioStreamPlayer" parent="." groups=["som_em_loop"]]
+stream = ExtResource("4_amb")
+volume_db = -6.0
+autoplay = true
+bus = &"Music"
+
+[node name="Lampada" type="AudioStreamPlayer2D" parent="." groups=["som_em_loop"]]
+position = Vector2(160, 40)
+stream = ExtResource("s0")
+autoplay = true
+max_distance = 300.0
+bus = &"SFX"
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

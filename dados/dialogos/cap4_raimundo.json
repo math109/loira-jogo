@@ -1,0 +1,148 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"THEO": {
+			"nome": "Théo",
+			"cor": "#ffd0a8",
+			"retrato": "res://assets/retratos/theo_base.jpeg"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"TELA": {
+			"nome": "Tela verde",
+			"cor": "#7dff8a"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"RAIMUNDO2": {
+			"nome": "Seu Raimundo",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"EST": {
+			"nome": "Estudante",
+			"cor": "#9a9a9a"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "BIA",
+			"texto": "\"Mal súbito.\" Ninguém escreveu que ninguém abriu.",
+			"proximo": "n1",
+			"tipo": "pensamento"
+		},
+		"n1": {
+			"quem": "NARRADOR",
+			"texto": "O rádio chia. Desta vez, a voz fala com Bia.",
+			"proximo": "n2",
+			"tipo": "pensamento"
+		},
+		"n2": {
+			"quem": "RAIMUNDO",
+			"texto": "Câmbio, menina. Aqui é o Raimundo, o segurança. Eu vi você pela câmera.",
+			"proximo": "n3"
+		},
+		"n3": {
+			"quem": "RAIMUNDO",
+			"texto": "Eu conheço essa noite. Já vivi ela. Em 98, eu tinha 25 anos.",
+			"proximo": "n4"
+		},
+		"n4": {
+			"quem": "RAIMUNDO",
+			"texto": "(voz baixa) Eu ouvi. Ouvi tudo. As batidas, o pedido. E um rapaz disse \"é só trote\". E eu fiquei no meu posto.",
+			"proximo": "escolha"
+		},
+		"escolha": {
+			"quem": "BIA",
+			"tipo": "escolha",
+			"id_escolha": "raimundo",
+			"texto": "O que eu digo para ele?",
+			"opcoes": [
+				{
+					"texto": "\"O senhor ainda pode abrir a porta. Hoje.\"",
+					"empatia": 2,
+					"relatorio": "Você lembrou que ainda dava tempo.",
+					"proximo": "a1"
+				},
+				{
+					"texto": "\"Sinto muito. Me ajuda a chegar até ela.\"",
+					"empatia": 1,
+					"relatorio": "Você pediu com respeito.",
+					"proximo": "b1"
+				},
+				{
+					"texto": "\"Então a culpa é sua.\"",
+					"empatia": -1,
+					"relatorio": "Você disse a ele o que ele já dizia a si mesmo.",
+					"proximo": "c1"
+				}
+			]
+		},
+		"a1": {
+			"quem": "NARRADOR",
+			"tipo": "pensamento",
+			"texto": "Silêncio no rádio. Depois, a voz volta mais firme.",
+			"proximo": "todas"
+		},
+		"b1": {
+			"quem": "RAIMUNDO",
+			"texto": "(baixinho) Obrigado, menina.",
+			"proximo": "todas"
+		},
+		"c1": {
+			"quem": "RAIMUNDO",
+			"texto": "(depois de um tempo) É. É o que eu digo pra mim faz vinte e oito anos.",
+			"proximo": "todas"
+		},
+		"todas": {
+			"quem": "RAIMUNDO",
+			"texto": "Eu guardei a chave por vinte e oito anos. Não sei se mereço. Mas vou com você.",
+			"proximo": "t2"
+		},
+		"t2": {
+			"quem": "RAIMUNDO",
+			"texto": "Eu devia ter aberto aquela porta. Hoje eu abro.",
+			"proximo": "t3"
+		},
+		"t3": {
+			"quem": "RAIMUNDO",
+			"texto": "A cantina é aqui do lado. Sai pela porta de baixo. Câmbio.",
+			"efeitos": {
+				"flag": "raimundo_ajuda",
+				"nota": "Seu Raimundo, o segurança, guardou a chave do banheiro por 28 anos. Vai abrir a porta."
+			},
+			"proximo": "fim"
+		}
+	}
+}

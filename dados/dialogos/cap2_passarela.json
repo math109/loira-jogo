@@ -1,0 +1,96 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"S2": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"S3": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"HELENA": {
+			"nome": "Helena",
+			"cor": "#c8e6b0"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"texto": "A passarela coberta liga os blocos. De um lado, o pátio com luar. Do outro, a parede de vidro escura.",
+			"proximo": "n1",
+			"tipo": "pensamento"
+		},
+		"n1": {
+			"quem": "NARRADOR",
+			"texto": "No meio do caminho, o vidro embaça de dentro para fora. Lá dentro está a Loira: cabelo longo, claro e molhado sobre o rosto, camisa clara. Ela olha para o chão.",
+			"proximo": "n2",
+			"tipo": "pensamento",
+			"efeitos": {
+				"flag": "viu_loira_vidro"
+			}
+		},
+		"n2": {
+			"quem": "NARRADOR",
+			"texto": "Som de algodão sendo rasgado, devagar.",
+			"proximo": "n3",
+			"tipo": "pensamento"
+		},
+		"n3": {
+			"quem": "BIA",
+			"texto": "Não corre. Não corre. Ela ouve.",
+			"proximo": "n4",
+			"tipo": "pensamento"
+		},
+		"n4": {
+			"quem": "NARRADOR",
+			"texto": "A Loira levanta a cabeça. Quando o vidro clareia, ela não está mais lá.",
+			"proximo": "n5",
+			"tipo": "pensamento",
+			"efeitos": {
+				"flag": "loira_sumiu_vidro"
+			}
+		},
+		"n5": {
+			"quem": "BIA",
+			"texto": "A biblioteca é ali. O Bloco E.",
+			"proximo": "fim",
+			"tipo": "pensamento"
+		}
+	}
+}

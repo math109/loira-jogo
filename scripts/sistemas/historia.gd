@@ -25,8 +25,9 @@ func tem(flag: String) -> bool:
 	return flags.get(flag, false) == true
 
 
-func registrar_escolha(id_escolha: String, texto_opcao: String, empatia_da_opcao: int) -> void:
-	escolhas.append({"escolha": id_escolha, "opcao": texto_opcao, "empatia": empatia_da_opcao})
+func registrar_escolha(id_escolha: String, texto_opcao: String, empatia_da_opcao: int, relatorio := "") -> void:
+	escolhas.append({"escolha": id_escolha, "opcao": texto_opcao, "empatia": empatia_da_opcao,
+			"relatorio": relatorio})
 
 
 ## Final pela Empatia (pág. 22 do roteiro): ruim < 0, neutro 0 a 4, bom >= 5.

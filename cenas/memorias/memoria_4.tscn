@@ -1,0 +1,546 @@
+[gd_scene load_steps=45 format=3]
+
+[ext_resource type="Script" path="res://scripts/fases/fase.gd" id="1_fase"]
+[ext_resource type="Texture2D" path="res://assets/cenarios/cantina_1998.png" id="2_fundo"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
+[ext_resource type="AudioStream" path="res://assets/audio/musica/06_memoria_marina.ogg" id="4_amb"]
+[ext_resource type="PackedScene" path="res://cenas/ui/hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
+[ext_resource type="Script" path="res://scripts/objetos/porta.gd" id="8_porta"]
+[ext_resource type="Script" path="res://scripts/fases/entrada.gd" id="9_entrada"]
+[ext_resource type="Script" path="res://scripts/fases/recorte.gd" id="10_recorte"]
+[ext_resource type="Script" path="res://scripts/objetos/interagivel_condicional.gd" id="x1"]
+[ext_resource type="Script" path="res://scripts/objetos/ao_completar.gd" id="x2"]
+[ext_resource type="Script" path="res://scripts/objetos/aparece_com_flag.gd" id="x3"]
+[ext_resource type="Script" path="res://scripts/objetos/gatilho.gd" id="x4"]
+[ext_resource type="Script" path="res://scripts/memorias/saida_da_memoria.gd" id="x6"]
+[ext_resource type="Texture2D" path="res://assets/personagens/theo.png" id="x7"]
+[ext_resource type="Texture2D" path="res://assets/personagens/davi.png" id="x9"]
+[ext_resource type="Texture2D" path="res://assets/personagens/yasmin.png" id="x11"]
+
+[sub_resource type="RectangleShape2D" id="xr5"]
+size = Vector2(40, 30)
+
+[sub_resource type="RectangleShape2D" id="xr8"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="xr10"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="xr12"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="xr13"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="xr14"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="xr15"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="xr16"]
+size = Vector2(16, 8)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Topo"]
+size = Vector2(640, 172)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Esquerda"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Direita"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BaixoEsq"]
+size = Vector2(285, 78)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BaixoDir"]
+size = Vector2(280, 78)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_FundoPorta"]
+size = Vector2(75, 48)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_M1"]
+size = Vector2(75, 70)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_M2"]
+size = Vector2(75, 70)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_M3"]
+size = Vector2(70, 70)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_M4"]
+size = Vector2(75, 70)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_M5"]
+size = Vector2(75, 70)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_M6"]
+size = Vector2(75, 70)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_M7"]
+size = Vector2(75, 70)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_M8"]
+size = Vector2(75, 70)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_M9"]
+size = Vector2(75, 70)
+
+[sub_resource type="RectangleShape2D" id="A_Prato"]
+size = Vector2(18, 14)
+
+[sub_resource type="RectangleShape2D" id="A_Copo"]
+size = Vector2(18, 14)
+
+[sub_resource type="RectangleShape2D" id="A_Talheres"]
+size = Vector2(18, 14)
+
+[sub_resource type="RectangleShape2D" id="A_Livro"]
+size = Vector2(18, 14)
+
+[node name="Memoria4" type="Node2D"]
+script = ExtResource("1_fase")
+como_marina = true
+dialogo_ao_entrar = "res://dados/dialogos/memoria_4_chegada.json"
+
+[node name="Escuridao" type="CanvasModulate" parent="."]
+color = Color(0.82, 0.78, 0.7, 1)
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("2_fundo")
+centered = false
+
+[node name="Paredes" type="StaticBody2D" parent="."]
+
+[node name="Topo" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(320.0, 86.0)
+shape = SubResource("S_Paredes_Topo")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(5.0, 214.0)
+shape = SubResource("S_Paredes_Esquerda")
+
+[node name="Direita" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(635.0, 214.0)
+shape = SubResource("S_Paredes_Direita")
+
+[node name="BaixoEsq" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(142.5, 389.0)
+shape = SubResource("S_Paredes_BaixoEsq")
+
+[node name="BaixoDir" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(500.0, 389.0)
+shape = SubResource("S_Paredes_BaixoDir")
+
+[node name="FundoPorta" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(322.5, 404.0)
+shape = SubResource("S_Paredes_FundoPorta")
+
+[node name="Moveis" type="StaticBody2D" parent="."]
+
+[node name="M1" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(77.5, 220.0)
+shape = SubResource("S_Moveis_M1")
+
+[node name="M2" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(197.5, 220.0)
+shape = SubResource("S_Moveis_M2")
+
+[node name="M3" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(320.0, 220.0)
+shape = SubResource("S_Moveis_M3")
+
+[node name="M4" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(442.5, 220.0)
+shape = SubResource("S_Moveis_M4")
+
+[node name="M5" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(562.5, 220.0)
+shape = SubResource("S_Moveis_M5")
+
+[node name="M6" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(77.5, 305.0)
+shape = SubResource("S_Moveis_M6")
+
+[node name="M7" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(197.5, 305.0)
+shape = SubResource("S_Moveis_M7")
+
+[node name="M8" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(442.5, 305.0)
+shape = SubResource("S_Moveis_M8")
+
+[node name="M9" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(562.5, 305.0)
+shape = SubResource("S_Moveis_M9")
+
+[node name="Interagiveis" type="Node2D" parent="."]
+
+[node name="Prato" type="Area2D" parent="Interagiveis"]
+position = Vector2(378, 300)
+script = ExtResource("x1")
+precisa = Array[String](["bandeja_caiu"])
+marca_flag = "item:Prato"
+texto_ok = "O prato. Desculpa."
+altura_do_aviso = 20.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Prato"]
+shape = SubResource("A_Prato")
+
+[node name="Copo" type="Area2D" parent="Interagiveis"]
+position = Vector2(390, 318)
+script = ExtResource("x1")
+precisa = Array[String](["bandeja_caiu"])
+marca_flag = "item:Copo"
+texto_ok = "O copo. Desculpa, foi sem querer."
+altura_do_aviso = 20.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Copo"]
+shape = SubResource("A_Copo")
+
+[node name="Talheres" type="Area2D" parent="Interagiveis"]
+position = Vector2(362, 322)
+script = ExtResource("x1")
+precisa = Array[String](["bandeja_caiu"])
+marca_flag = "item:Talheres"
+texto_ok = "Os talheres. Ninguém levanta."
+altura_do_aviso = 20.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Talheres"]
+shape = SubResource("A_Talheres")
+
+[node name="Livro" type="Area2D" parent="Interagiveis"]
+position = Vector2(395, 288)
+script = ExtResource("x1")
+precisa = Array[String](["bandeja_caiu"])
+marca_flag = "item:Livro"
+texto_ok = "O caderno, molhado de suco. Desculpa."
+altura_do_aviso = 20.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Livro"]
+shape = SubResource("A_Livro")
+
+[node name="Portas" type="Node2D" parent="."]
+
+[node name="Entradas" type="Node2D" parent="."]
+
+[node name="Recortes" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="M1" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 255)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -255)
+polygon = PackedVector2Array(38, 182, 117, 182, 117, 256, 38, 256)
+base = 255.0
+
+[node name="M2" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 255)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -255)
+polygon = PackedVector2Array(158, 182, 237, 182, 237, 256, 158, 256)
+base = 255.0
+
+[node name="M3" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 255)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -255)
+polygon = PackedVector2Array(283, 182, 357, 182, 357, 256, 283, 256)
+base = 255.0
+
+[node name="M4" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 255)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -255)
+polygon = PackedVector2Array(403, 182, 482, 182, 482, 256, 403, 256)
+base = 255.0
+
+[node name="M5" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 255)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -255)
+polygon = PackedVector2Array(523, 182, 602, 182, 602, 256, 523, 256)
+base = 255.0
+
+[node name="M6" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 340)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -340)
+polygon = PackedVector2Array(38, 256, 117, 256, 117, 341, 38, 341)
+base = 340.0
+
+[node name="M7" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 340)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -340)
+polygon = PackedVector2Array(158, 256, 237, 256, 237, 341, 158, 341)
+base = 340.0
+
+[node name="M8" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 340)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -340)
+polygon = PackedVector2Array(403, 256, 482, 256, 482, 341, 403, 341)
+base = 340.0
+
+[node name="M9" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 340)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -340)
+polygon = PackedVector2Array(523, 256, 602, 256, 602, 341, 523, 341)
+base = 340.0
+
+[node name="ChaoPrato" type="Polygon2D" parent="."]
+position = Vector2(378, 300)
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+script = ExtResource("x3")
+aparece = "bandeja_caiu"
+some = "item:Prato"
+
+[node name="Sombra" type="Polygon2D" parent="ChaoPrato"]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(7.9, 3.3, 3.6, 6.5, -2.6, 6.5, -6.9, 3.3, -6.9, -1.3, -2.6, -4.5, 3.6, -4.5, 7.9, -1.3)
+
+[node name="Borda" type="Polygon2D" parent="ChaoPrato"]
+color = Color(0.96, 0.95, 0.9, 1)
+polygon = PackedVector2Array(7.4, 2.3, 3.1, 5.5, -3.1, 5.5, -7.4, 2.3, -7.4, -2.3, -3.1, -5.5, 3.1, -5.5, 7.4, -2.3)
+
+[node name="Fundo" type="Polygon2D" parent="ChaoPrato"]
+color = Color(0.82, 0.8, 0.74, 1)
+polygon = PackedVector2Array(4.6, 1.4, 1.9, 3.5, -1.9, 3.5, -4.6, 1.4, -4.6, -1.4, -1.9, -3.5, 1.9, -3.5, 4.6, -1.4)
+
+[node name="Comida" type="Polygon2D" parent="ChaoPrato"]
+color = Color(0.7, 0.45, 0.2, 1)
+polygon = PackedVector2Array(-3, -1, 0, -2.5, 2, -1, 1, 1, -2, 1)
+
+[node name="Folha" type="Polygon2D" parent="ChaoPrato"]
+color = Color(0.35, 0.6, 0.25, 1)
+polygon = PackedVector2Array(1, -1, 3, -1, 3, 1, 1, 1)
+
+[node name="ChaoCopo" type="Polygon2D" parent="."]
+position = Vector2(390, 318)
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+script = ExtResource("x3")
+aparece = "bandeja_caiu"
+some = "item:Copo"
+
+[node name="Suco" type="Polygon2D" parent="ChaoCopo"]
+color = Color(0.95, 0.55, 0.15, 0.85)
+polygon = PackedVector2Array(-2, 1, 4, -1, 10, 0, 12, 3, 8, 6, 1, 5)
+
+[node name="Corpo" type="Polygon2D" parent="ChaoCopo"]
+color = Color(0.75, 0.88, 1, 1)
+polygon = PackedVector2Array(-8, -3, 2, -4, 2, 3, -8, 2)
+
+[node name="Boca" type="Polygon2D" parent="ChaoCopo"]
+color = Color(0.5, 0.7, 0.9, 1)
+polygon = PackedVector2Array(2, -4, 4, -3, 4, 2, 2, 3)
+
+[node name="Brilho" type="Polygon2D" parent="ChaoCopo"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(-6, -2, -1, -2, -1, -1, -6, -1)
+
+[node name="ChaoTalheres" type="Polygon2D" parent="."]
+position = Vector2(362, 322)
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+script = ExtResource("x3")
+aparece = "bandeja_caiu"
+some = "item:Talheres"
+
+[node name="GarfoCabo" type="Polygon2D" parent="ChaoTalheres"]
+color = Color(0.78, 0.78, 0.82, 1)
+polygon = PackedVector2Array(-7, 5, -5, 5, -1, -2, -3, -2)
+
+[node name="GarfoBase" type="Polygon2D" parent="ChaoTalheres"]
+color = Color(0.78, 0.78, 0.82, 1)
+polygon = PackedVector2Array(-4, -4, 0, -4, 0, -2, -4, -2)
+
+[node name="Dente1" type="Polygon2D" parent="ChaoTalheres"]
+color = Color(0.78, 0.78, 0.82, 1)
+polygon = PackedVector2Array(-4, -7, -3, -7, -3, -4, -4, -4)
+
+[node name="Dente2" type="Polygon2D" parent="ChaoTalheres"]
+color = Color(0.78, 0.78, 0.82, 1)
+polygon = PackedVector2Array(-2.5, -7, -1.5, -7, -1.5, -4, -2.5, -4)
+
+[node name="Dente3" type="Polygon2D" parent="ChaoTalheres"]
+color = Color(0.78, 0.78, 0.82, 1)
+polygon = PackedVector2Array(-1, -7, 0, -7, 0, -4, -1, -4)
+
+[node name="FacaCabo" type="Polygon2D" parent="ChaoTalheres"]
+color = Color(0.35, 0.25, 0.18, 1)
+polygon = PackedVector2Array(2, 6, 4, 6, 5, 1, 3, 1)
+
+[node name="FacaLamina" type="Polygon2D" parent="ChaoTalheres"]
+color = Color(0.85, 0.85, 0.9, 1)
+polygon = PackedVector2Array(3, 1, 5, 1, 8, -6, 6, -6)
+
+[node name="ChaoLivro" type="Polygon2D" parent="."]
+position = Vector2(395, 288)
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(-1, -1, 1, -1, 1, 1, -1, 1)
+script = ExtResource("x3")
+aparece = "bandeja_caiu"
+some = "item:Livro"
+
+[node name="Sombra" type="Polygon2D" parent="ChaoLivro"]
+color = Color(0, 0, 0, 0.25)
+polygon = PackedVector2Array(-6, -4, 8, -4, 8, 7, -6, 7)
+
+[node name="Capa" type="Polygon2D" parent="ChaoLivro"]
+color = Color(0.8, 0.25, 0.22, 1)
+polygon = PackedVector2Array(-7, -5, 7, -5, 7, 6, -7, 6)
+
+[node name="Paginas" type="Polygon2D" parent="ChaoLivro"]
+color = Color(0.95, 0.93, 0.85, 1)
+polygon = PackedVector2Array(-6, 5, 7, 5, 7, 6, -6, 6)
+
+[node name="Espiral" type="Polygon2D" parent="ChaoLivro"]
+color = Color(0.2, 0.2, 0.22, 1)
+polygon = PackedVector2Array(-7, -5, -5, -5, -5, 6, -7, 6)
+
+[node name="Etiqueta" type="Polygon2D" parent="ChaoLivro"]
+color = Color(0.95, 0.93, 0.85, 1)
+polygon = PackedVector2Array(-2, -3, 5, -3, 5, 0, -2, 0)
+
+[node name="Mancha" type="Polygon2D" parent="ChaoLivro"]
+color = Color(0.95, 0.55, 0.15, 0.7)
+polygon = PackedVector2Array(1, 1, 5, 0, 8, 3, 6, 6, 2, 5)
+
+[node name="Caminho" type="Area2D" parent="."]
+position = Vector2(385, 262)
+script = ExtResource("x4")
+dialogo = "res://dados/dialogos/memoria_4_bandeja.json"
+
+[node name="Forma" type="CollisionShape2D" parent="Caminho"]
+shape = SubResource("xr5")
+
+[node name="Recolheu" type="Node" parent="."]
+script = ExtResource("x2")
+precisa = Array[String](["item:Prato", "item:Copo", "item:Talheres", "item:Livro"])
+dialogo = "res://dados/dialogos/memoria_4_fim.json"
+
+[node name="SaidaDaMemoria" type="Node" parent="."]
+script = ExtResource("x6")
+precisa = Array[String](["fragmento:F04"])
+dialogo_ao_voltar = "res://dados/dialogos/cap4_volta_caca.json"
+falta_algo = ""
+
+[node name="Personagens" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Turma1" type="StaticBody2D" parent="Personagens"]
+position = Vector2(420, 180)
+
+[node name="Sprite" type="Sprite2D" parent="Personagens/Turma1"]
+modulate = Color(0.18, 0.14, 0.12, 1)
+texture = ExtResource("x7")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Personagens/Turma1"]
+shape = SubResource("xr8")
+disabled = true
+
+[node name="Turma2" type="StaticBody2D" parent="Personagens"]
+position = Vector2(465, 180)
+
+[node name="Sprite" type="Sprite2D" parent="Personagens/Turma2"]
+modulate = Color(0.18, 0.14, 0.12, 1)
+texture = ExtResource("x9")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Personagens/Turma2"]
+shape = SubResource("xr10")
+disabled = true
+
+[node name="Turma3" type="StaticBody2D" parent="Personagens"]
+position = Vector2(442, 262)
+
+[node name="Sprite" type="Sprite2D" parent="Personagens/Turma3"]
+modulate = Color(0.18, 0.14, 0.12, 1)
+texture = ExtResource("x11")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 9
+
+[node name="Forma" type="CollisionShape2D" parent="Personagens/Turma3"]
+shape = SubResource("xr12")
+
+[node name="Mochila" type="StaticBody2D" parent="Personagens"]
+position = Vector2(300, 180)
+
+[node name="Sprite" type="Sprite2D" parent="Personagens/Mochila"]
+modulate = Color(0.3, 0.25, 0.22, 1)
+texture = ExtResource("x9")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Personagens/Mochila"]
+shape = SubResource("xr13")
+disabled = true
+
+[node name="Helena" type="StaticBody2D" parent="Personagens"]
+position = Vector2(60, 264)
+
+[node name="Sprite" type="Sprite2D" parent="Personagens/Helena"]
+modulate = Color(0.7, 0.85, 0.65, 1)
+texture = ExtResource("x11")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Personagens/Helena"]
+shape = SubResource("xr14")
+
+[node name="Gente1" type="StaticBody2D" parent="Personagens"]
+position = Vector2(180, 180)
+
+[node name="Sprite" type="Sprite2D" parent="Personagens/Gente1"]
+modulate = Color(0.3, 0.25, 0.22, 1)
+texture = ExtResource("x7")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Personagens/Gente1"]
+shape = SubResource("xr15")
+disabled = true
+
+[node name="Gente2" type="StaticBody2D" parent="Personagens"]
+position = Vector2(560, 264)
+
+[node name="Sprite" type="Sprite2D" parent="Personagens/Gente2"]
+modulate = Color(0.3, 0.25, 0.22, 1)
+texture = ExtResource("x9")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Personagens/Gente2"]
+shape = SubResource("xr16")
+
+[node name="Bia" parent="."instance=ExtResource("3_bia")]
+position = Vector2(330, 179)
+
+[node name="Ambiente" type="AudioStreamPlayer" parent="." groups=["som_em_loop"]]
+stream = ExtResource("4_amb")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+

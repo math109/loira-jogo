@@ -51,6 +51,8 @@ const SPRITE_MARINA := preload("res://assets/personagens/marina.png")
 var linha_atual := LINHA_BAIXO  # para que lado a Bia está olhando
 var direcao := Vector2.DOWN     # para onde ela olha, como vetor (a lanterna usa)
 var tempo_animacao := 0.0       # conta o tempo para trocar de quadro
+var escondida := false          # Aula 6: dentro de um esconderijo (a Loira não vê)
+var tempo_escondida := 0.0      # quanto tempo está parada no mesmo esconderijo
 
 
 # _physics_process roda 60 vezes por segundo, sempre no mesmo ritmo.
@@ -59,8 +61,10 @@ func _physics_process(delta: float) -> void:
 	# Lê as setas/WASD e devolve um vetor: (-1, 0) esquerda, (1, 0) direita,
 	# (0, -1) cima, (0, 1) baixo. Na diagonal ele já vem normalizado.
 	var entrada := Input.get_vector("mover_esquerda", "mover_direita", "mover_cima", "mover_baixo")
-	if Dialogo.ativo:
-		entrada = Vector2.ZERO  # durante um diálogo a Bia fica parada
+	if Dialogo.ativo or escondida:
+		entrada = Vector2.ZERO  # durante um diálogo (ou escondida) a Bia fica parada
+	if escondida:
+		tempo_escondida += delta
 
 	if entrada != Vector2.ZERO:
 		direcao = entrada.normalized()  # guarda a última direção
@@ -75,6 +79,35 @@ func _physics_process(delta: float) -> void:
 
 	_animar(entrada, agachada, correndo, delta)
 	_tocar_passos(entrada, agachada, correndo)
+
+
+## Aula 6 — quanto barulho a Bia faz agora (0 a 125). A Loira escuta isso.
+## Um barulho que acontece uma vez (um livro caindo, um erro num puzzle).
+## A Loira ouve na próxima vez que escutar (a cada meio segundo), pelo mesmo grafo.
+var barulho_pendente := 0.0
+
+
+func fazer_barulho(forca: float) -> void:
+	barulho_pendente = maxf(barulho_pendente, forca)
+
+
+## Correndo = 100, andando = 35, agachada ou parada = 0.
+## Lanterna ligada soma 25: a luz chama atenção nos corredores (GDD).
+func ruido() -> float:
+	if escondida:
+		return 0.0
+	var r := 0.0
+	if barulho_pendente > 0.0:          # um barulho de uma vez só (ex.: livro caindo)
+		r = barulho_pendente
+		barulho_pendente = 0.0
+		return r
+	if velocity.length() > 100.0:
+		r = 100.0
+	elif velocity.length() > 40.0:
+		r = 35.0
+	if lanterna and lanterna.ligada:
+		r += 25.0
+	return r
 
 
 ## Escolhe a velocidade. Agachar tem prioridade sobre correr.

@@ -1,0 +1,99 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"THEO": {
+			"nome": "Théo",
+			"cor": "#ffd0a8",
+			"retrato": "res://assets/retratos/theo_base.jpeg"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"TELA": {
+			"nome": "Tela verde",
+			"cor": "#7dff8a"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"RAIMUNDO2": {
+			"nome": "Seu Raimundo",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"EST": {
+			"nome": "Estudante",
+			"cor": "#9a9a9a"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"texto": "O servidor acorda. Uma conversa salva da Turma do Fundo:",
+			"proximo": "n1",
+			"tipo": "pensamento"
+		},
+		"n1": {
+			"quem": "TELA",
+			"texto": "RENATO_M: quinta. meia noite. bloco antigo   FABIO_R: leva a loirinha. diz q é integração   RENATO_M: so um susto",
+			"proximo": "n2",
+			"efeitos": {
+				"fragmento": "F10"
+			}
+		},
+		"n2": {
+			"quem": "THEO",
+			"texto": "(baixo) \"Só um susto.\"",
+			"proximo": "n3"
+		},
+		"n3": {
+			"quem": "NARRADOR",
+			"texto": "Os monitores apagam todos de uma vez e voltam. No reflexo do último, a Loira está na porta de entrada.",
+			"proximo": "n4",
+			"tipo": "pensamento"
+		},
+		"n4": {
+			"quem": "LOIRA",
+			"texto": "Você também viu?",
+			"proximo": "n5"
+		},
+		"n5": {
+			"quem": "YASMIN",
+			"texto": "Ela tá na entrada! A porta de metal, do outro lado. Corre por cima!",
+			"proximo": "fim",
+			"efeitos": {
+				"flag": "caca_lab",
+				"aviso": "Fuja pela porta de metal (parede direita). Shift: correr."
+			}
+		}
+	}
+}

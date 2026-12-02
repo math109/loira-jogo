@@ -1,0 +1,189 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"THEO": {
+			"nome": "Théo",
+			"cor": "#ffd0a8",
+			"retrato": "res://assets/retratos/theo_base.jpeg"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"TELA": {
+			"nome": "Tela verde",
+			"cor": "#7dff8a"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"RAIMUNDO2": {
+			"nome": "Seu Raimundo",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"EST": {
+			"nome": "Estudante",
+			"cor": "#9a9a9a"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "THEO",
+			"texto": "Bia, vem ver. Isso é o chat da turma de 1998. É tudo apelido.",
+			"proximo": "n1"
+		},
+		"n1": {
+			"quem": "TELA",
+			"texto": "RENATO_M: a loirinha do pacote chegou na aula hj   FABIO_R: algodãozinho de plantão",
+			"proximo": "n2"
+		},
+		"n2": {
+			"quem": "TELA",
+			"texto": "(MARINA_D entrou na sala)   (MARINA_D saiu da sala)",
+			"proximo": "n3",
+			"efeitos": {
+				"fragmento": "F07"
+			}
+		},
+		"n3": {
+			"quem": "NARRADOR",
+			"texto": "Uma linha nova aparece sozinha, embaixo de todas.",
+			"proximo": "n4",
+			"tipo": "pensamento"
+		},
+		"n4": {
+			"quem": "TELA",
+			"texto": "MARINA_D: você riu. no espelho. você riu.",
+			"proximo": "n5"
+		},
+		"n5": {
+			"quem": "NARRADOR",
+			"texto": "Théo fica pálido. O sorriso some.",
+			"proximo": "n6",
+			"tipo": "pensamento"
+		},
+		"n6": {
+			"quem": "THEO",
+			"texto": "(para a tela, baixo) Eu ri. Eu achei que era só uma história. Desculpa, Marina.",
+			"proximo": "n7"
+		},
+		"n7": {
+			"quem": "NARRADOR",
+			"texto": "A linha some. Théo volta a ler a lista, e a voz dele muda.",
+			"proximo": "n8",
+			"tipo": "pensamento"
+		},
+		"n8": {
+			"quem": "THEO",
+			"texto": "\"Loirinha do pacote.\" \"Algodãozinho.\" Eu falava assim do Caio. Era engraçado.",
+			"proximo": "n9"
+		},
+		"n9": {
+			"quem": "BIA",
+			"texto": "Quem é Caio?",
+			"proximo": "n10"
+		},
+		"n10": {
+			"quem": "THEO",
+			"texto": "Um menino do colégio. Eu dei um apelido pra ele e pegou. Durou anos. Ele ria junto.",
+			"proximo": "n11"
+		},
+		"n11": {
+			"quem": "THEO",
+			"texto": "Será que ele ria porque achava engraçado, ou porque não tinha outro jeito?",
+			"proximo": "escolha"
+		},
+		"escolha": {
+			"quem": "BIA",
+			"tipo": "escolha",
+			"id_escolha": "theo",
+			"texto": "O que eu digo para ele?",
+			"opcoes": [
+				{
+					"texto": "\"Pergunta pra ele. E pede desculpa.\"",
+					"empatia": 2,
+					"relatorio": "Théo mandou a mensagem.",
+					"proximo": "a1"
+				},
+				{
+					"texto": "\"Pelo menos você percebeu. A maioria nunca percebe.\"",
+					"empatia": 1,
+					"relatorio": "Théo percebeu. Ainda não perguntou.",
+					"proximo": "b1"
+				},
+				{
+					"texto": "\"Isso é passado, Théo. Foca no que a gente tem que fazer.\"",
+					"empatia": 0,
+					"relatorio": "Théo voltou a fazer piada.",
+					"proximo": "c1"
+				}
+			]
+		},
+		"a1": {
+			"quem": "NARRADOR",
+			"tipo": "pensamento",
+			"texto": "Théo pega o celular. Na tela: \"Caio, é o Théo. Lembra do apelido? Eu achava que era só brincadeira. Não era. Foi mal, cara. De verdade.\"",
+			"proximo": "a2"
+		},
+		"a2": {
+			"quem": "THEO",
+			"texto": "Pronto. Agora eu tenho que sobreviver, senão vai parecer mensagem de despedida, visse?",
+			"proximo": "junto"
+		},
+		"b1": {
+			"quem": "THEO",
+			"texto": "É... É, né? Já é alguma coisa.",
+			"proximo": "b2"
+		},
+		"b2": {
+			"quem": "NARRADOR",
+			"tipo": "pensamento",
+			"texto": "Ele abre a conversa com o Caio e fecha sem escrever.",
+			"proximo": "junto"
+		},
+		"c1": {
+			"quem": "THEO",
+			"texto": "(com um sorriso de máscara) Sim, senhora. Foco.",
+			"proximo": "junto"
+		},
+		"junto": {
+			"quem": "NARRADOR",
+			"tipo": "pensamento",
+			"texto": "Théo consegue levantar. Bia encosta a mão na tela verde. A luz esquenta.",
+			"efeitos": {
+				"flag": "seguindo:theo",
+				"memoria": "res://cenas/memorias/memoria_3.tscn"
+			},
+			"proximo": "fim"
+		}
+	}
+}

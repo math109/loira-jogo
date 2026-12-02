@@ -24,11 +24,14 @@ func salvar() -> void:
 	var fase := get_tree().current_scene
 	var bia := fase.get_node_or_null("Bia")
 	var lanterna := get_tree().get_first_node_in_group("lanterna")
+	var posicao: Variant = null
+	if bia:
+		posicao = [bia.global_position.x, bia.global_position.y]
 	var dados := {
 		"versao": VERSAO,
 		"data": Time.get_datetime_string_from_system(false, true),
 		"fase": fase.scene_file_path,
-		"posicao": [bia.global_position.x, bia.global_position.y] if bia else null,
+		"posicao": posicao,
 		"olhando": [bia.direcao.x, bia.direcao.y] if bia else [0, 1],
 		"historia": {
 			"empatia": Historia.empatia,

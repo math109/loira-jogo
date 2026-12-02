@@ -1,0 +1,156 @@
+{
+	"personagens": {
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"RAIMUNDO": {
+			"nome": "Seu Raimundo",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "MARINA",
+			"texto": "...",
+			"proximo": "m1"
+		},
+		"m1": {
+			"quem": "MARINA",
+			"texto": "Eu chamei. Três vezes. Você também ouviu, não foi?",
+			"proximo": "escolha"
+		},
+		"escolha": {
+			"quem": "BIA",
+			"tipo": "escolha",
+			"id_escolha": "marina",
+			"texto": "O que eu digo para ela?",
+			"opcoes": [
+				{
+					"texto": "\"Eu vi e fiquei calada. Me desculpa.\"",
+					"empatia": 2,
+					"relatorio": "Você disse que viu e se calou.",
+					"efeitos": {
+						"flag": "confronto_desculpa"
+					},
+					"proximo": "desc1"
+				},
+				{
+					"texto": "Ler o bilhete de Helena em voz alta.",
+					"empatia": 2,
+					"relatorio": "Você entregou o bilhete que ninguém entregou.",
+					"efeitos": {
+						"flag": "confronto_bilhete"
+					},
+					"proximo": "bil1",
+					"se": {
+						"flag": "pegou_bilhete_helena"
+					}
+				},
+				{
+					"texto": "\"Foi há 28 anos. Não é culpa minha.\"",
+					"empatia": -1,
+					"relatorio": "Você disse que não era com você.",
+					"efeitos": {
+						"flag": "confronto_recuou",
+						"medo": 100
+					},
+					"proximo": "rec1"
+				},
+				{
+					"texto": "Gritar para ela sumir.",
+					"empatia": -2,
+					"relatorio": "Você pediu que ela sumisse.",
+					"efeitos": {
+						"flag": "confronto_gritou",
+						"medo": 60
+					},
+					"proximo": "gri1"
+				}
+			]
+		},
+		"desc1": {
+			"quem": "BIA",
+			"texto": "Eu ouvi. Eu vi. E fiquei calada. Me desculpa, Marina.",
+			"proximo": "desc2"
+		},
+		"desc2": {
+			"quem": "BIA",
+			"texto": "(mais baixo) Eu vi. Eu sempre vi. Eu só... nunca falei.",
+			"proximo": "desc3"
+		},
+		"desc3": {
+			"quem": "BIA",
+			"tipo": "pensamento",
+			"texto": "Marina escuta. O sussurro para.",
+			"efeitos": {
+				"final": true
+			},
+			"proximo": "fim"
+		},
+		"bil1": {
+			"quem": "BIA",
+			"tipo": "pensamento",
+			"texto": "Desdobro o papel devagar.",
+			"proximo": "bil2"
+		},
+		"bil2": {
+			"quem": "BIA",
+			"texto": "\"Marina, posso sentar contigo amanhã?\"",
+			"proximo": "bil3"
+		},
+		"bil3": {
+			"quem": "MARINA",
+			"texto": "(a voz embargada) Posso... sim. Pode.",
+			"efeitos": {
+				"final": true
+			},
+			"proximo": "fim"
+		},
+		"rec1": {
+			"quem": "BIA",
+			"texto": "Isso foi há 28 anos. Não é culpa minha.",
+			"proximo": "rec2"
+		},
+		"rec2": {
+			"quem": "BIA",
+			"tipo": "pensamento",
+			"texto": "O espelho embaça de uma vez. Eu recuo até a porta, sem conseguir olhar para ela.",
+			"efeitos": {
+				"final": true
+			},
+			"proximo": "fim"
+		},
+		"gri1": {
+			"quem": "BIA",
+			"texto": "Some! Some daqui!",
+			"proximo": "gri2"
+		},
+		"gri2": {
+			"quem": "MARINA",
+			"texto": "Por que você riu?",
+			"proximo": "gri3"
+		},
+		"gri3": {
+			"quem": "BIA",
+			"tipo": "pensamento",
+			"texto": "O vidro racha de ponta a ponta. Ela avança até encostar no espelho.",
+			"efeitos": {
+				"final": true
+			},
+			"proximo": "fim"
+		}
+	}
+}

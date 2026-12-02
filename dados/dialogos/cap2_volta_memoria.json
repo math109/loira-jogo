@@ -1,0 +1,23 @@
+{
+	"personagens": {
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "BIA",
+			"tipo": "pensamento",
+			"texto": "Algodãozinho. E uma menina escreveu um bilhete para ela... que nunca chegou.",
+			"proximo": "n1"
+		},
+		"n1": {
+			"quem": "BIA",
+			"tipo": "pensamento",
+			"texto": "Tem mais alguém aqui. Na cabine de estudo, lá no fundo.",
+			"proximo": "fim"
+		}
+	}
+}

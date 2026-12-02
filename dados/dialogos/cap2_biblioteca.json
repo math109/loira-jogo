@@ -1,0 +1,66 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"S2": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"S3": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"HELENA": {
+			"nome": "Helena",
+			"cor": "#c8e6b0"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"texto": "Estantes altas formam corredores estreitos. Uma luz de emergência verde sobre o balcão, carrinhos de livros abandonados, uma goteira.",
+			"proximo": "n1",
+			"tipo": "pensamento"
+		},
+		"n1": {
+			"quem": "BIA",
+			"texto": "Ela está aqui dentro. Não posso fazer barulho.",
+			"proximo": "fim",
+			"tipo": "pensamento"
+		}
+	}
+}

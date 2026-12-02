@@ -1,0 +1,92 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"THEO": {
+			"nome": "Théo",
+			"cor": "#ffd0a8",
+			"retrato": "res://assets/retratos/theo_base.jpeg"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_viva_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"TELA": {
+			"nome": "Tela verde",
+			"cor": "#7dff8a"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"RAIMUNDO2": {
+			"nome": "Seu Raimundo",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"EST": {
+			"nome": "Estudante",
+			"cor": "#9a9a9a"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"texto": "Marina chega perto de uma cadeira livre. Alguém coloca a mochila em cima.",
+			"proximo": "n1",
+			"tipo": "pensamento"
+		},
+		"n1": {
+			"quem": "EST",
+			"texto": "(sem olhar) Tá ocupado.",
+			"proximo": "n2"
+		},
+		"n2": {
+			"quem": "NARRADOR",
+			"texto": "Ela passa pela mesa da Turma do Fundo. Uma perna se estica no caminho. A bandeja cai.",
+			"proximo": "n3",
+			"tipo": "pensamento"
+		},
+		"n3": {
+			"quem": "NARRADOR",
+			"texto": "O salão inteiro para por um segundo, e a risada começa numa mesa e se espalha por todas.",
+			"proximo": "n4",
+			"tipo": "pensamento"
+		},
+		"n4": {
+			"quem": "S1",
+			"texto": "Ih, a Loirinha tá sem equilíbrio hoje.",
+			"proximo": "fim",
+			"efeitos": {
+				"flag": "bandeja_caiu",
+				"aviso": "E: recolher as coisas do chão"
+			}
+		}
+	}
+}

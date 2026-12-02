@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://dxu1umrgv450h"]
+
+[ext_resource type="Script" uid="uid://bfbwmdsu28epy" path="res://scripts/fases/fase.gd" id="1_fase"]
+[ext_resource type="Texture2D" uid="uid://bxc3xiv73l3te" path="res://assets/cenarios/subsolo.png" id="2_fundo"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
+[ext_resource type="AudioStream" uid="uid://ceshu6n3xwmv1" path="res://assets/audio/ambiente/WaterDrops2.mp3" id="4_amb"]
+[ext_resource type="PackedScene" uid="uid://b71q8c0tmawon" path="res://cenas/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" uid="uid://c3f7b47o50ho1" path="res://cenas/objetos/caderno_salvar.tscn" id="6_ibna5"]
+[ext_resource type="Script" uid="uid://clu5vwgqnui13" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
+[ext_resource type="Script" uid="uid://baheiuy0qhml5" path="res://scripts/objetos/porta.gd" id="8_porta"]
+[ext_resource type="Script" uid="uid://pii8dnc00ogs" path="res://scripts/fases/entrada.gd" id="9_entrada"]
+[ext_resource type="Script" uid="uid://dtq12tta7xjqd" path="res://scripts/fases/recorte.gd" id="10_recorte"]
+[ext_resource type="AudioStream" uid="uid://cwdftnlrmg5yn" path="res://assets/audio/musica/04_tensao_camada_2.ogg" id="snd_1"]
+[ext_resource type="AudioStream" uid="uid://b7ydbkepvthyy" path="res://assets/audio/ambiente/15_lampada_zumbido.wav" id="snd_2"]
+[ext_resource type="AudioStream" uid="uid://c85c4ro6jt7ah" path="res://assets/audio/sfx/passosMolhados.mp3" id="snd_passos"]
+[ext_resource type="Script" uid="uid://da7y7bpnpcfft" path="res://scripts/objetos/interagivel_condicional.gd" id="x1"]
+[ext_resource type="Script" uid="uid://d3ml6ru6wcocw" path="res://scripts/objetos/ao_completar.gd" id="x2"]
+[ext_resource type="Script" uid="uid://dqvpn2g22d0d0" path="res://scripts/objetos/aparece_com_flag.gd" id="x3"]
+[ext_resource type="Texture2D" uid="uid://gptlre41ymke" path="res://assets/personagens/loira.png" id="x4"]
+[ext_resource type="Script" uid="uid://bfpr3sl5rn4gs" path="res://scripts/efeitos/particulas.gd" id="x5"]
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Topo"]
+size = Vector2(640, 255)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Esquerda"]
+size = Vector2(40, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Direita"]
+size = Vector2(8, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Baixo"]
+size = Vector2(640, 76)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_CantoDir"]
+size = Vector2(100, 140)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Carteiras"]
+size = Vector2(140, 40)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Prateleira"]
+size = Vector2(100, 26)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Aquecedor"]
+size = Vector2(39, 32)
+
+[sub_resource type="RectangleShape2D" id="A_PowerBank"]
+size = Vector2(20, 14)
+
+[sub_resource type="RectangleShape2D" id="A_Riscos"]
+size = Vector2(60, 12)
+
+[sub_resource type="RectangleShape2D" id="A_Presilha"]
+size = Vector2(30, 14)
+
+[sub_resource type="RectangleShape2D" id="P_Hall"]
+size = Vector2(40, 30)
+
+[sub_resource type="RectangleShape2D" id="P_EscadaBanheiro"]
+size = Vector2(30, 60)
+
+[node name="Subsolo" type="Node2D" unique_id=329416020]
+script = ExtResource("1_fase")
+dialogo_ao_entrar = "res://dados/dialogos/cap5_subsolo.json"
+som_dos_passos = ExtResource("snd_passos")
+volume_dos_passos = -11.5
+
+[node name="Escuridao" type="CanvasModulate" parent="." unique_id=325414878]
+color = Color(0.07, 0.07, 0.1, 1)
+
+[node name="Fundo" type="Sprite2D" parent="." unique_id=773061413]
+texture = ExtResource("2_fundo")
+centered = false
+
+[node name="Paredes" type="StaticBody2D" parent="." unique_id=1913377994]
+
+[node name="Topo" type="CollisionShape2D" parent="Paredes" unique_id=1513701003]
+position = Vector2(320, 127.5)
+shape = SubResource("S_Paredes_Topo")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Paredes" unique_id=2010242399]
+position = Vector2(20, 214)
+shape = SubResource("S_Paredes_Esquerda")
+
+[node name="Direita" type="CollisionShape2D" parent="Paredes" unique_id=1299775173]
+position = Vector2(636, 214)
+shape = SubResource("S_Paredes_Direita")
+
+[node name="Baixo" type="CollisionShape2D" parent="Paredes" unique_id=216377986]
+position = Vector2(320, 390)
+shape = SubResource("S_Paredes_Baixo")
+
+[node name="CantoDir" type="CollisionShape2D" parent="Paredes" unique_id=687440511]
+position = Vector2(590, 70)
+shape = SubResource("S_Paredes_CantoDir")
+
+[node name="Moveis" type="StaticBody2D" parent="." unique_id=798693994]
+
+[node name="Carteiras" type="CollisionShape2D" parent="Moveis" unique_id=1992998615]
+position = Vector2(165, 252)
+shape = SubResource("S_Moveis_Carteiras")
+
+[node name="Prateleira" type="CollisionShape2D" parent="Moveis" unique_id=1701057699]
+position = Vector2(395, 239)
+shape = SubResource("S_Moveis_Prateleira")
+
+[node name="Aquecedor" type="CollisionShape2D" parent="Moveis" unique_id=1846554167]
+position = Vector2(507.5, 242)
+shape = SubResource("S_Moveis_Aquecedor")
+
+[node name="Interagiveis" type="Node2D" parent="." unique_id=696903811]
+
+[node name="PowerBank" type="Area2D" parent="Interagiveis" unique_id=2088017853]
+position = Vector2(395, 262)
+script = ExtResource("7_inter")
+acao = 2
+texto = "Um power bank esquecido."
+item_id = "power_bank"
+altura_do_aviso = 30.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/PowerBank" unique_id=1241501962]
+shape = SubResource("A_PowerBank")
+
+[node name="Riscos" type="Area2D" parent="Interagiveis" unique_id=141347547]
+position = Vector2(270, 262)
+script = ExtResource("x1")
+texto_ok = "Riscos de calouros de muitos anos: \"chame três vezes\", \"a loira pega quem ri\". Tanto tempo contando a história dela. E ninguém escreveu o nome dela."
+marca_flag = "fragmento:F19"
+texto = "Riscos na parede."
+altura_do_aviso = 70.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Riscos" unique_id=1468449045]
+shape = SubResource("A_Riscos")
+
+[node name="Presilha" type="Area2D" parent="Interagiveis" unique_id=416339951]
+position = Vector2(110, 335)
+script = ExtResource("x1")
+texto_ok = "Uma presilha de cabelo esquecida num degrau. Foi por aqui que levaram a Marina."
+marca_flag = "fragmento:F11"
+texto = "Alguma coisa num degrau."
+altura_do_aviso = 30.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Presilha" unique_id=1190265688]
+shape = SubResource("A_Presilha")
+
+[node name="CadernoSalvar" parent="Interagiveis" unique_id=983079922 instance=ExtResource("6_ibna5")]
+position = Vector2(600, 320)
+
+[node name="Portas" type="Node2D" parent="." unique_id=1073580027]
+
+[node name="Hall" type="Area2D" parent="Portas" unique_id=181399151]
+position = Vector2(592, 318)
+script = ExtResource("8_porta")
+cena_destino = "res://cenas/cap4/hall.tscn"
+entrada_destino = "subsolo"
+automatica = true
+sem_som = true
+
+[node name="Forma" type="CollisionShape2D" parent="Portas/Hall" unique_id=692081973]
+shape = SubResource("P_Hall")
+
+[node name="EscadaBanheiro" type="Area2D" parent="Portas" unique_id=330285849]
+position = Vector2(60, 280)
+script = ExtResource("8_porta")
+cena_destino = "res://cenas/cap5/corredor_banheiro.tscn"
+entrada_destino = "escada"
+trancada = true
+abre_com_flag = "loira_apontou"
+texto = "A escada sobe para o banheiro. Tem alguma coisa nos degraus."
+altura_do_aviso = 60.0
+
+[node name="Forma" type="CollisionShape2D" parent="Portas/EscadaBanheiro" unique_id=788528459]
+shape = SubResource("P_EscadaBanheiro")
+
+[node name="Entradas" type="Node2D" parent="." unique_id=35861593]
+
+[node name="hall" type="Marker2D" parent="Entradas" unique_id=1526687694]
+position = Vector2(560, 320)
+script = ExtResource("9_entrada")
+olhando = Vector2(-1, 0)
+
+[node name="Recortes" type="Node2D" parent="." unique_id=936163712]
+y_sort_enabled = true
+
+[node name="Carteiras" type="Polygon2D" parent="Recortes" unique_id=2051858181]
+position = Vector2(0, 272)
+offset = Vector2(0, -272)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 272)
+polygon = PackedVector2Array(90, 150, 240, 150, 240, 273, 90, 273)
+script = ExtResource("10_recorte")
+base = 272.0
+
+[node name="Prateleira" type="Polygon2D" parent="Recortes" unique_id=1585766860]
+position = Vector2(0, 252)
+offset = Vector2(0, -252)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 252)
+polygon = PackedVector2Array(343, 105, 447, 105, 447, 253, 343, 253)
+script = ExtResource("10_recorte")
+base = 252.0
+
+[node name="Aquecedor" type="Polygon2D" parent="Recortes" unique_id=1386224578]
+position = Vector2(0, 258)
+offset = Vector2(0, -258)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 258)
+polygon = PackedVector2Array(486, 140, 529, 140, 529, 259, 486, 259)
+script = ExtResource("10_recorte")
+base = 258.0
+
+[node name="LoiraAponta" type="Node" parent="." unique_id=1360253118]
+script = ExtResource("x2")
+precisa = Array[String](["fragmento:F11", "fragmento:F19"])
+dialogo = "res://dados/dialogos/cap5_loira_aponta.json"
+
+[node name="LoiraNoTopo" type="Sprite2D" parent="." unique_id=18762725]
+modulate = Color(1.2, 1.25, 1.4, 0.9)
+position = Vector2(62, 236)
+texture = ExtResource("x4")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 6
+script = ExtResource("x3")
+aparece = "loira_no_topo"
+some = "loira_apontou"
+
+[node name="Poeira" type="CPUParticles2D" parent="." unique_id=2030688953]
+position = Vector2(330, 300)
+script = ExtResource("x5")
+area = Vector2(290, 60)
+
+[node name="Bia" parent="." unique_id=239159050 instance=ExtResource("3_bia")]
+position = Vector2(560, 320)
+
+[node name="Ambiente" type="AudioStreamPlayer" parent="." unique_id=740416511 groups=["som_em_loop"]]
+stream = ExtResource("snd_1")
+volume_db = -9.0
+autoplay = true
+bus = &"Music"
+
+[node name="HUD" parent="." unique_id=496638524 instance=ExtResource("6_hud")]
+
+[node name="Goteira" type="AudioStreamPlayer2D" parent="." unique_id=440078076 groups=["som_em_loop"]]
+position = Vector2(510, 230)
+stream = ExtResource("4_amb")
+volume_db = 8.0
+autoplay = true
+max_distance = 600.0
+bus = &"SFX"
+
+[node name="ZumbidoLampada" type="AudioStreamPlayer2D" parent="." unique_id=265952844 groups=["som_em_loop"]]
+position = Vector2(320, 100)
+stream = ExtResource("snd_2")
+volume_db = -12.0
+autoplay = true
+max_distance = 350.0
+bus = &"SFX"

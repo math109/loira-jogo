@@ -1,0 +1,65 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"THEO": {
+			"nome": "Théo",
+			"cor": "#ffd0a8",
+			"retrato": "res://assets/retratos/theo_base.jpeg"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "???",
+			"cor": "#ffe6a8",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"texto": "Ônibus da turma da noite. Janelas embaçadas, chuva fraca. Bia, Théo, Yasmin e Davi se conheceram na fila do embarque.",
+			"proximo": "n1",
+			"tipo": "pensamento"
+		},
+		"n1": {
+			"quem": "THEO",
+			"texto": "Primeiro dia de aula e eu já estou cansado. Isso é um recorde, viu?",
+			"proximo": "n2"
+		},
+		"n2": {
+			"quem": "YASMIN",
+			"texto": "Você só ficou acordado a viagem inteira porque estava falando.",
+			"proximo": "n3"
+		},
+		"n3": {
+			"quem": "DAVI",
+			"texto": "(olhando o celular) Será que a gente vai achar o bloco certo? A mensagem do coordenador era meio confusa.",
+			"proximo": "n4"
+		},
+		"n4": {
+			"quem": "BIA",
+			"texto": "(baixinho) Fica tranquilo. Eu salvei o mapa.",
+			"proximo": "n5"
+		},
+		"n5": {
+			"quem": "THEO",
+			"texto": "Ela fala! Gente, a Bia fala! Vai ser a nossa guia.",
+			"proximo": "fim"
+		}
+	}
+}

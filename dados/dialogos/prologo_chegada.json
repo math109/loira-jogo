@@ -1,0 +1,15 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"tipo": "pensamento",
+			"texto": "O ônibus para no Portão 3. Campus quase vazio, névoa, vento e grilos. Um rádio chia ao longe. Quatro veteranos com lanternas esperam no caminho.",
+			"proximo": "fim"
+		}
+	}
+}

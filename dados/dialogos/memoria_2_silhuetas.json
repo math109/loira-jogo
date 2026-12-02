@@ -1,0 +1,94 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_viva_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"S2": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"S3": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"HELENA": {
+			"nome": "Helena",
+			"cor": "#c8e6b0"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "S1",
+			"texto": "(cochicho) Olha o tom.",
+			"proximo": "n1"
+		},
+		"n1": {
+			"quem": "S2",
+			"texto": "Psiu, ela vai ouvir.",
+			"proximo": "n2"
+		},
+		"n2": {
+			"quem": "S1",
+			"texto": "Ela não fala nada. Ela nunca fala.",
+			"proximo": "n3"
+		},
+		"n3": {
+			"quem": "NARRADOR",
+			"texto": "O nariz de Marina começa a sangrar, como sempre que fica nervosa. Ela inclina a cabeça e tira do bolso um pedaço de algodão, com o gesto rápido de quem já fez isso muitas vezes.",
+			"proximo": "n4",
+			"tipo": "pensamento"
+		},
+		"n4": {
+			"quem": "S3",
+			"texto": "(alto o bastante) Olha aí, o algodãozinho.",
+			"proximo": "n5"
+		},
+		"n5": {
+			"quem": "NARRADOR",
+			"texto": "Risadas abafadas.",
+			"proximo": "n6",
+			"tipo": "pensamento"
+		},
+		"n6": {
+			"quem": "MARINA",
+			"texto": "(para si) Quando eu fico nervosa acontece. Só isso.",
+			"proximo": "fim",
+			"efeitos": {
+				"fragmento": "F09"
+			}
+		}
+	}
+}

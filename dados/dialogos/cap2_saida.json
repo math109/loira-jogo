@@ -1,0 +1,103 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"S2": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"S3": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"HELENA": {
+			"nome": "Helena",
+			"cor": "#c8e6b0"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"texto": "Na última estante antes da saída, a Loira dobra o corredor e fica de frente para Yasmin. Bia prende a respiração.",
+			"proximo": "n1",
+			"tipo": "pensamento"
+		},
+		"n1": {
+			"quem": "NARRADOR",
+			"texto": "Yasmin não consegue se mexer. A Loira não avança. Inclina a cabeça, como quem reconhece alguém.",
+			"proximo": "n2",
+			"tipo": "pensamento"
+		},
+		"n2": {
+			"quem": "LOIRA",
+			"texto": "(sussurro) Com você também ninguém fez nada.",
+			"proximo": "n3"
+		},
+		"n3": {
+			"quem": "YASMIN",
+			"texto": "(quase sem voz) ...Ninguém.",
+			"proximo": "n4"
+		},
+		"n4": {
+			"quem": "NARRADOR",
+			"texto": "A Loira se afasta devagar e some entre as estantes.",
+			"proximo": "n5",
+			"tipo": "pensamento"
+		},
+		"n5": {
+			"quem": "YASMIN",
+			"texto": "(tremendo) Ela... me deixou passar.",
+			"proximo": "n6",
+			"efeitos": {
+				"mensagem": [
+					"Calouros Noite",
+					"Théo",
+					"[foto: o laboratório com todos os monitores acesos]"
+				]
+			}
+		},
+		"n6": {
+			"quem": "BIA",
+			"texto": "Uma foto do Théo. O laboratório. Ele está lá.",
+			"proximo": "fim",
+			"tipo": "pensamento",
+			"efeitos": {
+				"flag": "biblioteca_ok"
+			}
+		}
+	}
+}

@@ -1,0 +1,43 @@
+{
+	"personagens": {
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"RAIMUNDO": {
+			"nome": "Seu Raimundo",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "RAIMUNDO",
+			"texto": "Faz vinte e oito anos que eu não subo essa escada.",
+			"proximo": "b1"
+		},
+		"b1": {
+			"quem": "BIA",
+			"tipo": "pensamento",
+			"texto": "Azulejos, uma lâmpada, o espelho trincado. E ela. Do outro lado do vidro.",
+			"proximo": "b2"
+		},
+		"b2": {
+			"quem": "BIA",
+			"tipo": "pensamento",
+			"texto": "Todo mundo parou na porta. Alguém tem que ir até o espelho.",
+			"proximo": "fim"
+		}
+	}
+}

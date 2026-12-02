@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://xxoegqjrw6m6"]
+
+[ext_resource type="Script" uid="uid://bfbwmdsu28epy" path="res://scripts/fases/fase.gd" id="1_fase"]
+[ext_resource type="Texture2D" uid="uid://0pgkln0pp87o" path="res://assets/cenarios/entre_blocos.png" id="2_fundo"]
+[ext_resource type="PackedScene" uid="uid://c3f7b47o50ho1" path="res://cenas/objetos/caderno_salvar.tscn" id="3_0hrge"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
+[ext_resource type="AudioStream" uid="uid://b1nojmobxdccq" path="res://assets/audio/ambiente/19_vento_noite.wav" id="4_amb"]
+[ext_resource type="PackedScene" uid="uid://b71q8c0tmawon" path="res://cenas/ui/hud.tscn" id="6_hud"]
+[ext_resource type="Script" uid="uid://baheiuy0qhml5" path="res://scripts/objetos/porta.gd" id="8_porta"]
+[ext_resource type="Script" uid="uid://pii8dnc00ogs" path="res://scripts/fases/entrada.gd" id="9_entrada"]
+[ext_resource type="Script" uid="uid://dtq12tta7xjqd" path="res://scripts/fases/recorte.gd" id="10_recorte"]
+[ext_resource type="AudioStream" uid="uid://suvh7sk70aq3" path="res://assets/audio/ambiente/20_insetos_noite.wav" id="s0"]
+[ext_resource type="Texture2D" uid="uid://gptlre41ymke" path="res://assets/personagens/loira.png" id="x1"]
+[ext_resource type="Script" uid="uid://dqvpn2g22d0d0" path="res://scripts/objetos/aparece_com_flag.gd" id="x2"]
+[ext_resource type="Script" uid="uid://cf6m78ipncjgg" path="res://scripts/objetos/gatilho.gd" id="x3"]
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BlocoD"]
+size = Vector2(415, 372)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BlocoE"]
+size = Vector2(415, 372)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Esquerda"]
+size = Vector2(20, 640)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Direita"]
+size = Vector2(20, 640)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Baixo"]
+size = Vector2(960, 20)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Quiosque"]
+size = Vector2(130, 58)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_PostesEsq"]
+size = Vector2(15, 98)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_PostesDir"]
+size = Vector2(15, 98)
+
+[sub_resource type="RectangleShape2D" id="P_Biblioteca"]
+size = Vector2(110, 14)
+
+[sub_resource type="RectangleShape2D" id="P_VoltarEscada"]
+size = Vector2(130, 10)
+
+[sub_resource type="RectangleShape2D" id="xr4"]
+size = Vector2(160, 40)
+
+[node name="Passarela" type="Node2D" unique_id=113804833]
+script = ExtResource("1_fase")
+
+[node name="Escuridao" type="CanvasModulate" parent="." unique_id=335226961]
+color = Color(0.2, 0.22, 0.36, 1)
+
+[node name="Fundo" type="Sprite2D" parent="." unique_id=846863007]
+texture = ExtResource("2_fundo")
+centered = false
+
+[node name="Paredes" type="StaticBody2D" parent="." unique_id=1852439752]
+
+[node name="BlocoD" type="CollisionShape2D" parent="Paredes" unique_id=1800733606]
+position = Vector2(207.5, 186)
+shape = SubResource("S_Paredes_BlocoD")
+
+[node name="BlocoE" type="CollisionShape2D" parent="Paredes" unique_id=1732288560]
+position = Vector2(752.5, 186)
+shape = SubResource("S_Paredes_BlocoE")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Paredes" unique_id=428516357]
+position = Vector2(-10, 320)
+shape = SubResource("S_Paredes_Esquerda")
+
+[node name="Direita" type="CollisionShape2D" parent="Paredes" unique_id=1103408209]
+position = Vector2(970, 320)
+shape = SubResource("S_Paredes_Direita")
+
+[node name="Baixo" type="CollisionShape2D" parent="Paredes" unique_id=1473033540]
+position = Vector2(480, 650)
+shape = SubResource("S_Paredes_Baixo")
+
+[node name="Moveis" type="StaticBody2D" parent="." unique_id=1379971803]
+
+[node name="Quiosque" type="CollisionShape2D" parent="Moveis" unique_id=1968079940]
+position = Vector2(735, 433)
+shape = SubResource("S_Moveis_Quiosque")
+
+[node name="PostesEsq" type="CollisionShape2D" parent="Moveis" unique_id=698398851]
+position = Vector2(432.5, 421)
+shape = SubResource("S_Moveis_PostesEsq")
+
+[node name="PostesDir" type="CollisionShape2D" parent="Moveis" unique_id=1614466368]
+position = Vector2(527.5, 421)
+shape = SubResource("S_Moveis_PostesDir")
+
+[node name="Interagiveis" type="Node2D" parent="." unique_id=2044342851]
+
+[node name="CadernoSalvar" parent="Interagiveis" unique_id=983079922 instance=ExtResource("3_0hrge")]
+position = Vector2(520, 580)
+
+[node name="Portas" type="Node2D" parent="." unique_id=1224479732]
+
+[node name="Biblioteca" type="Area2D" parent="Portas" unique_id=1921573941]
+position = Vector2(735, 476)
+script = ExtResource("8_porta")
+cena_destino = "res://cenas/cap2/biblioteca.tscn"
+entrada_destino = "passarela"
+texto = "Bloco E. A biblioteca."
+altura_do_aviso = 70.0
+
+[node name="Forma" type="CollisionShape2D" parent="Portas/Biblioteca" unique_id=1659073912]
+shape = SubResource("P_Biblioteca")
+
+[node name="VoltarEscada" type="Area2D" parent="Portas" unique_id=955671505]
+position = Vector2(480, 636)
+script = ExtResource("8_porta")
+cena_destino = "res://cenas/fases/porta_escada.tscn"
+entrada_destino = "grade"
+automatica = true
+sem_som = true
+
+[node name="Forma" type="CollisionShape2D" parent="Portas/VoltarEscada" unique_id=1155537570]
+shape = SubResource("P_VoltarEscada")
+
+[node name="Entradas" type="Node2D" parent="." unique_id=437617554]
+
+[node name="escada" type="Marker2D" parent="Entradas" unique_id=1255280337]
+position = Vector2(480, 600)
+script = ExtResource("9_entrada")
+olhando = Vector2(0, -1)
+
+[node name="biblioteca" type="Marker2D" parent="Entradas" unique_id=1480079086]
+position = Vector2(735, 500)
+script = ExtResource("9_entrada")
+
+[node name="Recortes" type="Node2D" parent="." unique_id=971004012]
+y_sort_enabled = true
+
+[node name="Quiosque" type="Polygon2D" parent="Recortes" unique_id=195562204]
+position = Vector2(0, 460)
+offset = Vector2(0, -460)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 460)
+polygon = PackedVector2Array(668, 308, 802, 308, 802, 464, 668, 464)
+script = ExtResource("10_recorte")
+base = 460.0
+
+[node name="Telhado" type="Polygon2D" parent="Recortes" unique_id=1047405107]
+position = Vector2(0, 470)
+offset = Vector2(0, -470)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 470)
+polygon = PackedVector2Array(424, 0, 536, 0, 536, 472, 424, 472)
+script = ExtResource("10_recorte")
+base = 470.0
+
+[node name="LoiraNoVidro" type="Sprite2D" parent="." unique_id=1961239759]
+modulate = Color(0.8, 0.9, 1, 0.55)
+position = Vector2(228, 346)
+texture = ExtResource("x1")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+script = ExtResource("x2")
+aparece = "viu_loira_vidro"
+some = "loira_sumiu_vidro"
+
+[node name="Vidro" type="Area2D" parent="." unique_id=753169392]
+position = Vector2(480, 500)
+script = ExtResource("x3")
+dialogo = "res://dados/dialogos/cap2_passarela.json"
+
+[node name="Forma" type="CollisionShape2D" parent="Vidro" unique_id=1224487473]
+shape = SubResource("xr4")
+
+[node name="Bia" parent="." unique_id=353140524 instance=ExtResource("3_bia")]
+position = Vector2(480, 600)
+
+[node name="Ambiente" type="AudioStreamPlayer" parent="." unique_id=555944768 groups=["som_em_loop"]]
+stream = ExtResource("4_amb")
+volume_db = -5.0
+autoplay = true
+bus = &"Music"
+
+[node name="Grilos" type="AudioStreamPlayer2D" parent="." unique_id=491686307 groups=["som_em_loop"]]
+position = Vector2(300, 500)
+stream = ExtResource("s0")
+autoplay = true
+max_distance = 900.0
+bus = &"SFX"
+
+[node name="HUD" parent="." unique_id=333467752 instance=ExtResource("6_hud")]

@@ -1,0 +1,111 @@
+{
+	"bom": {
+		"titulo": "Final bom: \"Ouvida\"",
+		"fundo": "res://assets/cenarios/parada_amanhecer.png",
+		"musica": "res://assets/audio/musica/07_final_bom_ouvida.ogg",
+		"falas": [
+			[
+				"",
+				"Seu Raimundo gira a chave que guardou por 28 anos. Davi segura a porta para que ela não se feche de novo."
+			],
+			[
+				"DAVI",
+				"Eu sempre ria quando todo mundo ria. Hoje não vou rir."
+			],
+			[
+				"",
+				"A porta se abre. Marina sorri pela primeira vez, como a menina que foi."
+			],
+			[
+				"MARINA",
+				"Obrigada por olhar."
+			],
+			[
+				"MARINA",
+				"Pode ficar um pouco?"
+			],
+			[
+				"BIA",
+				"Posso."
+			],
+			[
+				"",
+				"Ela sai pela porta, e o amanhecer entra pelos vidros do corredor. Os portões se abrem."
+			],
+			[
+				"",
+				"Na manhã seguinte, o contato \"Júlia\" volta ao celular. Bia escreve:"
+			],
+			[
+				"BIA",
+				"Oi. Eu vi o que aconteceu com você. Eu devia ter falado. Me desculpa."
+			],
+			[
+				"",
+				"No ônibus da turma da noite, Bia senta ao lado de uma caloura sozinha."
+			]
+		]
+	},
+	"neutro": {
+		"titulo": "Final neutro: \"Amanhecer\"",
+		"fundo": "res://assets/cenarios/parada_amanhecer.png",
+		"musica": "res://assets/audio/musica/08_final_neutro_amanhecer.ogg",
+		"falas": [
+			[
+				"",
+				"Os portões se abrem ao amanhecer. O grupo se reúne no ponto de ônibus, cansado, sem entender direito."
+			],
+			[
+				"",
+				"No vidro do ônibus, o reflexo de uma menina loira que parece querer dizer alguma coisa."
+			],
+			[
+				"",
+				"O ônibus parte. A lenda continua, e a história de Marina fica incompleta."
+			]
+		]
+	},
+	"ruim": {
+		"titulo": "Final ruim: \"O Ciclo\"",
+		"fundo": "res://assets/cenarios/parada.png",
+		"musica": "res://assets/audio/musica/09_final_ruim_ciclo.ogg",
+		"falas": [
+			[
+				"",
+				"Os portões se abrem. Mas é noite de novo."
+			],
+			[
+				"",
+				"Calouros novos chegam ao portão, e um grupo de veteranos os espera. Atrás deles, o reflexo pálido de Marina."
+			],
+			[
+				"MARINA",
+				"(sussurro) Você me chamou?"
+			]
+		],
+		"noite": 0.72
+	},
+	"frase_final": "Quem assiste também participa. Uma porta aberta, uma pergunta (\"você está bem?\") ou sentar do lado de alguém podem mudar uma noite inteira.",
+	"apoio": [
+		"Se essa história mexeu com você",
+		"Se você está passando por bullying, ou viu alguém passar, não precisa resolver isso sozinho. Converse com alguém em quem confia.",
+		"Se precisar conversar agora, o CVV atende de graça, a qualquer hora, pelo 188."
+	],
+	"nomes_escolhas": {
+		"trote": "1. O trote",
+		"davi": "2. Davi",
+		"yasmin": "3. Yasmin",
+		"theo": "4. Théo",
+		"raimundo": "5. Seu Raimundo",
+		"marina": "6. Marina"
+	},
+	"creditos": [
+		"THE BLONDE",
+		"Ana Laura",
+		"Isadora",
+		"João Pedro",
+		"Lara",
+		"Matheus",
+		"Computação Gráfica — UNIFOR — 2026"
+	]
+}

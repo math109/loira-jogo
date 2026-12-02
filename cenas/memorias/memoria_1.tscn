@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://scripts/fases/fase.gd" id="1_fase"]
 [ext_resource type="Texture2D" path="res://assets/cenarios/campus_1998.png" id="2_fundo"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/fases/entrada.gd" id="9_entrada"]
 [ext_resource type="Script" path="res://scripts/fases/recorte.gd" id="10_recorte"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambiente/onibus.mp3" id="s0"]
+[ext_resource type="Script" path="res://scripts/memorias/saida_da_memoria.gd" id="20_saida"]
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_Predio"]
 size = Vector2(960, 290)
@@ -21,6 +22,9 @@ size = Vector2(20, 640)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_BordaDireita"]
 size = Vector2(20, 640)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Onibus"]
+size = Vector2(354, 36)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_Orelhao"]
 size = Vector2(12, 14)
@@ -84,6 +88,10 @@ shape = SubResource("S_Paredes_BordaDireita")
 
 [node name="Moveis" type="StaticBody2D" parent="."]
 
+[node name="Onibus" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(783, 487)
+shape = SubResource("S_Moveis_Onibus")
+
 [node name="Orelhao" type="CollisionShape2D" parent="Moveis"]
 position = Vector2(9, 470)
 shape = SubResource("S_Moveis_Orelhao")
@@ -111,6 +119,10 @@ shape = SubResource("S_Moveis_Plantas")
 [node name="BancoParede" type="CollisionShape2D" parent="Moveis"]
 position = Vector2(236, 312)
 shape = SubResource("S_Moveis_BancoParede")
+
+[node name="SaidaDaMemoria" type="Node" parent="."]
+script = ExtResource("20_saida")
+dialogo_ao_voltar = "res://dados/dialogos/memoria_1_volta.json"
 
 [node name="Interagiveis" type="Node2D" parent="."]
 
@@ -187,18 +199,26 @@ offset = Vector2(0, -412)
 polygon = PackedVector2Array(655, 330, 915, 330, 915, 415, 655, 415)
 base = 412.0
 
-[node name="Bia" parent="." instance=ExtResource("3_bia")]
+[node name="OnibusRecorte" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 628)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -628)
+polygon = PackedVector2Array(612, 438, 960, 438, 960, 640, 612, 640)
+base = 628.0
+
+[node name="Bia" parent="."instance=ExtResource("3_bia")]
 position = Vector2(480, 420)
 
 [node name="Ambiente" type="AudioStreamPlayer" parent="." groups=["som_em_loop"]]
 stream = ExtResource("4_amb")
-volume_db = -8.0
+volume_db = -10.0
 autoplay = true
 bus = &"Music"
 
 [node name="Onibus" type="AudioStreamPlayer2D" parent="." groups=["som_em_loop"]]
 position = Vector2(800, 560)
 stream = ExtResource("s0")
+volume_db = -6.0
 autoplay = true
 max_distance = 500.0
 bus = &"SFX"

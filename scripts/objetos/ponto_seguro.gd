@@ -7,6 +7,8 @@ extends Interagivel
 ## O que a Bia pergunta (o "Texto" do Inspector, se tiver, vem antes como pensamento).
 @export var pergunta := "Aqui parece seguro. Anoto onde parei?"
 
+const SOM_SALVOU := preload("res://assets/audio/sfx/29_ponto_seguro.wav")
+
 
 func interagir() -> void:
 	var nos := {
@@ -24,7 +26,7 @@ func interagir() -> void:
 		nos["inicio"] = {"quem": "BIA", "tipo": "pensamento", "texto": texto, "proximo": "pergunta"}
 		comeco = "inicio"
 	Dialogo.iniciar_dados({
-		"personagens": {"BIA": {"nome": "Bia", "retrato": "res://assets/retratos/bia.png", "cor": "#e8dcff"}},
+		"personagens": {"BIA": {"nome": "Bia", "retrato": "res://assets/retratos/bia_base.jpeg", "cor": "#e8dcff"}},
 		"nos": nos,
 	}, comeco, "ponto seguro")
 	Dialogo.escolheu.connect(_ao_escolher, CONNECT_ONE_SHOT)
@@ -39,3 +41,4 @@ func _ao_escolher(id_escolha: String, indice: int) -> void:
 		Medo.descer(100.0)          # no ponto seguro o Medo zera
 		Save.salvar()
 		Avisos.mostrar("Progresso salvo.")
+		_tocar(SOM_SALVOU)

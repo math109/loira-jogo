@@ -1,0 +1,132 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/fases/fase.gd" id="1_fase"]
+[ext_resource type="Texture2D" path="res://assets/cenarios/lab_1998.png" id="2_fundo"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
+[ext_resource type="AudioStream" path="res://assets/audio/musica/06_memoria_marina.ogg" id="4_amb"]
+[ext_resource type="PackedScene" path="res://cenas/ui/hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
+[ext_resource type="Script" path="res://scripts/objetos/porta.gd" id="8_porta"]
+[ext_resource type="Script" path="res://scripts/fases/entrada.gd" id="9_entrada"]
+[ext_resource type="Script" path="res://scripts/fases/recorte.gd" id="10_recorte"]
+[ext_resource type="Script" path="res://scripts/memorias/saida_da_memoria.gd" id="x1"]
+[ext_resource type="Script" path="res://scripts/memorias/memoria_3.gd" id="x2"]
+
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Topo"]
+size = Vector2(640, 142)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Esquerda"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Direita"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BaixoEsq"]
+size = Vector2(290, 78)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BaixoDir"]
+size = Vector2(284, 78)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_FundoPorta"]
+size = Vector2(66, 48)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_MesasEsq"]
+size = Vector2(244, 174)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_MesasDir"]
+size = Vector2(186, 174)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Rack"]
+size = Vector2(43, 92)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Caixa"]
+size = Vector2(38, 54)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Lixeira"]
+size = Vector2(18, 22)
+
+[node name="Memoria3" type="Node2D"]
+script = ExtResource("x2")
+como_marina = true
+dialogo_ao_entrar = "res://dados/dialogos/memoria_3_chegada.json"
+
+[node name="Escuridao" type="CanvasModulate" parent="."]
+color = Color(0.82, 0.78, 0.7, 1)
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("2_fundo")
+centered = false
+
+[node name="Paredes" type="StaticBody2D" parent="."]
+
+[node name="Topo" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(320.0, 71.0)
+shape = SubResource("S_Paredes_Topo")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(5.0, 214.0)
+shape = SubResource("S_Paredes_Esquerda")
+
+[node name="Direita" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(635.0, 214.0)
+shape = SubResource("S_Paredes_Direita")
+
+[node name="BaixoEsq" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(145.0, 389.0)
+shape = SubResource("S_Paredes_BaixoEsq")
+
+[node name="BaixoDir" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(498.0, 389.0)
+shape = SubResource("S_Paredes_BaixoDir")
+
+[node name="FundoPorta" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(323.0, 404.0)
+shape = SubResource("S_Paredes_FundoPorta")
+
+[node name="Moveis" type="StaticBody2D" parent="."]
+
+[node name="MesasEsq" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(174.0, 247.0)
+shape = SubResource("S_Moveis_MesasEsq")
+
+[node name="MesasDir" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(443.0, 247.0)
+shape = SubResource("S_Moveis_MesasDir")
+
+[node name="Rack" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(556.5, 126.0)
+shape = SubResource("S_Moveis_Rack")
+
+[node name="Caixa" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(607.0, 235.0)
+shape = SubResource("S_Moveis_Caixa")
+
+[node name="Lixeira" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(613.0, 323.0)
+shape = SubResource("S_Moveis_Lixeira")
+
+[node name="Interagiveis" type="Node2D" parent="."]
+
+[node name="Portas" type="Node2D" parent="."]
+
+[node name="Entradas" type="Node2D" parent="."]
+
+[node name="Recortes" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="SaidaDaMemoria" type="Node" parent="."]
+script = ExtResource("x1")
+precisa = Array[String](["fragmento:F06"])
+dialogo_ao_voltar = "res://dados/dialogos/cap3_volta_memoria.json"
+falta_algo = ""
+
+[node name="Bia" parent="."instance=ExtResource("3_bia")]
+position = Vector2(490, 158)
+
+[node name="Ambiente" type="AudioStreamPlayer" parent="." groups=["som_em_loop"]]
+stream = ExtResource("4_amb")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+

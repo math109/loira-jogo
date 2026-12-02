@@ -74,7 +74,7 @@ theme = SubResource("Tema")
 [node name="Caixa" type="Panel" parent="Painel" unique_id=1281474550]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 262.0
+offset_top = 254.0
 offset_right = 632.0
 offset_bottom = 352.0
 theme_override_styles/panel = SubResource("Caixa")
@@ -82,26 +82,27 @@ theme_override_styles/panel = SubResource("Caixa")
 [node name="Retrato" type="TextureRect" parent="Painel" unique_id=1091515723]
 material = SubResource("MaterialRetrato")
 layout_mode = 0
-offset_left = 14.0
-offset_top = 170.0
-offset_right = 110.0
-offset_bottom = 266.0
-stretch_mode = 5
+offset_left = 20.0
+offset_top = 278.0
+offset_right = 68.0
+offset_bottom = 326.0
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Nome" type="Label" parent="Painel" unique_id=2026828156]
 layout_mode = 0
-offset_left = 118.0
+offset_left = 82.0
 offset_top = 266.0
-offset_right = 420.0
-offset_bottom = 284.0
+offset_right = 610.0
+offset_bottom = 286.0
 text = "Bia"
 
 [node name="Texto" type="RichTextLabel" parent="Painel" unique_id=832588368]
 layout_mode = 0
-offset_left = 118.0
-offset_top = 284.0
-offset_right = 622.0
-offset_bottom = 348.0
+offset_left = 82.0
+offset_top = 288.0
+offset_right = 610.0
+offset_bottom = 344.0
 bbcode_enabled = true
 text = "Texto"
 scroll_active = false

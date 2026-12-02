@@ -5,12 +5,12 @@ extends Control
 ##
 ##   Jogar  → sem save: começa um jogo novo
 ##            com save: pergunta "Continuar" ou "Novo jogo"
-##   Opções → volume e tela cheia (guardados em user://opcoes.cfg)
+##   Opções → volume (geral, música, efeitos) e tela cheia (guardados em user://opcoes.cfg)
 ##   Sair   → fecha o jogo
 ##
 ## Teclado: ↑ ↓ escolhem, E/Enter confirma, Esc volta. O mouse também funciona.
 
-const PRIMEIRA_FASE := "res://cenas/fases/teste_corredor.tscn"   # troque pelo prólogo depois
+const PRIMEIRA_FASE := "res://cenas/prologo/aviso.tscn"   # Montagem: aviso de conteúdo → ônibus → portão
 const CAPA := preload("res://assets/menu/capa.jpg")
 const MUSICA := preload("res://assets/audio/musica/01_musica_menu.ogg")
 const FONTE := preload("res://assets/fonts/fonte_dialogo.tres")
@@ -32,6 +32,8 @@ var _painel_opcoes: PanelContainer
 var _continuar: Button
 var _info_save: Label
 var _volume: HSlider
+var _vol_musica: HSlider
+var _vol_efeitos: HSlider
 var _tela_cheia: CheckButton
 var _seta: Label
 var _brilho: ColorRect
@@ -45,6 +47,7 @@ func _ready() -> void:
 	var musica := AudioStreamPlayer.new()
 	musica.stream = MUSICA
 	musica.bus = &"Music"
+	musica.volume_db = -8.0   # mesmo nível das músicas das fases
 	musica.autoplay = true
 	musica.finished.connect(musica.play)   # repete
 	add_child(musica)
@@ -136,7 +139,11 @@ func _data_do_save() -> String:
 # ─────────────────────────────────────────────────────────────
 # OPÇÕES (volume em decibéis: linear_to_db converte 0..1 para dB)
 # ─────────────────────────────────────────────────────────────
+## Cada controle mexe num bus de áudio (default_bus_layout.tres):
+##   Master = tudo · Music = músicas e fundos das fases · SFX = passos, portas, Loira, UI
 var _cfg_volume := 0.8
+var _cfg_musica := 1.0
+var _cfg_efeitos := 1.0
 var _cfg_tela_cheia := false
 
 
@@ -144,20 +151,43 @@ func _carregar_opcoes() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(OPCOES) == OK:
 		_cfg_volume = cfg.get_value("audio", "volume", 0.8)
+		_cfg_musica = cfg.get_value("audio", "musica", 1.0)
+		_cfg_efeitos = cfg.get_value("audio", "efeitos", 1.0)
 		_cfg_tela_cheia = cfg.get_value("video", "tela_cheia", false)
 	_aplicar_volume(_cfg_volume)
+	_aplicar_musica(_cfg_musica)
+	_aplicar_efeitos(_cfg_efeitos)
 	_aplicar_tela_cheia(_cfg_tela_cheia)
 
 
 func _salvar_opcoes() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("audio", "volume", _volume.value)
+	cfg.set_value("audio", "musica", _vol_musica.value)
+	cfg.set_value("audio", "efeitos", _vol_efeitos.value)
 	cfg.set_value("video", "tela_cheia", _tela_cheia.button_pressed)
 	cfg.save(OPCOES)
 
 
 func _aplicar_volume(v: float) -> void:
-	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(v, 0.0001)))   # bus 0 = Master
+	_volume_do_bus(&"Master", v)
+
+
+func _aplicar_musica(v: float) -> void:
+	_volume_do_bus(&"Music", v)
+
+
+func _aplicar_efeitos(v: float) -> void:
+	_volume_do_bus(&"SFX", v)
+
+
+## 0 no controle = mudo de verdade (linear_to_db(0) seria −infinito).
+func _volume_do_bus(nome: StringName, v: float) -> void:
+	var bus := AudioServer.get_bus_index(nome)
+	if bus == -1:
+		return
+	AudioServer.set_bus_mute(bus, v <= 0.001)
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(v, 0.0001)))
 
 
 func _aplicar_tela_cheia(ligada: bool) -> void:
@@ -219,19 +249,11 @@ func _montar_tela() -> void:
 	_ligar_foco([_continuar, novo, voltar1])
 
 	# Painel "Opções"
-	_painel_opcoes = _painel(Vector2(235, 200), Vector2(170, 0))
+	_painel_opcoes = _painel(Vector2(235, 150), Vector2(170, 0))
 	caixa = _painel_opcoes.get_child(0)
-	var rotulo := _label("Volume", FONTE, 16, Vector2.ZERO)
-	remove_child(rotulo)
-	caixa.add_child(rotulo)
-	_volume = HSlider.new()
-	_volume.min_value = 0.0
-	_volume.max_value = 1.0
-	_volume.step = 0.05
-	_volume.value = _cfg_volume
-	_volume.custom_minimum_size = Vector2(150, 16)
-	_volume.value_changed.connect(_aplicar_volume)
-	caixa.add_child(_volume)
+	_volume = _controle_volume("Volume geral", _cfg_volume, _aplicar_volume, caixa)
+	_vol_musica = _controle_volume("Música", _cfg_musica, _aplicar_musica, caixa)
+	_vol_efeitos = _controle_volume("Efeitos", _cfg_efeitos, _aplicar_efeitos, caixa)
 	_tela_cheia = CheckButton.new()
 	_tela_cheia.text = "Tela cheia"
 	_tela_cheia.add_theme_font_override("font", FONTE)
@@ -239,7 +261,24 @@ func _montar_tela() -> void:
 	_tela_cheia.toggled.connect(_aplicar_tela_cheia)
 	caixa.add_child(_tela_cheia)
 	var voltar2 := _botao_texto("Voltar", _fechar_paineis, caixa)
-	_ligar_foco([_volume, _tela_cheia, voltar2])
+	_ligar_foco([_volume, _vol_musica, _vol_efeitos, _tela_cheia, voltar2])
+
+
+## Um rótulo + um controle deslizante de 0 a 1, dentro do painel de opções.
+func _controle_volume(texto: String, valor: float, ao_mudar: Callable, pai: Node) -> HSlider:
+	var rotulo := _label(texto, FONTE, 16, Vector2.ZERO)
+	remove_child(rotulo)
+	pai.add_child(rotulo)
+	var s := HSlider.new()
+	s.min_value = 0.0
+	s.max_value = 1.0
+	s.step = 0.05
+	s.value = valor
+	s.custom_minimum_size = Vector2(150, 16)
+	s.value_changed.connect(ao_mudar)
+	s.focus_entered.connect(_tocar.bind(SOM_MOVER))
+	pai.add_child(s)
+	return s
 
 
 func _botao_invisivel(area: Rect2, acao: Callable) -> Button:

@@ -10,7 +10,7 @@ signal bateria_acabou
 # 1. CONFIGURAÇÕES
 # ─────────────────────────────────────────────────────────────
 @export var energia_maxima := 1.2       # brilho da luz com bateria cheia
-@export var gasto_por_segundo := 1.0    # 100% dura 100 segundos ligada
+@export var gasto_por_segundo := 0.1    # 100% dura 1000 segundos ligada (uns 16 minutos); o power bank devolve 50%
 @export var velocidade_giro := 12.0     # quão rápido o cone acompanha a Bia
 @export var meio_angulo := 30.0         # metade da abertura do cone, em graus
 @export var alcance := 300.0            # até onde a luz chega, em pixels
@@ -31,11 +31,19 @@ static var guardada := {}
 @onready var som_desligar: AudioStreamPlayer = $SomDesligar
 
 
+## Montagem — a Bia só tem a lanterna do celular depois do tutorial no corredor
+## (roteiro 1.1). Antes disso (prólogo) ela fica apagada e o F não faz nada.
+static func disponivel() -> bool:
+	return Historia.tem("tem_lanterna")
+
+
 func _ready() -> void:
 	add_to_group("lanterna")  # o Medo e o HUD procuram a lanterna por este grupo
 	if not guardada.is_empty():
 		bateria = guardada.bateria
 		ligada = guardada.ligada
+	if not disponivel():
+		ligada = false
 	rotation = bia.direcao.angle()
 	_atualizar_brilho()
 
@@ -66,6 +74,8 @@ func _process(delta: float) -> void:
 
 ## Liga ou desliga (sem bateria, não liga).
 func alternar() -> void:
+	if not disponivel():
+		return
 	if not ligada and bateria <= 0.0:
 		return
 	ligada = not ligada

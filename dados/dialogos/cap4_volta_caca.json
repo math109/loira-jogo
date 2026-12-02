@@ -1,0 +1,101 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"THEO": {
+			"nome": "Théo",
+			"cor": "#ffd0a8",
+			"retrato": "res://assets/retratos/theo_base.jpeg"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"TELA": {
+			"nome": "Tela verde",
+			"cor": "#7dff8a"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"RAIMUNDO2": {
+			"nome": "Seu Raimundo",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"EST": {
+			"nome": "Estudante",
+			"cor": "#9a9a9a"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "BIA",
+			"texto": "Ela pediu desculpa pelo que fizeram com ela.",
+			"proximo": "n1",
+			"tipo": "pensamento"
+		},
+		"n1": {
+			"quem": "NARRADOR",
+			"texto": "Todas as máquinas de venda acendem de uma vez. Em todos os vidros, o reflexo da Loira.",
+			"proximo": "n2",
+			"tipo": "pensamento"
+		},
+		"n2": {
+			"quem": "LOIRA",
+			"texto": "Por que você riu?",
+			"proximo": "n3"
+		},
+		"n3": {
+			"quem": "BIA",
+			"texto": "Eu não ri!",
+			"proximo": "n4"
+		},
+		"n4": {
+			"quem": "LOIRA",
+			"texto": "(mais perto) Eu só queria sentar.",
+			"proximo": "n5"
+		},
+		"n5": {
+			"quem": "RAIMUNDO",
+			"texto": "Pela porta de vidro, menina! O Bloco Antigo é do outro lado do pátio, à direita. Corre!",
+			"proximo": "n6"
+		},
+		"n6": {
+			"quem": "YASMIN",
+			"texto": "Atrás de você. Corre!",
+			"proximo": "fim",
+			"efeitos": {
+				"flag": "caca_cantina",
+				"aviso": "Fuja pelo pátio até o Bloco Antigo (à direita). Shift: correr."
+			}
+		}
+	}
+}

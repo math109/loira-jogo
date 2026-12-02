@@ -1,0 +1,127 @@
+{
+	"_sobre": "Mural de pistas (Aula 8). 'fragmentos': id -> texto do cartão. 'antes': o que aconteceu antes do quê na história de verdade (arestas do DAG). Pares que não aparecem aqui podem ficar em qualquer ordem.",
+	"fragmentos": {
+		"F01": "Marina chega no ônibus da noite",
+		"F02": "Marina pinta o cabelo de loiro",
+		"F03": "\"Loirinha\" colado no quadro",
+		"F04": "Cantina: a bandeja derrubada",
+		"F05": "Ficha do livro com deboche",
+		"F06": "E-mail à mãe: \"tá tudo bem\"",
+		"F07": "Lista de apelidos no chat",
+		"F08": "Helena escreve o bilhete",
+		"F09": "O \"algodãozinho\"",
+		"F10": "A Turma combina o trote",
+		"F11": "Marina é levada ao Bloco Antigo",
+		"F12": "A porta é trancada por fora",
+		"F13": "Terceira batida: \"é só trote\"",
+		"F14": "Raimundo ouve e não abre",
+		"F15": "Helena passa e não abre",
+		"F16": "Silêncio. A cantiga.",
+		"F17": "Manhã: a porta é aberta",
+		"F18": "\"Mal súbito\", só advertência",
+		"F19": "A lenda nasce",
+		"F20": "Raimundo guarda a chave"
+	},
+	"antes": [
+		[
+			"F01",
+			"F02"
+		],
+		[
+			"F02",
+			"F03"
+		],
+		[
+			"F01",
+			"F06"
+		],
+		[
+			"F03",
+			"F04"
+		],
+		[
+			"F03",
+			"F05"
+		],
+		[
+			"F03",
+			"F07"
+		],
+		[
+			"F03",
+			"F09"
+		],
+		[
+			"F04",
+			"F08"
+		],
+		[
+			"F04",
+			"F10"
+		],
+		[
+			"F05",
+			"F10"
+		],
+		[
+			"F06",
+			"F10"
+		],
+		[
+			"F07",
+			"F10"
+		],
+		[
+			"F08",
+			"F10"
+		],
+		[
+			"F09",
+			"F10"
+		],
+		[
+			"F10",
+			"F11"
+		],
+		[
+			"F11",
+			"F12"
+		],
+		[
+			"F12",
+			"F15"
+		],
+		[
+			"F15",
+			"F13"
+		],
+		[
+			"F12",
+			"F14"
+		],
+		[
+			"F13",
+			"F16"
+		],
+		[
+			"F14",
+			"F16"
+		],
+		[
+			"F16",
+			"F17"
+		],
+		[
+			"F17",
+			"F18"
+		],
+		[
+			"F17",
+			"F20"
+		],
+		[
+			"F18",
+			"F19"
+		]
+	]
+}

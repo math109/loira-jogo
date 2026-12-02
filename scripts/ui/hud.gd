@@ -20,6 +20,7 @@ func _ready() -> void:
 
 func _ao_mudar_bateria(valor: float) -> void:
 	bateria.text = "LANTERNA %d%%" % int(ceil(valor))
+	bateria.visible = Historia.tem("tem_lanterna")   # Montagem: só depois do tutorial
 	bateria.modulate = Color(1, 0.35, 0.3) if valor < 20.0 else Color(1, 1, 1, 0.8)
 
 

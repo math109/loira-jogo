@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://b71g5n5b1dm7q"]
+
+[ext_resource type="Script" uid="uid://bfbwmdsu28epy" path="res://scripts/fases/fase.gd" id="1_fase"]
+[ext_resource type="Texture2D" uid="uid://5vx62i5j4dbr" path="res://assets/cenarios/guarita.png" id="2_fundo"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
+[ext_resource type="AudioStream" uid="uid://dy3s83t4psus0" path="res://assets/audio/musica/02_ambiente_base.ogg" id="4_amb"]
+[ext_resource type="PackedScene" uid="uid://c3f7b47o50ho1" path="res://cenas/objetos/caderno_salvar.tscn" id="5_r57e5"]
+[ext_resource type="PackedScene" uid="uid://b71q8c0tmawon" path="res://cenas/ui/hud.tscn" id="6_hud"]
+[ext_resource type="Script" uid="uid://clu5vwgqnui13" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
+[ext_resource type="Script" uid="uid://baheiuy0qhml5" path="res://scripts/objetos/porta.gd" id="8_porta"]
+[ext_resource type="Script" uid="uid://pii8dnc00ogs" path="res://scripts/fases/entrada.gd" id="9_entrada"]
+[ext_resource type="Script" uid="uid://dtq12tta7xjqd" path="res://scripts/fases/recorte.gd" id="10_recorte"]
+[ext_resource type="AudioStream" uid="uid://q4ldud77r505" path="res://assets/audio/sfx/56_radio_chiado.wav" id="s0"]
+[ext_resource type="Script" uid="uid://da7y7bpnpcfft" path="res://scripts/objetos/interagivel_condicional.gd" id="x1"]
+[ext_resource type="Script" uid="uid://d3ml6ru6wcocw" path="res://scripts/objetos/ao_completar.gd" id="x2"]
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Topo"]
+size = Vector2(640, 212)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Esquerda"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Direita"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BaixoEsq"]
+size = Vector2(295, 78)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BaixoDir"]
+size = Vector2(285, 78)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_FundoPorta"]
+size = Vector2(60, 48)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Armarios"]
+size = Vector2(82, 60)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Geladeira"]
+size = Vector2(52, 60)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Cabideiro"]
+size = Vector2(40, 32)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Mesa"]
+size = Vector2(159, 56)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Cadeira"]
+size = Vector2(35, 30)
+
+[sub_resource type="RectangleShape2D" id="A_PowerBank"]
+size = Vector2(20, 14)
+
+[sub_resource type="RectangleShape2D" id="A_Livro"]
+size = Vector2(40, 12)
+
+[sub_resource type="RectangleShape2D" id="A_Jornal"]
+size = Vector2(40, 12)
+
+[sub_resource type="RectangleShape2D" id="A_Prego"]
+size = Vector2(30, 12)
+
+[sub_resource type="RectangleShape2D" id="A_Foto"]
+size = Vector2(30, 12)
+
+[sub_resource type="RectangleShape2D" id="P_Cantina"]
+size = Vector2(60, 12)
+
+[node name="Guarita" type="Node2D" unique_id=685119281]
+script = ExtResource("1_fase")
+dialogo_ao_entrar = "res://dados/dialogos/cap4_porta_metal.json"
+
+[node name="Escuridao" type="CanvasModulate" parent="." unique_id=1985520471]
+color = Color(0.2, 0.22, 0.3, 1)
+
+[node name="Fundo" type="Sprite2D" parent="." unique_id=1276220972]
+texture = ExtResource("2_fundo")
+centered = false
+
+[node name="Paredes" type="StaticBody2D" parent="." unique_id=793782975]
+
+[node name="Topo" type="CollisionShape2D" parent="Paredes" unique_id=1839414938]
+position = Vector2(320, 106)
+shape = SubResource("S_Paredes_Topo")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Paredes" unique_id=1344086546]
+position = Vector2(5, 214)
+shape = SubResource("S_Paredes_Esquerda")
+
+[node name="Direita" type="CollisionShape2D" parent="Paredes" unique_id=1896395229]
+position = Vector2(635, 214)
+shape = SubResource("S_Paredes_Direita")
+
+[node name="BaixoEsq" type="CollisionShape2D" parent="Paredes" unique_id=353636509]
+position = Vector2(147.5, 389)
+shape = SubResource("S_Paredes_BaixoEsq")
+
+[node name="BaixoDir" type="CollisionShape2D" parent="Paredes" unique_id=1526874357]
+position = Vector2(497.5, 389)
+shape = SubResource("S_Paredes_BaixoDir")
+
+[node name="FundoPorta" type="CollisionShape2D" parent="Paredes" unique_id=807614906]
+position = Vector2(325, 404)
+shape = SubResource("S_Paredes_FundoPorta")
+
+[node name="Moveis" type="StaticBody2D" parent="." unique_id=895331630]
+
+[node name="Armarios" type="CollisionShape2D" parent="Moveis" unique_id=901089431]
+position = Vector2(59, 242)
+shape = SubResource("S_Moveis_Armarios")
+
+[node name="Geladeira" type="CollisionShape2D" parent="Moveis" unique_id=62985830]
+position = Vector2(130, 242)
+shape = SubResource("S_Moveis_Geladeira")
+
+[node name="Cabideiro" type="CollisionShape2D" parent="Moveis" unique_id=1308311574]
+position = Vector2(185, 252)
+shape = SubResource("S_Moveis_Cabideiro")
+
+[node name="Mesa" type="CollisionShape2D" parent="Moveis" unique_id=1464581606]
+position = Vector2(497.5, 240)
+shape = SubResource("S_Moveis_Mesa")
+
+[node name="Cadeira" type="CollisionShape2D" parent="Moveis" unique_id=1139561687]
+position = Vector2(512.5, 283)
+shape = SubResource("S_Moveis_Cadeira")
+
+[node name="Interagiveis" type="Node2D" parent="." unique_id=522962594]
+
+[node name="PowerBank" type="Area2D" parent="Interagiveis" unique_id=1694446761]
+position = Vector2(60, 282)
+script = ExtResource("7_inter")
+acao = 2
+texto = "Um power bank esquecido."
+item_id = "power_bank"
+altura_do_aviso = 30.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/PowerBank" unique_id=1982891159]
+shape = SubResource("A_PowerBank")
+
+[node name="Livro" type="Area2D" parent="Interagiveis" unique_id=63764900]
+position = Vector2(520, 278)
+script = ExtResource("x1")
+texto_ok = "O livro de ocorrências da noite do trote: \"Barulho no Bloco Antigo. Verificado: trote. Sem alteração.\""
+marca_flag = "fragmento:F14"
+texto = "O livro de ocorrências."
+altura_do_aviso = 50.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Livro" unique_id=2041355861]
+shape = SubResource("A_Livro")
+
+[node name="Jornal" type="Area2D" parent="Interagiveis" unique_id=465378162]
+position = Vector2(450, 278)
+script = ExtResource("x1")
+texto_ok = "Um recorte de jornal: uma caloura teve \"mal súbito\" no campus. E um memorando: os alunos envolvidos levaram só uma advertência."
+marca_flag = "fragmento:F18"
+texto = "Um recorte de jornal."
+altura_do_aviso = 50.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Jornal" unique_id=1007785495]
+shape = SubResource("A_Jornal")
+
+[node name="Prego" type="Area2D" parent="Interagiveis" unique_id=1189782274]
+position = Vector2(395, 222)
+script = ExtResource("x1")
+texto_ok = "Um prego vazio no quadro de chaves, com a etiqueta: \"Bloco Antigo — Banheiro\". Alguém levou essa chave. Há muito tempo."
+marca_flag = "fragmento:F20"
+texto = "Um quadro de chaves."
+altura_do_aviso = 80.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Prego" unique_id=145559179]
+shape = SubResource("A_Prego")
+
+[node name="Foto" type="Area2D" parent="Interagiveis" unique_id=56093729]
+position = Vector2(603, 222)
+script = ExtResource("7_inter")
+texto = "Uma foto antiga: um rapaz de boné e uniforme, em 1998."
+altura_do_aviso = 70.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Foto" unique_id=1870541700]
+shape = SubResource("A_Foto")
+
+[node name="CadernoSalvar" parent="Interagiveis" unique_id=983079922 instance=ExtResource("5_r57e5")]
+position = Vector2(379, 323)
+
+[node name="Portas" type="Node2D" parent="." unique_id=1117336037]
+
+[node name="Cantina" type="Area2D" parent="Portas" unique_id=146578982]
+position = Vector2(325, 370)
+script = ExtResource("8_porta")
+cena_destino = "res://cenas/cap4/cantina.tscn"
+entrada_destino = "guarita"
+automatica = true
+trancada = true
+abre_com_flag = "raimundo_ajuda"
+texto = "Ainda não. Tem coisa aqui sobre aquela noite."
+
+[node name="Forma" type="CollisionShape2D" parent="Portas/Cantina" unique_id=804790449]
+shape = SubResource("P_Cantina")
+
+[node name="Entradas" type="Node2D" parent="." unique_id=761794609]
+
+[node name="lab" type="Marker2D" parent="Entradas" unique_id=1784821630]
+position = Vector2(325, 330)
+script = ExtResource("9_entrada")
+olhando = Vector2(0, -1)
+
+[node name="Recortes" type="Node2D" parent="." unique_id=1706321627]
+y_sort_enabled = true
+
+[node name="Cabideiro" type="Polygon2D" parent="Recortes" unique_id=1820014524]
+position = Vector2(0, 268)
+offset = Vector2(0, -268)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 268)
+polygon = PackedVector2Array(160, 150, 210, 150, 210, 270, 160, 270)
+script = ExtResource("10_recorte")
+base = 268.0
+
+[node name="Cadeira" type="Polygon2D" parent="Recortes" unique_id=368839260]
+position = Vector2(0, 298)
+offset = Vector2(0, -298)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 298)
+polygon = PackedVector2Array(490, 220, 535, 220, 535, 300, 490, 300)
+script = ExtResource("10_recorte")
+base = 298.0
+
+[node name="RadioFala" type="Node" parent="." unique_id=317036644]
+script = ExtResource("x2")
+precisa = Array[String](["fragmento:F14", "fragmento:F18", "fragmento:F20"])
+dialogo = "res://dados/dialogos/cap4_raimundo.json"
+
+[node name="Bia" parent="." unique_id=1042060441 instance=ExtResource("3_bia")]
+position = Vector2(325, 330)
+
+[node name="Ambiente" type="AudioStreamPlayer" parent="." unique_id=1780155417 groups=["som_em_loop"]]
+stream = ExtResource("4_amb")
+volume_db = -8.0
+autoplay = true
+bus = &"Music"
+
+[node name="Radio" type="AudioStreamPlayer2D" parent="." unique_id=1733384363 groups=["som_em_loop"]]
+position = Vector2(465, 220)
+stream = ExtResource("s0")
+autoplay = true
+max_distance = 400.0
+bus = &"SFX"
+
+[node name="HUD" parent="." unique_id=1335829991 instance=ExtResource("6_hud")]

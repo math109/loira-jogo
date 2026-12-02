@@ -13,6 +13,8 @@ extends CanvasLayer
 signal terminou
 signal escolheu(id_escolha: String, indice: int)
 
+const CENA_FINAL := "res://cenas/finais/final.tscn"
+
 const LETRAS_POR_SEGUNDO := 45.0
 
 var ativo := false
@@ -48,10 +50,10 @@ func iniciar(caminho: String, no_inicial := "inicio") -> void:
 
 
 ## Mesma coisa, mas com o grafo já pronto na memória (sem arquivo).
-func iniciar_dados(dados: Dictionary, no_inicial := "inicio", nome := "diálogo") -> void:
+func iniciar_dados(dados: Dictionary, no_inicial := "inicio", origem := "diálogo") -> void:
 	_personagens = dados.get("personagens", {})
 	_grafo = dados.get("nos", {})
-	_validar(nome, no_inicial)
+	_validar(origem, no_inicial)
 	ativo = true
 	painel.show()
 	_ir_para(no_inicial)
@@ -60,9 +62,9 @@ func iniciar_dados(dados: Dictionary, no_inicial := "inicio", nome := "diálogo"
 ## Atalho: um pensamento curto da Bia, de um nó só (usado ao inspecionar objetos).
 ## Numa memória de 1998, quem pensa é a Marina.
 func pensar(texto_do_pensamento: String) -> void:
-	var quem := {"nome": "Bia", "retrato": "res://assets/retratos/bia.png", "cor": "#e8dcff"}
+	var quem := {"nome": "Bia", "retrato": "res://assets/retratos/bia_base.jpeg", "cor": "#e8dcff"}
 	if Memoria.ativa:
-		quem = {"nome": "Marina", "retrato": "res://assets/retratos/marina.png", "cor": "#ffe6a8"}
+		quem = {"nome": "Marina", "retrato": "res://assets/retratos/marina_viva_base.jpeg", "cor": "#ffe6a8"}
 	iniciar_dados({
 		"personagens": {"EU": quem},
 		"nos": {"inicio": {"quem": "EU", "tipo": "pensamento", "texto": texto_do_pensamento, "proximo": "fim"}},
@@ -137,7 +139,7 @@ func _process(delta: float) -> void:
 	var antes := int(_letras)
 	_letras += LETRAS_POR_SEGUNDO * delta
 	texto.visible_characters = int(_letras)
-	if int(_letras) / 2 != antes / 2:   # um "tic" a cada 2 letras
+	if floori(_letras / 2.0) != floori(float(antes) / 2.0):   # um "tic" a cada 2 letras
 		som_letra.pitch_scale = randf_range(0.9, 1.15)
 		som_letra.play()
 	if texto.visible_characters >= texto.get_total_character_count():
@@ -203,7 +205,8 @@ func _escolher(opcao: Dictionary, indice: int) -> void:
 	var id_escolha: String = _no_atual.get("id_escolha", "?")
 	var empatia: int = int(opcao.get("empatia", 0))
 	Historia.somar_empatia(empatia)                   # escondido do jogador
-	Historia.registrar_escolha(id_escolha, opcao.texto, empatia)
+	# Aula 8: "relatorio" é a frase que aparece no fim, em "Escolhas que importaram".
+	Historia.registrar_escolha(id_escolha, opcao.texto, empatia, opcao.get("relatorio", ""))
 	if opcao.has("efeitos"):
 		_aplicar(opcao.efeitos)
 	escolheu.emit(id_escolha, indice)
@@ -220,6 +223,12 @@ func _aplicar(efeitos: Dictionary) -> void:
 	if efeitos.has("memoria"): Memoria.entrar(efeitos.memoria)
 	if efeitos.has("sair_memoria"): Memoria.sair(efeitos.sair_memoria)
 	if efeitos.has("fragmento"): Historia.marcar("fragmento:" + efeitos.fragmento)
+	# Montagem — mensagem no celular: ["Calouros Noite", "Théo", "texto"]
+	if efeitos.has("aviso"): Avisos.mostrar(efeitos.aviso)
+	if efeitos.has("mensagem"): Celular.receber_mensagem(efeitos.mensagem[0], efeitos.mensagem[1], efeitos.mensagem[2])
+	# Aula 8 — o fim do jogo: quando este diálogo terminar, vai para a cena do final.
+	if efeitos.has("final"):
+		terminou.connect(func(): Transicao.ir_para(CENA_FINAL), CONNECT_ONE_SHOT)
 
 
 func _limpar_opcoes() -> void:

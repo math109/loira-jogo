@@ -1,0 +1,18 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"tipo": "pensamento",
+			"texto": "Bia se aproxima da bandeja. A luz esquenta.",
+			"efeitos": {
+				"memoria": "res://cenas/memorias/memoria_4.tscn"
+			},
+			"proximo": "fim"
+		}
+	}
+}

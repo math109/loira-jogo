@@ -105,3 +105,48 @@ O Godot aceita assim, mas ficou padronizado com espaço. Só isso mudou nessas l
 - Na sala 2026, a `SaidaCorredor` é **automática** e fica em y=520; a Bia nasce em y=478,
   a 32 px dela. Entre pela D-13 e confira que ela não volta sozinha para o corredor.
   Se voltar, suba a entrada `corredor` uns 20 px no editor.
+
+---
+
+# Atualização de 02/12/2026 — versão de 1º de dezembro
+
+Zip novo com o jogo quase inteiro: capítulos 2 a 5, prólogo, finais e as memórias 1 a 5.
+Passou de 340 para 547 arquivos.
+
+**É descendente do que estava aqui**, não um galho separado: a porta `PortaD13` e a
+entrada `porta_d13` da Lara continuam no corredor, e a mudança dela no `caixa_dialogo.gd`
+(pensamento com nome e retrato da Marina, via `Memoria.ativa`) também. Por isso a versão
+nova entrou inteira, por cima.
+
+## Três arquivos foram removidos porque a versão nova os substituiu
+
+| Removido | Substituído por |
+|---|---|
+| `cenas/memorias/banheiro_1998.tscn` (Lara) | `cenas/memorias/memoria_5.tscn`, o banheiro de 1998 como Marina, usando o mesmo cenário |
+| `dados/dialogos/prologo_parada.json` (Isadora) | `dados/dialogos/prologo_onibus.json`, que tem **as falas dela na íntegra**, com narrador e mais cenas em volta |
+| `dados/dialogos/memoria1_chegada.json` (Isadora) | `memoria_1_chegada.json` + `memoria_1_reflexo.json` |
+
+A cena da Lara não dava para aproveitar como estava: o `banheiro_1998.png` foi redesenhado
+de 960x640 para 640x428, então as colisões e posições dela não batem mais com a arte nova.
+O histórico do Git guarda os três arquivos, dá para recuperar a qualquer momento.
+
+**Não foi copiada** a pasta `_backup_30-11_antes_do_claude/` do zip: é backup local de
+antes das últimas mudanças, e o próprio Git já faz esse papel.
+
+## Verificações feitas na versão nova
+
+- 47 arquivos de diálogo: todos com JSON válido.
+- Todo `proximo` aponta para um nó existente (ou `fim`); todo `quem` é um personagem declarado.
+- Todos os caminhos `res://` de cenas, scripts e diálogos existem.
+- Todos os `uid://` resolvem; nenhum script sem `.uid`.
+- Todas as portas resolvem, com a entrada certa do outro lado.
+- 9 autoloads na ordem certa; `main_scene` = `cenas/ui/menu.tscn`.
+
+## Pontas soltas (não são erros)
+
+- As memórias **2 e 5** não são abertas por nenhum diálogo ainda: só por **F6** com a cena
+  aberta. As memórias 1, 3 e 4 já têm gatilho (`cap1_quadro`, `cap3_theo`, `cap4_bandeja`).
+- A tela preta ao apertar **Jogar** continua sem diagnóstico fechado. O teste para isolar:
+  abra `cenas/memorias/sala_1998.tscn` e aperte **F6** — essa cena não tem HUD, logo não tem
+  o `EfeitoMedo`. Se ela aparecer normal e o corredor continuar preto, o problema é o shader
+  `medo.gdshader`.

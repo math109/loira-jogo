@@ -1,0 +1,355 @@
+[gd_scene format=3 uid="uid://v7n2xdm50pa6"]
+
+[ext_resource type="Script" uid="uid://bfbwmdsu28epy" path="res://scripts/fases/fase.gd" id="1_fase"]
+[ext_resource type="Texture2D" uid="uid://b4hp0hhd24uck" path="res://assets/cenarios/lab_2026.png" id="2_fundo"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
+[ext_resource type="AudioStream" uid="uid://bmweul15nxhw3" path="res://assets/audio/musica/03_tensao_camada_1.ogg" id="4_amb"]
+[ext_resource type="PackedScene" uid="uid://c3f7b47o50ho1" path="res://cenas/objetos/caderno_salvar.tscn" id="5_8yjd5"]
+[ext_resource type="PackedScene" uid="uid://b71q8c0tmawon" path="res://cenas/ui/hud.tscn" id="6_hud"]
+[ext_resource type="Script" uid="uid://clu5vwgqnui13" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
+[ext_resource type="Script" uid="uid://baheiuy0qhml5" path="res://scripts/objetos/porta.gd" id="8_porta"]
+[ext_resource type="Script" uid="uid://pii8dnc00ogs" path="res://scripts/fases/entrada.gd" id="9_entrada"]
+[ext_resource type="Script" uid="uid://dtq12tta7xjqd" path="res://scripts/fases/recorte.gd" id="10_recorte"]
+[ext_resource type="Script" uid="uid://cb6f0fvm851le" path="res://scripts/loira/grafo.gd" id="g1"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/loira.tscn" id="g2"]
+[ext_resource type="AudioStream" uid="uid://bovynmx2jybae" path="res://assets/audio/ambiente/21_ar_condicionado.wav" id="s0"]
+[ext_resource type="Script" uid="uid://ndk1hm4woawj" path="res://scripts/objetos/puzzle_no_mapa.gd" id="x1"]
+[ext_resource type="Script" uid="uid://cshu410vep0w0" path="res://scripts/objetos/some_com_flag.gd" id="x2"]
+[ext_resource type="Texture2D" uid="uid://xyk8u8474bjk" path="res://assets/personagens/theo.png" id="x3"]
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Topo"]
+size = Vector2(640, 142)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Esquerda"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Direita"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BaixoEsq"]
+size = Vector2(290, 78)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BaixoDir"]
+size = Vector2(284, 78)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_FundoPorta"]
+size = Vector2(66, 48)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_MesasEsq"]
+size = Vector2(244, 174)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_MesasDir"]
+size = Vector2(97, 174)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_MesasDirFundo"]
+size = Vector2(89, 58)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Rack"]
+size = Vector2(43, 92)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Caixa"]
+size = Vector2(38, 54)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Lixeira"]
+size = Vector2(18, 22)
+
+[sub_resource type="RectangleShape2D" id="A_Theo"]
+size = Vector2(44, 12)
+
+[sub_resource type="RectangleShape2D" id="A_Painel"]
+size = Vector2(40, 12)
+
+[sub_resource type="RectangleShape2D" id="A_Cabos"]
+size = Vector2(16, 36)
+
+[sub_resource type="RectangleShape2D" id="P_Biblioteca"]
+size = Vector2(60, 12)
+
+[sub_resource type="RectangleShape2D" id="P_PortaDeMetal"]
+size = Vector2(12, 46)
+
+[sub_resource type="RectangleShape2D" id="xr4"]
+size = Vector2(16, 8)
+
+[node name="Laboratorio" type="Node2D" unique_id=1995923992]
+script = ExtResource("1_fase")
+dialogo_ao_entrar = "res://dados/dialogos/cap3_lab.json"
+
+[node name="Escuridao" type="CanvasModulate" parent="." unique_id=1019616104]
+color = Color(0.14, 0.2, 0.18, 1)
+
+[node name="Fundo" type="Sprite2D" parent="." unique_id=2136512641]
+texture = ExtResource("2_fundo")
+centered = false
+
+[node name="Paredes" type="StaticBody2D" parent="." unique_id=1078461059]
+
+[node name="Topo" type="CollisionShape2D" parent="Paredes" unique_id=762341827]
+position = Vector2(320, 71)
+shape = SubResource("S_Paredes_Topo")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Paredes" unique_id=436742237]
+position = Vector2(5, 214)
+shape = SubResource("S_Paredes_Esquerda")
+
+[node name="Direita" type="CollisionShape2D" parent="Paredes" unique_id=1070938554]
+position = Vector2(635, 214)
+shape = SubResource("S_Paredes_Direita")
+
+[node name="BaixoEsq" type="CollisionShape2D" parent="Paredes" unique_id=670736222]
+position = Vector2(145, 389)
+shape = SubResource("S_Paredes_BaixoEsq")
+
+[node name="BaixoDir" type="CollisionShape2D" parent="Paredes" unique_id=806809040]
+position = Vector2(498, 389)
+shape = SubResource("S_Paredes_BaixoDir")
+
+[node name="FundoPorta" type="CollisionShape2D" parent="Paredes" unique_id=759095993]
+position = Vector2(323, 404)
+shape = SubResource("S_Paredes_FundoPorta")
+
+[node name="Moveis" type="StaticBody2D" parent="." unique_id=1828196658]
+
+[node name="MesasEsq" type="CollisionShape2D" parent="Moveis" unique_id=660080771]
+position = Vector2(174, 247)
+shape = SubResource("S_Moveis_MesasEsq")
+
+[node name="MesasDir" type="CollisionShape2D" parent="Moveis" unique_id=1909435304]
+position = Vector2(398.5, 247)
+shape = SubResource("S_Moveis_MesasDir")
+
+[node name="MesasDirFundo" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(491.5, 305)
+shape = SubResource("S_Moveis_MesasDirFundo")
+
+[node name="Rack" type="CollisionShape2D" parent="Moveis" unique_id=5912210]
+position = Vector2(556.5, 126)
+shape = SubResource("S_Moveis_Rack")
+
+[node name="Caixa" type="CollisionShape2D" parent="Moveis" unique_id=1594959312]
+position = Vector2(607, 235)
+shape = SubResource("S_Moveis_Caixa")
+
+[node name="Lixeira" type="CollisionShape2D" parent="Moveis" unique_id=1519772604]
+position = Vector2(613, 323)
+shape = SubResource("S_Moveis_Lixeira")
+
+[node name="Interagiveis" type="Node2D" parent="." unique_id=308278060]
+
+[node name="Theo" type="Area2D" parent="Interagiveis" unique_id=1548356660]
+position = Vector2(490, 152)
+script = ExtResource("7_inter")
+acao = 1
+dialogo = "res://dados/dialogos/cap3_theo.json"
+so_uma_vez = true
+altura_do_aviso = 50.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Theo" unique_id=694687490]
+shape = SubResource("A_Theo")
+
+[node name="Painel" type="Area2D" parent="Interagiveis" unique_id=1788526434]
+position = Vector2(556, 178)
+script = ExtResource("x1")
+puzzle = "Leds"
+flag_ao_resolver = "leds_ok"
+precisa_flag = "fragmento:F06"
+sem_a_flag = "O servidor antigo. Um painel de LEDs, apagado."
+texto = "O painel do servidor pede uma senha em binário."
+altura_do_aviso = 60.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Painel" unique_id=1116917316]
+shape = SubResource("A_Painel")
+
+[node name="Cabos" type="Area2D" parent="Interagiveis" unique_id=15643263]
+position = Vector2(24, 196)
+script = ExtResource("x1")
+puzzle = "Cabos"
+flag_ao_resolver = "servidor_ok"
+dialogo_ao_resolver = "res://dados/dialogos/cap3_servidor.json"
+precisa_flag = "leds_ok"
+sem_a_flag = "Uma caixa de cabos. Primeiro o painel."
+texto = "A caixa de cabos da rede, na parede. Alguns estão rompidos."
+altura_do_aviso = 40.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Cabos" unique_id=1459439769]
+shape = SubResource("A_Cabos")
+
+[node name="PainelCabos" type="Polygon2D" parent="Interagiveis/Cabos"]
+color = Color(0.16, 0.17, 0.2, 1)
+polygon = PackedVector2Array(-14, -18, -2, -18, -2, 16, -14, 16)
+
+[node name="FundoPainel" type="Polygon2D" parent="Interagiveis/Cabos"]
+color = Color(0.37, 0.39, 0.43, 1)
+polygon = PackedVector2Array(-12, -16, -3, -16, -3, 10, -12, 10)
+
+[node name="CaboVermelho" type="Polygon2D" parent="Interagiveis/Cabos"]
+color = Color(0.8, 0.2, 0.2, 1)
+polygon = PackedVector2Array(-10, -10, -9, -10, -9, 4, -10, 4)
+
+[node name="CaboAmarelo" type="Polygon2D" parent="Interagiveis/Cabos"]
+color = Color(0.9, 0.75, 0.15, 1)
+polygon = PackedVector2Array(-7, -10, -6, -10, -6, 4, -7, 4)
+
+[node name="CaboAzul" type="Polygon2D" parent="Interagiveis/Cabos"]
+color = Color(0.25, 0.5, 0.85, 1)
+polygon = PackedVector2Array(-4, -10, -3, -10, -3, 4, -4, 4)
+
+[node name="PontaVermelha" type="Polygon2D" parent="Interagiveis/Cabos"]
+color = Color(0.8, 0.2, 0.2, 1)
+polygon = PackedVector2Array(-11, 4, -9, 4, -9, 7, -11, 7)
+
+[node name="PontaAzul" type="Polygon2D" parent="Interagiveis/Cabos"]
+color = Color(0.25, 0.5, 0.85, 1)
+polygon = PackedVector2Array(-5, 5, -3, 5, -3, 9, -5, 9)
+
+[node name="FaixaPainel" type="Polygon2D" parent="Interagiveis/Cabos"]
+color = Color(0.85, 0.7, 0.15, 1)
+polygon = PackedVector2Array(-12, 12, -3, 12, -3, 14, -12, 14)
+
+[node name="CadernoSalvar" parent="Interagiveis" unique_id=983079922 instance=ExtResource("5_8yjd5")]
+position = Vector2(304, 364)
+
+[node name="Portas" type="Node2D" parent="." unique_id=910351801]
+
+[node name="Biblioteca" type="Area2D" parent="Portas" unique_id=399991170]
+position = Vector2(323, 370)
+script = ExtResource("8_porta")
+cena_destino = "res://cenas/cap2/biblioteca.tscn"
+entrada_destino = "fundos"
+automatica = true
+
+[node name="Forma" type="CollisionShape2D" parent="Portas/Biblioteca" unique_id=1007367648]
+shape = SubResource("P_Biblioteca")
+
+[node name="PortaDeMetal" type="Area2D" parent="Portas" unique_id=944620032]
+position = Vector2(624, 300)
+script = ExtResource("8_porta")
+cena_destino = "res://cenas/cap4/guarita.tscn"
+entrada_destino = "lab"
+automatica = true
+trancada = true
+abre_com_flag = "servidor_ok"
+texto = "Uma porta de metal. Trancada."
+
+[node name="Forma" type="CollisionShape2D" parent="Portas/PortaDeMetal" unique_id=1198906884]
+shape = SubResource("P_PortaDeMetal")
+
+[node name="MolduraPorta" type="Polygon2D" parent="Portas/PortaDeMetal"]
+color = Color(0.16, 0.17, 0.2, 1)
+polygon = PackedVector2Array(-8, -36, 6, -36, 6, 8, -8, 8)
+
+[node name="FolhaPorta" type="Polygon2D" parent="Portas/PortaDeMetal"]
+color = Color(0.46, 0.48, 0.52, 1)
+polygon = PackedVector2Array(-6, -34, 4, -34, 4, 6, -6, 6)
+
+[node name="FaixaPorta" type="Polygon2D" parent="Portas/PortaDeMetal"]
+color = Color(0.85, 0.7, 0.15, 1)
+polygon = PackedVector2Array(-6, -4, 4, -4, 4, -1, -6, -1)
+
+[node name="MacanetaPorta" type="Polygon2D" parent="Portas/PortaDeMetal"]
+color = Color(0.1, 0.1, 0.12, 1)
+polygon = PackedVector2Array(-5, -17, -3, -17, -3, -12, -5, -12)
+
+[node name="Entradas" type="Node2D" parent="." unique_id=2035455449]
+
+[node name="biblioteca" type="Marker2D" parent="Entradas" unique_id=194031781]
+position = Vector2(323, 342)
+script = ExtResource("9_entrada")
+olhando = Vector2(0, -1)
+
+[node name="Recortes" type="Node2D" parent="." unique_id=1861020117]
+y_sort_enabled = true
+
+[node name="Rack" type="Polygon2D" parent="Recortes" unique_id=912783650]
+position = Vector2(0, 170)
+offset = Vector2(0, -170)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 170)
+polygon = PackedVector2Array(534, 70, 579, 70, 579, 173, 534, 173)
+script = ExtResource("10_recorte")
+base = 170.0
+
+[node name="Personagens" type="Node2D" parent="." unique_id=1817101783]
+y_sort_enabled = true
+
+[node name="TheoPreso" type="StaticBody2D" parent="Personagens" unique_id=844456525]
+position = Vector2(490, 146)
+script = ExtResource("x2")
+flag = "seguindo:theo"
+
+[node name="Sprite" type="Sprite2D" parent="Personagens/TheoPreso" unique_id=2043356998]
+texture = ExtResource("x3")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 9
+
+[node name="Forma" type="CollisionShape2D" parent="Personagens/TheoPreso" unique_id=122085873]
+shape = SubResource("xr4")
+
+[node name="Grafo" type="Node2D" parent="." unique_id=433756257]
+script = ExtResource("g1")
+
+[node name="P0" type="Marker2D" parent="Grafo" unique_id=821834210]
+position = Vector2(323, 152)
+
+[node name="P1" type="Marker2D" parent="Grafo" unique_id=844751646]
+position = Vector2(323, 250)
+
+[node name="P2" type="Marker2D" parent="Grafo" unique_id=1735202418]
+position = Vector2(323, 340)
+
+[node name="P3" type="Marker2D" parent="Grafo" unique_id=1672972350]
+position = Vector2(440, 151)
+
+[node name="P4" type="Marker2D" parent="Grafo" unique_id=618359902]
+position = Vector2(560, 200)
+
+[node name="P5" type="Marker2D" parent="Grafo" unique_id=975875679]
+position = Vector2(590, 300)
+
+[node name="P6" type="Marker2D" parent="Grafo" unique_id=2024623065]
+position = Vector2(560, 340)
+
+[node name="P7" type="Marker2D" parent="Grafo" unique_id=719802787]
+position = Vector2(170, 151)
+
+[node name="P8" type="Marker2D" parent="Grafo" unique_id=52724302]
+position = Vector2(30, 190)
+
+[node name="P9" type="Marker2D" parent="Grafo" unique_id=2012358802]
+position = Vector2(30, 300)
+
+[node name="P10" type="Marker2D" parent="Grafo" unique_id=1485299249]
+position = Vector2(150, 342)
+
+[node name="P11" type="Marker2D" parent="Grafo" unique_id=800008125]
+position = Vector2(250, 342)
+
+[node name="P12" type="Marker2D" parent="Grafo" unique_id=1878856909]
+position = Vector2(450, 342)
+
+[node name="Loira" parent="." unique_id=661947661 instance=ExtResource("g2")]
+position = Vector2(323, 340)
+so_com_flag = "caca_lab"
+comeca_cacando = true
+some_com_flag = "passou_porta_metal"
+
+[node name="Bia" parent="." unique_id=918674437 instance=ExtResource("3_bia")]
+position = Vector2(323, 342)
+
+[node name="Ambiente" type="AudioStreamPlayer" parent="." unique_id=556572122 groups=["som_em_loop"]]
+stream = ExtResource("4_amb")
+volume_db = -6.0
+autoplay = true
+bus = &"Music"
+
+[node name="Zumbido" type="AudioStreamPlayer2D" parent="." unique_id=1314888318 groups=["som_em_loop"]]
+position = Vector2(320, 150)
+stream = ExtResource("s0")
+volume_db = -6.0
+autoplay = true
+max_distance = 500.0
+bus = &"SFX"
+
+[node name="HUD" parent="." unique_id=172873987 instance=ExtResource("6_hud")]

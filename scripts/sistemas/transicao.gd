@@ -9,6 +9,8 @@ extends CanvasLayer
 const DURACAO := 0.35   # segundos para escurecer (e o mesmo para clarear)
 
 var entrada := ""       # onde a Bia aparece na próxima fase
+var ultima_entrada := ""   # a porta por onde a Bia entrou na fase atual (para recomeçar a fase)
+var _foto := {}            # como a história estava quando a Bia entrou na fase atual
 # Aula 5 Parte 2 — ao carregar um save, a Bia volta para o ponto exato onde salvou.
 var posicao := Vector2.INF   # INF = "não usar" (vale a entrada)
 var olhando := Vector2.DOWN
@@ -34,6 +36,8 @@ func ir_para(cena: String, nome_entrada := "") -> void:
 		return
 	ocupado = true
 	entrada = nome_entrada
+	ultima_entrada = nome_entrada
+	_tirar_foto()
 	get_tree().paused = true        # ninguém anda nem gasta bateria no escuro
 
 	await _escurecer(1.0)           # 1) tela preta
@@ -49,3 +53,23 @@ func _escurecer(alvo: float) -> void:
 	var tween := create_tween()
 	tween.tween_property(_tela, "modulate:a", alvo, DURACAO)
 	await tween.finished
+	
+## Guarda como a história estava ao entrar na fase (para recomeçar a fase se a Loira pegar).
+func _tirar_foto() -> void:
+	_foto = {
+		"empatia": Historia.empatia,
+		"flags": Historia.flags.duplicate(true),
+		"escolhas": Historia.escolhas.duplicate(true),
+		"inventario": Inventory.to_dict(),
+	}
+
+## A Loira pegou: desfaz o que aconteceu nesta fase e recomeça pela mesma porta.
+func recomecar_fase() -> void:
+	if ocupado:
+		return
+	if not _foto.is_empty():
+		Historia.empatia = _foto["empatia"]
+		Historia.flags = _foto["flags"].duplicate(true)
+		Historia.escolhas.assign(_foto["escolhas"].duplicate(true))
+		Inventory.from_dict(_foto["inventario"])
+	ir_para(get_tree().current_scene.scene_file_path, ultima_entrada)

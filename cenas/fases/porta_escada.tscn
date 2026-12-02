@@ -1,232 +1,255 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene format=3 uid="uid://4c8a62l41fag"]
 
-[ext_resource type="Script" path="res://scripts/fases/fase.gd" id="1_fase"]
-[ext_resource type="Texture2D" path="res://assets/cenarios/porta_escada.png" id="2_fundo"]
+[ext_resource type="Script" uid="uid://bfbwmdsu28epy" path="res://scripts/fases/fase.gd" id="1_fase"]
+[ext_resource type="Texture2D" uid="uid://dy18ie6nmg6np" path="res://assets/cenarios/porta_escada.png" id="2_fundo"]
 [ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
-[ext_resource type="AudioStream" path="res://assets/audio/musica/02_ambiente_base.ogg" id="4_amb"]
-[ext_resource type="PackedScene" path="res://cenas/ui/hud.tscn" id="6_hud"]
-[ext_resource type="Script" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
-[ext_resource type="Script" path="res://scripts/objetos/porta.gd" id="8_porta"]
-[ext_resource type="Script" path="res://scripts/fases/entrada.gd" id="9_entrada"]
-[ext_resource type="Script" path="res://scripts/fases/recorte.gd" id="10_recorte"]
-[ext_resource type="AudioStream" path="res://assets/audio/ambiente/16_lampada_piscando.wav" id="s0"]
+[ext_resource type="AudioStream" uid="uid://dy3s83t4psus0" path="res://assets/audio/musica/02_ambiente_base.ogg" id="4_amb"]
+[ext_resource type="PackedScene" uid="uid://b71q8c0tmawon" path="res://cenas/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" uid="uid://c3f7b47o50ho1" path="res://cenas/objetos/caderno_salvar.tscn" id="6_yg1yf"]
+[ext_resource type="Script" uid="uid://clu5vwgqnui13" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
+[ext_resource type="Script" uid="uid://baheiuy0qhml5" path="res://scripts/objetos/porta.gd" id="8_porta"]
+[ext_resource type="Script" uid="uid://pii8dnc00ogs" path="res://scripts/fases/entrada.gd" id="9_entrada"]
+[ext_resource type="Script" uid="uid://dtq12tta7xjqd" path="res://scripts/fases/recorte.gd" id="10_recorte"]
+[ext_resource type="Script" uid="uid://bfrpmn6upp3rh" path="res://scripts/objetos/grade_cadeado.gd" id="20_grade"]
+[ext_resource type="Script" uid="uid://dkapsj7ronwxa" path="res://scripts/objetos/bilhete_cifrado.gd" id="21_bilhete"]
+[ext_resource type="AudioStream" uid="uid://d1w371sf3f18k" path="res://assets/audio/ambiente/16_lampada_piscando.wav" id="s0"]
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_ParedeTopo"]
-size = Vector2(960, 268)
+size = Vector2(640, 178.7)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_ParedeEsquerda"]
-size = Vector2(48, 640)
+size = Vector2(32, 426.7)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_ParedeDireita"]
-size = Vector2(40, 640)
+size = Vector2(26.7, 426.7)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_ParedeBaixoEsquerda"]
-size = Vector2(146, 124)
+size = Vector2(97.3, 82.7)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_ParedeBaixoDireita"]
-size = Vector2(686, 124)
+size = Vector2(457.3, 82.7)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_FundoDaSaida"]
-size = Vector2(130, 60)
+size = Vector2(86.7, 40)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_PlantaEsquerda"]
-size = Vector2(50, 20)
+size = Vector2(33.3, 13.3)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_Cadeiras"]
-size = Vector2(126, 20)
+size = Vector2(84, 13.3)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_PlantaDireita"]
-size = Vector2(50, 20)
+size = Vector2(33.3, 13.3)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_Lixeira"]
-size = Vector2(46, 30)
+size = Vector2(30.7, 20)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_PlacaPisoMolhado"]
-size = Vector2(70, 24)
+size = Vector2(46.7, 16)
 
 [sub_resource type="RectangleShape2D" id="A_Grade"]
-size = Vector2(120, 20)
+size = Vector2(140, 13.3)
 
 [sub_resource type="RectangleShape2D" id="A_Bilhete"]
-size = Vector2(40, 20)
+size = Vector2(26.7, 13.3)
 
 [sub_resource type="RectangleShape2D" id="A_Hidrante"]
-size = Vector2(80, 20)
+size = Vector2(53.3, 13.3)
 
 [sub_resource type="RectangleShape2D" id="P_SaidaCorredor"]
-size = Vector2(126, 20)
+size = Vector2(84, 13.3)
 
 [sub_resource type="RectangleShape2D" id="P_PortaZelador"]
-size = Vector2(30, 80)
+size = Vector2(20, 53.3)
 
-[node name="PortaEscada" type="Node2D"]
+[node name="PortaEscada" type="Node2D" unique_id=754996832]
 script = ExtResource("1_fase")
 
-[node name="Escuridao" type="CanvasModulate" parent="."]
+[node name="Escuridao" type="CanvasModulate" parent="." unique_id=1246957501]
 color = Color(0.1, 0.11, 0.18, 1)
 
-[node name="Fundo" type="Sprite2D" parent="."]
+[node name="Fundo" type="Sprite2D" parent="." unique_id=1732856402]
 texture = ExtResource("2_fundo")
 centered = false
 
-[node name="Paredes" type="StaticBody2D" parent="."]
+[node name="Paredes" type="StaticBody2D" parent="." unique_id=1561820962]
 
-[node name="ParedeTopo" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(480, 134)
+[node name="ParedeTopo" type="CollisionShape2D" parent="Paredes" unique_id=1555279975]
+position = Vector2(320, 89.3)
 shape = SubResource("S_Paredes_ParedeTopo")
 
-[node name="ParedeEsquerda" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(24, 320)
+[node name="ParedeEsquerda" type="CollisionShape2D" parent="Paredes" unique_id=1130032974]
+position = Vector2(16, 213.3)
 shape = SubResource("S_Paredes_ParedeEsquerda")
 
-[node name="ParedeDireita" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(940, 320)
+[node name="ParedeDireita" type="CollisionShape2D" parent="Paredes" unique_id=1833591089]
+position = Vector2(626.7, 213.3)
 shape = SubResource("S_Paredes_ParedeDireita")
 
-[node name="ParedeBaixoEsquerda" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(73, 578)
+[node name="ParedeBaixoEsquerda" type="CollisionShape2D" parent="Paredes" unique_id=767126606]
+position = Vector2(48.7, 385.3)
 shape = SubResource("S_Paredes_ParedeBaixoEsquerda")
 
-[node name="ParedeBaixoDireita" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(617, 578)
+[node name="ParedeBaixoDireita" type="CollisionShape2D" parent="Paredes" unique_id=1356686734]
+position = Vector2(411.3, 385.3)
 shape = SubResource("S_Paredes_ParedeBaixoDireita")
 
-[node name="FundoDaSaida" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(210, 610)
+[node name="FundoDaSaida" type="CollisionShape2D" parent="Paredes" unique_id=1515701444]
+position = Vector2(140, 406.7)
 shape = SubResource("S_Paredes_FundoDaSaida")
 
-[node name="Moveis" type="StaticBody2D" parent="."]
+[node name="Moveis" type="StaticBody2D" parent="." unique_id=1985949579]
 
-[node name="PlantaEsquerda" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(148, 292)
+[node name="PlantaEsquerda" type="CollisionShape2D" parent="Moveis" unique_id=1859549967]
+position = Vector2(98.7, 194.7)
 shape = SubResource("S_Moveis_PlantaEsquerda")
 
-[node name="Cadeiras" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(262, 290)
+[node name="Cadeiras" type="CollisionShape2D" parent="Moveis" unique_id=602355442]
+position = Vector2(174.7, 193.3)
 shape = SubResource("S_Moveis_Cadeiras")
 
-[node name="PlantaDireita" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(900, 296)
+[node name="PlantaDireita" type="CollisionShape2D" parent="Moveis" unique_id=1257342696]
+position = Vector2(600, 197.3)
 shape = SubResource("S_Moveis_PlantaDireita")
 
-[node name="Lixeira" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(905, 490)
+[node name="Lixeira" type="CollisionShape2D" parent="Moveis" unique_id=1498711370]
+position = Vector2(603.3, 326.7)
 shape = SubResource("S_Moveis_Lixeira")
 
-[node name="PlacaPisoMolhado" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(92, 488)
+[node name="PlacaPisoMolhado" type="CollisionShape2D" parent="Moveis" unique_id=234222104]
+position = Vector2(61.3, 325.3)
 shape = SubResource("S_Moveis_PlacaPisoMolhado")
 
-[node name="Interagiveis" type="Node2D" parent="."]
+[node name="Interagiveis" type="Node2D" parent="." unique_id=1169295675]
 
-[node name="Grade" type="Area2D" parent="Interagiveis"]
-position = Vector2(480, 282)
-script = ExtResource("7_inter")
-texto = "Uma grade de ferro fechando a escada para o subsolo. Cadeado de 4 números."
-altura_do_aviso = 70.0
+[node name="Grade" type="Area2D" parent="Interagiveis" unique_id=242222805]
+position = Vector2(320, 188)
+script = ExtResource("20_grade")
+cena_destino = "res://cenas/cap2/passarela.tscn"
+entrada_destino = "escada"
+texto = "Uma grade de ferro fechando a escada. Cadeado de 4 números."
+altura_do_aviso = 46.7
 
-[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Grade"]
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Grade" unique_id=2036674233]
 shape = SubResource("A_Grade")
 
-[node name="Bilhete" type="Area2D" parent="Interagiveis"]
-position = Vector2(617, 282)
-script = ExtResource("7_inter")
+[node name="Bilhete" type="Area2D" parent="Interagiveis" unique_id=2083512516]
+position = Vector2(411.3, 188)
+script = ExtResource("21_bilhete")
 texto = "Um bilhete amarelado, colado com fita velha. A letra está quase apagada."
-altura_do_aviso = 90.0
+altura_do_aviso = 60
 
-[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Bilhete"]
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Bilhete" unique_id=1584757140]
 shape = SubResource("A_Bilhete")
 
-[node name="Hidrante" type="Area2D" parent="Interagiveis"]
-position = Vector2(742, 282)
+[node name="Hidrante" type="Area2D" parent="Interagiveis" unique_id=520902484]
+position = Vector2(494.7, 188)
 script = ExtResource("7_inter")
 texto = "Mangueira de incêndio. Espero não precisar."
-altura_do_aviso = 80.0
+altura_do_aviso = 53.3
 
-[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Hidrante"]
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Hidrante" unique_id=203169153]
 shape = SubResource("A_Hidrante")
 
-[node name="Portas" type="Node2D" parent="."]
+[node name="CadernoSalvar" parent="Interagiveis" unique_id=983079922 instance=ExtResource("6_yg1yf")]
+position = Vector2(180, 325)
 
-[node name="SaidaCorredor" type="Area2D" parent="Portas"]
-position = Vector2(210, 548)
+[node name="Portas" type="Node2D" parent="." unique_id=457641032]
+
+[node name="SaidaCorredor" type="Area2D" parent="Portas" unique_id=719968705]
+position = Vector2(140, 365.3)
 script = ExtResource("8_porta")
 cena_destino = "res://cenas/fases/teste_corredor.tscn"
 entrada_destino = "saida_baixo"
 automatica = true
+sem_som = true
 
-[node name="Forma" type="CollisionShape2D" parent="Portas/SaidaCorredor"]
+[node name="Forma" type="CollisionShape2D" parent="Portas/SaidaCorredor" unique_id=837359972]
 shape = SubResource("P_SaidaCorredor")
 
-[node name="PortaZelador" type="Area2D" parent="Portas"]
-position = Vector2(60, 300)
+[node name="PortaZelador" type="Area2D" parent="Portas" unique_id=1021029747]
+position = Vector2(40, 200)
 script = ExtResource("8_porta")
 trancada = true
 texto = "\"ZELADORIA\". Trancada."
-altura_do_aviso = 60.0
+altura_do_aviso = 40
 
-[node name="Forma" type="CollisionShape2D" parent="Portas/PortaZelador"]
+[node name="Forma" type="CollisionShape2D" parent="Portas/PortaZelador" unique_id=455019050]
 shape = SubResource("P_PortaZelador")
 
-[node name="Entradas" type="Node2D" parent="."]
+[node name="Entradas" type="Node2D" parent="." unique_id=1545161751]
 
-[node name="corredor" type="Marker2D" parent="Entradas"]
-position = Vector2(210, 488)
+[node name="corredor" type="Marker2D" parent="Entradas" unique_id=1974986879]
+position = Vector2(140, 325.3)
 script = ExtResource("9_entrada")
 olhando = Vector2(0, -1)
 
-[node name="Recortes" type="Node2D" parent="."]
+[node name="grade" type="Marker2D" parent="Entradas" unique_id=215360129]
+position = Vector2(320, 212)
+script = ExtResource("9_entrada")
+
+[node name="Recortes" type="Node2D" parent="." unique_id=650075015]
 y_sort_enabled = true
 
-[node name="PlantaEsquerda" type="Polygon2D" parent="Recortes"]
-position = Vector2(0, 302)
+[node name="PlantaEsquerda" type="Polygon2D" parent="Recortes" unique_id=482377417]
+position = Vector2(0, 201.3)
+offset = Vector2(0, -201.3)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 201.3)
+polygon = PackedVector2Array(66.7, 110, 121.3, 110, 121.3, 166.7, 117.3, 166.7, 117.3, 202.7, 80, 202.7, 80, 166.7, 66.7, 166.7)
 script = ExtResource("10_recorte")
-offset = Vector2(0, -302)
-polygon = PackedVector2Array(100, 165, 182, 165, 182, 250, 176, 250, 176, 304, 120, 304, 120, 250, 100, 250)
-base = 302.0
+base = 201.3
 
-[node name="PlantaDireita" type="Polygon2D" parent="Recortes"]
-position = Vector2(0, 306)
+[node name="PlantaDireita" type="Polygon2D" parent="Recortes" unique_id=169169536]
+position = Vector2(0, 204)
+offset = Vector2(0, -204)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 204)
+polygon = PackedVector2Array(576, 86.7, 624, 86.7, 624, 166.7, 620, 166.7, 620, 205.3, 582, 205.3, 582, 166.7, 576, 166.7)
 script = ExtResource("10_recorte")
-offset = Vector2(0, -306)
-polygon = PackedVector2Array(864, 130, 936, 130, 936, 250, 930, 250, 930, 308, 873, 308, 873, 250, 864, 250)
-base = 306.0
+base = 204.0
 
-[node name="Cadeiras" type="Polygon2D" parent="Recortes"]
-position = Vector2(0, 300)
+[node name="Cadeiras" type="Polygon2D" parent="Recortes" unique_id=1713480709]
+position = Vector2(0, 200)
+offset = Vector2(0, -200)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 200)
+polygon = PackedVector2Array(132, 158.7, 218.7, 158.7, 218.7, 201.3, 132, 201.3)
 script = ExtResource("10_recorte")
-offset = Vector2(0, -300)
-polygon = PackedVector2Array(198, 238, 328, 238, 328, 302, 198, 302)
-base = 300.0
+base = 200.0
 
-[node name="Lixeira" type="Polygon2D" parent="Recortes"]
-position = Vector2(0, 505)
+[node name="Lixeira" type="Polygon2D" parent="Recortes" unique_id=1029332224]
+position = Vector2(0, 336.7)
+offset = Vector2(0, -336.7)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 336.7)
+polygon = PackedVector2Array(585.3, 278.7, 622.7, 278.7, 622.7, 338, 585.3, 338)
 script = ExtResource("10_recorte")
-offset = Vector2(0, -505)
-polygon = PackedVector2Array(878, 418, 934, 418, 934, 507, 878, 507)
-base = 505.0
+base = 336.7
 
-[node name="PlacaPisoMolhado" type="Polygon2D" parent="Recortes"]
-position = Vector2(0, 500)
+[node name="PlacaPisoMolhado" type="Polygon2D" parent="Recortes" unique_id=1361971544]
+position = Vector2(0, 333.3)
+offset = Vector2(0, -333.3)
+texture = ExtResource("2_fundo")
+texture_offset = Vector2(0, 333.3)
+polygon = PackedVector2Array(61.3, 277.3, 89.3, 334.7, 33.3, 334.7)
 script = ExtResource("10_recorte")
-offset = Vector2(0, -500)
-polygon = PackedVector2Array(92, 416, 134, 502, 50, 502)
-base = 500.0
+base = 333.3
 
-[node name="Bia" parent="." instance=ExtResource("3_bia")]
-position = Vector2(210, 488)
+[node name="Bia" parent="." unique_id=765143128 instance=ExtResource("3_bia")]
+position = Vector2(140, 325.3)
 
-[node name="Ambiente" type="AudioStreamPlayer" parent="." groups=["som_em_loop"]]
+[node name="Ambiente" type="AudioStreamPlayer" parent="." unique_id=747687877 groups=["som_em_loop"]]
 stream = ExtResource("4_amb")
 volume_db = -8.0
 autoplay = true
 bus = &"Music"
 
-[node name="LampadaPiscando" type="AudioStreamPlayer2D" parent="." groups=["som_em_loop"]]
-position = Vector2(480, 150)
+[node name="LampadaPiscando" type="AudioStreamPlayer2D" parent="." unique_id=1070552199 groups=["som_em_loop"]]
+position = Vector2(320, 100)
 stream = ExtResource("s0")
 autoplay = true
 max_distance = 450.0
 bus = &"SFX"
 
-[node name="HUD" parent="." instance=ExtResource("6_hud")]
+[node name="HUD" parent="." unique_id=1215620583 instance=ExtResource("6_hud")]

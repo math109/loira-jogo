@@ -1,0 +1,30 @@
+{
+	"personagens": {
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "BIA",
+			"tipo": "pensamento",
+			"texto": "Abriu! Zero, oito, cinco, nove... alguém deixou essa senha aqui de propósito.",
+			"proximo": "r1"
+		},
+		"r1": {
+			"quem": "RAIMUNDO",
+			"texto": "(chiado) ...A biblioteca é do outro lado do pátio. Vai pela coberta. Câmbio.",
+			"efeitos": {
+				"nota": "Rádio: a biblioteca fica do outro lado do pátio. Ir pela passarela coberta."
+			},
+			"proximo": "fim"
+		}
+	}
+}

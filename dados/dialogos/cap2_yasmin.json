@@ -1,0 +1,165 @@
+{
+	"personagens": {
+		"NARRADOR": {
+			"nome": ""
+		},
+		"BIA": {
+			"nome": "Bia",
+			"retrato": "res://assets/retratos/bia_base.jpeg",
+			"cor": "#e8dcff"
+		},
+		"YASMIN": {
+			"nome": "Yasmin",
+			"cor": "#ffb8d8",
+			"retrato": "res://assets/retratos/yasmin_base.jpeg"
+		},
+		"DAVI": {
+			"nome": "Davi",
+			"cor": "#a8c8ff",
+			"retrato": "res://assets/retratos/davi_base.jpeg"
+		},
+		"MARINA": {
+			"nome": "Marina",
+			"retrato": "res://assets/retratos/marina_loira_fantasma_base.jpeg",
+			"cor": "#ffe6a8"
+		},
+		"LOIRA": {
+			"nome": "???",
+			"cor": "#ffe6a8"
+		},
+		"RAIMUNDO": {
+			"nome": "Rádio",
+			"retrato": "res://assets/retratos/zelador_base.jpeg",
+			"cor": "#b8e0a8"
+		},
+		"S1": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"S2": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"S3": {
+			"nome": "Silhueta",
+			"cor": "#9a8a8a"
+		},
+		"HELENA": {
+			"nome": "Helena",
+			"cor": "#c8e6b0"
+		}
+	},
+	"nos": {
+		"inicio": {
+			"quem": "NARRADOR",
+			"tipo": "pensamento",
+			"texto": "Na cabine de estudo do fundo, Yasmin está sentada no chão, em silêncio, de braços cruzados. Uma goteira.",
+			"proximo": "y1"
+		},
+		"y1": {
+			"quem": "YASMIN",
+			"texto": "Coitada da Loira, né? Até onde eu sei, ela só queria ser deixada em paz.",
+			"proximo": "y2"
+		},
+		"y2": {
+			"quem": "YASMIN",
+			"texto": "(rindo sem graça) Só que agora ela quer fazer o mesmo comigo, né? Genial.",
+			"proximo": "b0"
+		},
+		"b0": {
+			"quem": "BIA",
+			"texto": "Você acha que ela também foi... como você?",
+			"proximo": "y3"
+		},
+		"y3": {
+			"quem": "YASMIN",
+			"texto": "Três anos, Bia. Cabelo, sotaque, bolsa. Ninguém nunca fez nada.",
+			"proximo": "escolha"
+		},
+		"escolha": {
+			"quem": "BIA",
+			"tipo": "escolha",
+			"id_escolha": "yasmin",
+			"texto": "O que eu faço?",
+			"opcoes": [
+				{
+					"texto": "\"Eu vi uma coisa assim e fiquei calada. Me desculpa.\"",
+					"empatia": 2,
+					"relatorio": "Você contou sobre Júlia.",
+					"proximo": "a1"
+				},
+				{
+					"texto": "Ficar em silêncio e sentar ao lado dela.",
+					"empatia": 1,
+					"relatorio": "Você não disse nada, e ficou.",
+					"proximo": "b1"
+				},
+				{
+					"texto": "\"Vamos, a gente não tem tempo pra isso.\"",
+					"empatia": -1,
+					"relatorio": "Você não teve tempo. Ninguém nunca tem.",
+					"proximo": "c1"
+				}
+			]
+		},
+		"a1": {
+			"quem": "BIA",
+			"texto": "Uma menina da minha sala, a Júlia. Fizeram um grupo só pra rir dela. Eu li tudo e não falei nada. Me desculpa.",
+			"proximo": "a2"
+		},
+		"a2": {
+			"quem": "YASMIN",
+			"texto": "Isso é pra mim ou pra ela?",
+			"proximo": "a3"
+		},
+		"a3": {
+			"quem": "BIA",
+			"texto": "Acho que pras duas.",
+			"proximo": "bilhete"
+		},
+		"b1": {
+			"quem": "NARRADOR",
+			"tipo": "pensamento",
+			"texto": "Bia senta ao lado dela, ombro com ombro. Yasmin descruza os braços.",
+			"proximo": "b2"
+		},
+		"b2": {
+			"quem": "YASMIN",
+			"texto": "...Tá. Valeu.",
+			"proximo": "bilhete"
+		},
+		"c1": {
+			"quem": "YASMIN",
+			"texto": "(o rosto fecha) É. Nunca tem.",
+			"proximo": "c2"
+		},
+		"c2": {
+			"quem": "NARRADOR",
+			"tipo": "pensamento",
+			"texto": "Ela levanta e segue Bia, a dois passos de distância, sem olhar para ela.",
+			"proximo": "bilhete"
+		},
+		"bilhete": {
+			"quem": "YASMIN",
+			"texto": "Achei isso. \"Marina, posso sentar contigo amanhã?\" Ninguém entregou.",
+			"efeitos": {
+				"flag": "pegou_bilhete_helena",
+				"nota": "Bilhete de Helena (1998): \"Marina, posso sentar contigo amanhã?\" Ninguém entregou."
+			},
+			"proximo": "pede"
+		},
+		"pede": {
+			"quem": "YASMIN",
+			"texto": "Eu não sei fazer isso sozinha. Pode ficar comigo?",
+			"proximo": "posso"
+		},
+		"posso": {
+			"quem": "BIA",
+			"texto": "Posso.",
+			"efeitos": {
+				"flag": "seguindo:yasmin"
+			},
+			"proximo": "fim"
+		}
+	}
+}

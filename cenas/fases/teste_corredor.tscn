@@ -5,11 +5,15 @@
 [ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
 [ext_resource type="AudioStream" uid="uid://dy3s83t4psus0" path="res://assets/audio/musica/02_ambiente_base.ogg" id="4_amb"]
 [ext_resource type="AudioStream" uid="uid://b7ydbkepvthyy" path="res://assets/audio/ambiente/15_lampada_zumbido.wav" id="5_lamp"]
+[ext_resource type="PackedScene" uid="uid://c3f7b47o50ho1" path="res://cenas/objetos/caderno_salvar.tscn" id="5_rlqtt"]
 [ext_resource type="PackedScene" uid="uid://b71q8c0tmawon" path="res://cenas/ui/hud.tscn" id="6_hud"]
 [ext_resource type="Script" uid="uid://clu5vwgqnui13" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
 [ext_resource type="Script" uid="uid://baheiuy0qhml5" path="res://scripts/objetos/porta.gd" id="8_701ok"]
 [ext_resource type="Script" uid="uid://pii8dnc00ogs" path="res://scripts/fases/entrada.gd" id="9_vl0sm"]
 [ext_resource type="PackedScene" path="res://cenas/recortes/banco_corredor.tscn" id="11_mt7da"]
+[ext_resource type="Script" uid="uid://dvdltwfahxb36" path="res://scripts/objetos/esconderijo.gd" id="g_esc"]
+[ext_resource type="Script" uid="uid://cb6f0fvm851le" path="res://scripts/loira/grafo.gd" id="g_grafo"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/loira.tscn" id="g_loira"]
 
 [sub_resource type="RectangleShape2D" id="Shape_ParedeTopo"]
 size = Vector2(960, 222)
@@ -55,6 +59,9 @@ size = Vector2(38, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0i88t"]
 size = Vector2(30, 28)
+
+[sub_resource type="RectangleShape2D" id="A_Esc"]
+size = Vector2(112, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ckb4l"]
 size = Vector2(50, 22)
@@ -155,7 +162,7 @@ altura_do_aviso = 60.0
 shape = SubResource("Area_PortaWC")
 
 [node name="PowerBank" type="Area2D" parent="Interagiveis" unique_id=1071051202]
-position = Vector2(195, 252)
+position = Vector2(222, 280)
 script = ExtResource("7_inter")
 acao = 2
 item_id = "power_bank"
@@ -187,6 +194,109 @@ metadata/_custom_type_script = "uid://clu5vwgqnui13"
 position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_0i88t")
 
+[node name="EmbaixoDoBanco" type="Area2D" parent="Interagiveis" unique_id=31371798]
+position = Vector2(152, 280)
+script = ExtResource("g_esc")
+texto = "Embaixo do banco."
+altura_do_aviso = 50.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/EmbaixoDoBanco" unique_id=288260381]
+shape = SubResource("A_Esc")
+
+[node name="CadernoSalvar" parent="Interagiveis" unique_id=983079922 instance=ExtResource("5_rlqtt")]
+position = Vector2(540, 460)
+
+[node name="Grafo" type="Node2D" parent="." unique_id=1483446130]
+z_index = 50
+script = ExtResource("g_grafo")
+
+[node name="P0" type="Marker2D" parent="Grafo" unique_id=417089465]
+position = Vector2(50, 290)
+
+[node name="P1" type="Marker2D" parent="Grafo" unique_id=134340790]
+position = Vector2(150, 290)
+
+[node name="P2" type="Marker2D" parent="Grafo" unique_id=1222534156]
+position = Vector2(250, 290)
+
+[node name="P3" type="Marker2D" parent="Grafo" unique_id=12304257]
+position = Vector2(350, 290)
+
+[node name="P4" type="Marker2D" parent="Grafo" unique_id=1118639975]
+position = Vector2(450, 290)
+
+[node name="P5" type="Marker2D" parent="Grafo" unique_id=2012502691]
+position = Vector2(550, 290)
+
+[node name="P6" type="Marker2D" parent="Grafo" unique_id=687649883]
+position = Vector2(650, 290)
+
+[node name="P7" type="Marker2D" parent="Grafo" unique_id=1776827178]
+position = Vector2(750, 290)
+
+[node name="P8" type="Marker2D" parent="Grafo" unique_id=653356915]
+position = Vector2(840, 290)
+
+[node name="P9" type="Marker2D" parent="Grafo" unique_id=887288343]
+position = Vector2(50, 380)
+
+[node name="P10" type="Marker2D" parent="Grafo" unique_id=2109870539]
+position = Vector2(150, 380)
+
+[node name="P11" type="Marker2D" parent="Grafo" unique_id=393891920]
+position = Vector2(250, 380)
+
+[node name="P12" type="Marker2D" parent="Grafo" unique_id=1291913172]
+position = Vector2(350, 380)
+
+[node name="P13" type="Marker2D" parent="Grafo" unique_id=411853649]
+position = Vector2(450, 380)
+
+[node name="P14" type="Marker2D" parent="Grafo" unique_id=69165155]
+position = Vector2(550, 380)
+
+[node name="P15" type="Marker2D" parent="Grafo" unique_id=1205576531]
+position = Vector2(650, 380)
+
+[node name="P16" type="Marker2D" parent="Grafo" unique_id=933223701]
+position = Vector2(750, 380)
+
+[node name="P17" type="Marker2D" parent="Grafo" unique_id=545366209]
+position = Vector2(840, 380)
+
+[node name="P18" type="Marker2D" parent="Grafo" unique_id=1786933328]
+position = Vector2(50, 470)
+
+[node name="P19" type="Marker2D" parent="Grafo" unique_id=534865813]
+position = Vector2(150, 470)
+
+[node name="P20" type="Marker2D" parent="Grafo" unique_id=1630649897]
+position = Vector2(250, 470)
+
+[node name="P21" type="Marker2D" parent="Grafo" unique_id=1574718417]
+position = Vector2(350, 470)
+
+[node name="P22" type="Marker2D" parent="Grafo" unique_id=1961078915]
+position = Vector2(450, 470)
+
+[node name="P23" type="Marker2D" parent="Grafo" unique_id=1262849578]
+position = Vector2(550, 470)
+
+[node name="P24" type="Marker2D" parent="Grafo" unique_id=2116872372]
+position = Vector2(650, 470)
+
+[node name="P25" type="Marker2D" parent="Grafo" unique_id=973717825]
+position = Vector2(750, 470)
+
+[node name="P26" type="Marker2D" parent="Grafo" unique_id=2124249504]
+position = Vector2(840, 470)
+
+[node name="P27" type="Marker2D" parent="Grafo" unique_id=2001921709]
+position = Vector2(910, 440)
+
+[node name="Loira" parent="." unique_id=1106564762 instance=ExtResource("g_loira")]
+position = Vector2(60, 470)
+
 [node name="Bia" parent="." unique_id=1319321819 instance=ExtResource("3_bia")]
 position = Vector2(487, 470)
 
@@ -199,6 +309,7 @@ bus = &"Music"
 [node name="ZumbidoLampada" type="AudioStreamPlayer2D" parent="." unique_id=780855861 groups=["som_em_loop"]]
 position = Vector2(270, 240)
 stream = ExtResource("5_lamp")
+volume_db = -10.0
 autoplay = true
 max_distance = 420.0
 bus = &"SFX"
@@ -224,6 +335,7 @@ script = ExtResource("8_701ok")
 cena_destino = "res://cenas/fases/porta_escada.tscn"
 entrada_destino = "corredor"
 automatica = true
+sem_som = true
 metadata/_custom_type_script = "uid://baheiuy0qhml5"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portas/SaidaBaixo" unique_id=277058251]
@@ -240,14 +352,14 @@ metadata/_custom_type_script = "uid://baheiuy0qhml5"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portas/Escada" unique_id=632396362]
 shape = SubResource("RectangleShape2D_3w5fx")
 
-[node name="PortaD13" type="Area2D" parent="Portas"]
+[node name="PortaD13" type="Area2D" parent="Portas" unique_id=365404349]
 position = Vector2(432, 236)
 script = ExtResource("8_701ok")
-altura_do_aviso = 60.0
 cena_destino = "res://cenas/fases/sala_2026.tscn"
 entrada_destino = "corredor"
+altura_do_aviso = 60.0
 
-[node name="Forma" type="CollisionShape2D" parent="Portas/PortaD13"]
+[node name="Forma" type="CollisionShape2D" parent="Portas/PortaD13" unique_id=1471509989]
 shape = SubResource("P_D13")
 
 [node name="Entradas" type="Node2D" parent="." unique_id=1076629128]
@@ -257,7 +369,7 @@ position = Vector2(68, 272)
 script = ExtResource("9_vl0sm")
 metadata/_custom_type_script = "uid://pii8dnc00ogs"
 
-[node name="porta_d13" type="Marker2D" parent="Entradas"]
+[node name="porta_d13" type="Marker2D" parent="Entradas" unique_id=1643702270]
 position = Vector2(432, 272)
 script = ExtResource("9_vl0sm")
 

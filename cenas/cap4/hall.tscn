@@ -1,0 +1,235 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/fases/fase.gd" id="1_fase"]
+[ext_resource type="Texture2D" path="res://assets/cenarios/hall_bloco_antigo.png" id="2_fundo"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambiente/15_lampada_zumbido.wav" id="4_amb"]
+[ext_resource type="PackedScene" path="res://cenas/ui/hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
+[ext_resource type="Script" path="res://scripts/objetos/porta.gd" id="8_porta"]
+[ext_resource type="Script" path="res://scripts/fases/entrada.gd" id="9_entrada"]
+[ext_resource type="Script" path="res://scripts/fases/recorte.gd" id="10_recorte"]
+[ext_resource type="Script" path="res://scripts/objetos/ponto_seguro.gd" id="x1"]
+[ext_resource type="Script" path="res://scripts/objetos/puzzle_no_mapa.gd" id="x2"]
+[ext_resource type="AudioStream" path="res://assets/audio/musica/03_tensao_camada_1.ogg" id="snd_1"]
+
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Topo"]
+size = Vector2(640, 200)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Escada"]
+size = Vector2(105, 205)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Esquerda"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Direita"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BaixoEsq"]
+size = Vector2(280, 78)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_BaixoDir"]
+size = Vector2(280, 78)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_FundoPorta"]
+size = Vector2(80, 48)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Banco"]
+size = Vector2(130, 16)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Planta"]
+size = Vector2(30, 16)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Vitrine"]
+size = Vector2(60, 20)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Mesa"]
+size = Vector2(85, 85)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Saleta"]
+size = Vector2(125, 95)
+
+[sub_resource type="RectangleShape2D" id="A_PowerBank"]
+size = Vector2(20, 14)
+
+[sub_resource type="RectangleShape2D" id="A_Caderno"]
+size = Vector2(14, 40)
+
+[sub_resource type="RectangleShape2D" id="A_Mural"]
+size = Vector2(70, 12)
+
+[sub_resource type="RectangleShape2D" id="A_EscadaPrincipal"]
+size = Vector2(90, 12)
+
+[sub_resource type="RectangleShape2D" id="P_Subsolo"]
+size = Vector2(44, 10)
+
+[node name="Hall" type="Node2D"]
+script = ExtResource("1_fase")
+dialogo_ao_entrar = "res://dados/dialogos/cap4_hall.json"
+
+[node name="Escuridao" type="CanvasModulate" parent="."]
+color = Color(0.55, 0.5, 0.38, 1)
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("2_fundo")
+centered = false
+
+[node name="Paredes" type="StaticBody2D" parent="."]
+
+[node name="Topo" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(320.0, 100.0)
+shape = SubResource("S_Paredes_Topo")
+
+[node name="Escada" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(317.5, 102.5)
+shape = SubResource("S_Paredes_Escada")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(5.0, 214.0)
+shape = SubResource("S_Paredes_Esquerda")
+
+[node name="Direita" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(635.0, 214.0)
+shape = SubResource("S_Paredes_Direita")
+
+[node name="BaixoEsq" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(140.0, 389.0)
+shape = SubResource("S_Paredes_BaixoEsq")
+
+[node name="BaixoDir" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(500.0, 389.0)
+shape = SubResource("S_Paredes_BaixoDir")
+
+[node name="FundoPorta" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(320.0, 404.0)
+shape = SubResource("S_Paredes_FundoPorta")
+
+[node name="Moveis" type="StaticBody2D" parent="."]
+
+[node name="Banco" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(135.0, 204.0)
+shape = SubResource("S_Moveis_Banco")
+
+[node name="Planta" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(395.0, 204.0)
+shape = SubResource("S_Moveis_Planta")
+
+[node name="Vitrine" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(500.0, 206.0)
+shape = SubResource("S_Moveis_Vitrine")
+
+[node name="Mesa" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(582.5, 282.5)
+shape = SubResource("S_Moveis_Mesa")
+
+[node name="Saleta" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(72.5, 282.5)
+shape = SubResource("S_Moveis_Saleta")
+
+[node name="Interagiveis" type="Node2D" parent="."]
+
+[node name="PowerBank" type="Area2D" parent="Interagiveis"]
+position = Vector2(140, 220)
+script = ExtResource("7_inter")
+acao = 2
+item_id = "power_bank"
+texto = "Um power bank esquecido."
+altura_do_aviso = 30.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/PowerBank"]
+shape = SubResource("A_PowerBank")
+
+[node name="Caderno" type="Area2D" parent="Interagiveis"]
+position = Vector2(530, 284)
+script = ExtResource("x1")
+texto = "Um caderno de ponto na mesa do porteiro."
+altura_do_aviso = 50.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Caderno"]
+shape = SubResource("A_Caderno")
+
+[node name="Mural" type="Area2D" parent="Interagiveis"]
+position = Vector2(425, 206)
+script = ExtResource("x2")
+puzzle = "Mural"
+texto = "Um quadro de cortiça. Dá para montar o que eu já sei."
+depois_de_resolvido = "Por enquanto, a história faz sentido."
+altura_do_aviso = 70.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Mural"]
+shape = SubResource("A_Mural")
+
+[node name="EscadaPrincipal" type="Area2D" parent="Interagiveis"]
+position = Vector2(318, 210)
+script = ExtResource("7_inter")
+texto = "A escada principal está interditada. Fita zebrada, entulho."
+altura_do_aviso = 60.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/EscadaPrincipal"]
+shape = SubResource("A_EscadaPrincipal")
+
+[node name="Portas" type="Node2D" parent="."]
+
+[node name="Subsolo" type="Area2D" parent="Portas"]
+position = Vector2(65, 338)
+script = ExtResource("8_porta")
+cena_destino = "res://cenas/cap5/subsolo.tscn"
+entrada_destino = "hall"
+trancada = true
+abre_com_flag = "mural_parcial"
+texto = "Uma porta para o subsolo. Antes, montar o que eu já sei no quadro."
+altura_do_aviso = 70.0
+
+[node name="Forma" type="CollisionShape2D" parent="Portas/Subsolo"]
+shape = SubResource("P_Subsolo")
+
+[node name="Entradas" type="Node2D" parent="."]
+
+[node name="patio" type="Marker2D" parent="Entradas"]
+position = Vector2(320, 338)
+script = ExtResource("9_entrada")
+olhando = Vector2(0, -1)
+
+[node name="subsolo" type="Marker2D" parent="Entradas"]
+position = Vector2(65, 345)
+script = ExtResource("9_entrada")
+olhando = Vector2(0, 1)
+
+[node name="Recortes" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Mesa" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 325)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -325)
+polygon = PackedVector2Array(538, 225, 627, 225, 627, 326, 538, 326)
+base = 325.0
+
+[node name="Saleta" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 330)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -330)
+polygon = PackedVector2Array(8, 225, 137, 225, 137, 331, 8, 331)
+base = 330.0
+
+
+[node name="Bia" parent="."instance=ExtResource("3_bia")]
+position = Vector2(320, 338)
+
+[node name="Ambiente" type="AudioStreamPlayer" parent="." groups=["som_em_loop"]]
+stream = ExtResource("snd_1")
+volume_db = -6.0
+autoplay = true
+bus = &"Music"
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="ZumbidoLampada" type="AudioStreamPlayer2D" parent="." groups=["som_em_loop"]]
+position = Vector2(320, 150)
+stream = ExtResource("4_amb")
+volume_db = -10.0
+autoplay = true
+max_distance = 400.0
+bus = &"SFX"

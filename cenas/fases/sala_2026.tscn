@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=36 format=3]
 
 [ext_resource type="Script" path="res://scripts/fases/fase.gd" id="1_fase"]
 [ext_resource type="Texture2D" path="res://assets/cenarios/sala_2026.png" id="2_fundo"]
@@ -10,57 +10,77 @@
 [ext_resource type="Script" path="res://scripts/fases/entrada.gd" id="9_entrada"]
 [ext_resource type="Script" path="res://scripts/fases/recorte.gd" id="10_recorte"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambiente/21_ar_condicionado.wav" id="s0"]
+[ext_resource type="Texture2D" path="res://assets/personagens/davi.png" id="x1"]
+[ext_resource type="Script" path="res://scripts/objetos/some_com_flag.gd" id="x3"]
+
+[sub_resource type="RectangleShape2D" id="xr2"]
+size = Vector2(16, 8)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_ParedeTopo"]
-size = Vector2(960, 245)
+size = Vector2(640, 176)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_ParedeEsquerda"]
-size = Vector2(40, 640)
+size = Vector2(30, 428)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_ParedeDireita"]
-size = Vector2(30, 640)
+size = Vector2(40, 428)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_ParedeBaixoEsquerda"]
-size = Vector2(108, 140)
+size = Vector2(78, 92)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_ParedeBaixoDireita"]
-size = Vector2(756, 140)
+size = Vector2(506, 92)
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_FundoDaPorta"]
-size = Vector2(100, 56)
+size = Vector2(56, 48)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_Planta"]
-size = Vector2(44, 16)
+size = Vector2(34, 24)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_MesaProfessor"]
-size = Vector2(116, 30)
+size = Vector2(80, 42)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_Lixeira"]
-size = Vector2(30, 60)
+size = Vector2(22, 22)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_Armario"]
-size = Vector2(66, 61)
+size = Vector2(44, 32)
 
 [sub_resource type="RectangleShape2D" id="S_Moveis_CarteiraVelha"]
-size = Vector2(76, 34)
+size = Vector2(52, 44)
 
-[sub_resource type="RectangleShape2D" id="S_Moveis_CadeirasEsquerda"]
-size = Vector2(276, 150)
+[sub_resource type="RectangleShape2D" id="S_Moveis_Cadeira1"]
+size = Vector2(40, 28)
 
-[sub_resource type="RectangleShape2D" id="S_Moveis_CadeirasDireita"]
-size = Vector2(266, 150)
+[sub_resource type="RectangleShape2D" id="S_Moveis_Cadeira2"]
+size = Vector2(41, 28)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Cadeira3"]
+size = Vector2(42, 28)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Cadeira4"]
+size = Vector2(38, 28)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Cadeira5"]
+size = Vector2(40, 28)
+
+[sub_resource type="RectangleShape2D" id="S_Moveis_Cadeira6"]
+size = Vector2(42, 28)
+
+[sub_resource type="RectangleShape2D" id="A_Davi"]
+size = Vector2(40, 26)
 
 [sub_resource type="RectangleShape2D" id="A_Lousa"]
-size = Vector2(140, 20)
+size = Vector2(140, 14)
 
 [sub_resource type="RectangleShape2D" id="A_CarteiraVelha"]
-size = Vector2(76, 20)
+size = Vector2(20, 44)
 
 [sub_resource type="RectangleShape2D" id="P_SaidaCorredor"]
-size = Vector2(90, 20)
+size = Vector2(56, 14)
 
 [sub_resource type="RectangleShape2D" id="P_PortaLateral"]
-size = Vector2(24, 90)
+size = Vector2(16, 80)
 
 [node name="SalaAula2026" type="Node2D"]
 script = ExtResource("1_fase")
@@ -75,75 +95,102 @@ centered = false
 [node name="Paredes" type="StaticBody2D" parent="."]
 
 [node name="ParedeTopo" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(480, 122)
+position = Vector2(320.0, 88.0)
 shape = SubResource("S_Paredes_ParedeTopo")
 
 [node name="ParedeEsquerda" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(20, 320)
+position = Vector2(15.0, 214.0)
 shape = SubResource("S_Paredes_ParedeEsquerda")
 
 [node name="ParedeDireita" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(945, 320)
+position = Vector2(620.0, 214.0)
 shape = SubResource("S_Paredes_ParedeDireita")
 
 [node name="ParedeBaixoEsquerda" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(54, 570)
+position = Vector2(39.0, 382.0)
 shape = SubResource("S_Paredes_ParedeBaixoEsquerda")
 
 [node name="ParedeBaixoDireita" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(582, 570)
+position = Vector2(387.0, 382.0)
 shape = SubResource("S_Paredes_ParedeBaixoDireita")
 
 [node name="FundoDaPorta" type="CollisionShape2D" parent="Paredes"]
-position = Vector2(156, 612)
+position = Vector2(106.0, 404.0)
 shape = SubResource("S_Paredes_FundoDaPorta")
 
 [node name="Moveis" type="StaticBody2D" parent="."]
 
 [node name="Planta" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(88, 282)
+position = Vector2(63.0, 182.0)
 shape = SubResource("S_Moveis_Planta")
 
 [node name="MesaProfessor" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(338, 300)
+position = Vector2(226.0, 191.0)
 shape = SubResource("S_Moveis_MesaProfessor")
 
 [node name="Lixeira" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(418, 275)
+position = Vector2(279.0, 195.0)
 shape = SubResource("S_Moveis_Lixeira")
 
 [node name="Armario" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(838, 275.5)
+position = Vector2(558.0, 186.0)
 shape = SubResource("S_Moveis_Armario")
 
 [node name="CarteiraVelha" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(72, 445)
+position = Vector2(50.0, 312.0)
 shape = SubResource("S_Moveis_CarteiraVelha")
 
-[node name="CadeirasEsquerda" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(308, 415)
-shape = SubResource("S_Moveis_CadeirasEsquerda")
+[node name="Cadeira1" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(137.0, 259.0)
+shape = SubResource("S_Moveis_Cadeira1")
 
-[node name="CadeirasDireita" type="CollisionShape2D" parent="Moveis"]
-position = Vector2(662, 415)
-shape = SubResource("S_Moveis_CadeirasDireita")
+[node name="Cadeira2" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(276.5, 259.0)
+shape = SubResource("S_Moveis_Cadeira2")
+
+[node name="Cadeira3" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(376.0, 259.0)
+shape = SubResource("S_Moveis_Cadeira3")
+
+[node name="Cadeira4" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(508.0, 259.0)
+shape = SubResource("S_Moveis_Cadeira4")
+
+[node name="Cadeira5" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(235.0, 319.0)
+shape = SubResource("S_Moveis_Cadeira5")
+
+[node name="Cadeira6" type="CollisionShape2D" parent="Moveis"]
+position = Vector2(418.0, 319.0)
+shape = SubResource("S_Moveis_Cadeira6")
 
 [node name="Interagiveis" type="Node2D" parent="."]
 
+[node name="Davi" type="Area2D" parent="Interagiveis"]
+position = Vector2(566, 272)
+script = ExtResource("7_inter")
+acao = 1
+dialogo = "res://dados/dialogos/cap1_davi.json"
+so_uma_vez = true
+altura_do_aviso = 56.0
+
+[node name="Forma" type="CollisionShape2D" parent="Interagiveis/Davi"]
+shape = SubResource("A_Davi")
+
 [node name="Lousa" type="Area2D" parent="Interagiveis"]
-position = Vector2(520, 258)
+position = Vector2(330, 182)
 script = ExtResource("7_inter")
 texto = "A lousa ainda tem a matéria de hoje. Alguém esqueceu de apagar."
-altura_do_aviso = 60.0
+altura_do_aviso = 40.0
 
 [node name="Forma" type="CollisionShape2D" parent="Interagiveis/Lousa"]
 shape = SubResource("A_Lousa")
 
 [node name="CarteiraVelha" type="Area2D" parent="Interagiveis"]
-position = Vector2(72, 478)
+position = Vector2(86, 304)
 script = ExtResource("7_inter")
 texto = "Uma carteira de madeira, bem mais velha que as outras. Ninguém tirou ela daqui."
-altura_do_aviso = 60.0
+altura_do_aviso = 40.0
 
 [node name="Forma" type="CollisionShape2D" parent="Interagiveis/CarteiraVelha"]
 shape = SubResource("A_CarteiraVelha")
@@ -151,7 +198,7 @@ shape = SubResource("A_CarteiraVelha")
 [node name="Portas" type="Node2D" parent="."]
 
 [node name="SaidaCorredor" type="Area2D" parent="Portas"]
-position = Vector2(156, 520)
+position = Vector2(106, 368)
 script = ExtResource("8_porta")
 cena_destino = "res://cenas/fases/teste_corredor.tscn"
 entrada_destino = "porta_d13"
@@ -161,11 +208,11 @@ automatica = true
 shape = SubResource("P_SaidaCorredor")
 
 [node name="PortaLateral" type="Area2D" parent="Portas"]
-position = Vector2(918, 360)
+position = Vector2(596, 256)
 script = ExtResource("8_porta")
 trancada = true
 texto = "A outra porta da sala. Trancada por fora."
-altura_do_aviso = 50.0
+altura_do_aviso = 34.0
 
 [node name="Forma" type="CollisionShape2D" parent="Portas/PortaLateral"]
 shape = SubResource("P_PortaLateral")
@@ -173,50 +220,110 @@ shape = SubResource("P_PortaLateral")
 [node name="Entradas" type="Node2D" parent="."]
 
 [node name="corredor" type="Marker2D" parent="Entradas"]
-position = Vector2(156, 478)
+position = Vector2(106, 340)
 script = ExtResource("9_entrada")
 olhando = Vector2(0, -1)
 
 [node name="Recortes" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="CadeirasEsquerda" type="Polygon2D" parent="Recortes"]
-position = Vector2(0, 490)
+[node name="Cadeira1" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 273)
 script = ExtResource("10_recorte")
-offset = Vector2(0, -490)
-polygon = PackedVector2Array(168, 312, 448, 312, 448, 500, 168, 500)
-base = 490.0
+offset = Vector2(0, -273)
+polygon = PackedVector2Array(129, 211, 127, 213, 127, 223, 128, 225, 119, 227, 115, 229, 115, 273, 153, 273, 153, 249, 155, 247, 155, 245, 157, 243, 159, 241, 159, 213, 157, 211)
+base = 273.0
 
-[node name="CadeirasDireita" type="Polygon2D" parent="Recortes"]
-position = Vector2(0, 490)
+[node name="Cadeira2" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 273)
 script = ExtResource("10_recorte")
-offset = Vector2(0, -490)
-polygon = PackedVector2Array(528, 312, 798, 312, 798, 500, 528, 500)
-base = 490.0
+offset = Vector2(0, -273)
+polygon = PackedVector2Array(256, 209, 257, 211, 264, 213, 265, 215, 265, 223, 266, 225, 255, 227, 255, 267, 254, 269, 254, 273, 291, 273, 291, 267, 293, 265, 293, 259, 291, 257, 291, 255, 293, 253, 293, 251, 292, 249, 295, 247, 295, 243, 297, 241, 297, 231, 299, 229, 299, 225, 297, 223, 297, 221, 299, 219, 299, 215, 297, 213, 297, 211, 266, 209)
+base = 273.0
 
-[node name="MesaProfessor" type="Polygon2D" parent="Recortes"]
-position = Vector2(0, 315)
+[node name="Cadeira3" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 273)
 script = ExtResource("10_recorte")
-offset = Vector2(0, -315)
-polygon = PackedVector2Array(278, 226, 398, 226, 398, 318, 278, 318)
-base = 315.0
+offset = Vector2(0, -273)
+polygon = PackedVector2Array(365, 211, 365, 223, 366, 225, 357, 227, 353, 229, 353, 273, 393, 273, 393, 247, 395, 245, 395, 243, 397, 241, 397, 233, 399, 231, 399, 229, 397, 227, 397, 211)
+base = 273.0
+
+[node name="Cadeira4" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 273)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -273)
+polygon = PackedVector2Array(499, 211, 497, 213, 497, 223, 498, 225, 489, 227, 487, 229, 487, 273, 523, 273, 523, 251, 525, 249, 527, 247, 527, 245, 526, 243, 529, 241, 529, 213, 527, 211)
+base = 273.0
+
+[node name="Cadeira5" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 333)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -333)
+polygon = PackedVector2Array(223, 275, 223, 283, 224, 285, 217, 287, 213, 289, 213, 333, 251, 333, 251, 309, 253, 307, 255, 305, 255, 303, 257, 301, 257, 295, 255, 293, 255, 281, 257, 279, 257, 275)
+base = 333.0
+
+[node name="Cadeira6" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 333)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -333)
+polygon = PackedVector2Array(409, 271, 407, 273, 407, 283, 408, 285, 399, 287, 397, 289, 397, 305, 395, 307, 395, 313, 397, 315, 397, 333, 435, 333, 435, 309, 437, 307, 437, 305, 439, 303, 441, 301, 441, 273, 439, 271)
+base = 333.0
 
 [node name="Planta" type="Polygon2D" parent="Recortes"]
-position = Vector2(0, 290)
+position = Vector2(0, 192)
 script = ExtResource("10_recorte")
-offset = Vector2(0, -290)
-polygon = PackedVector2Array(58, 180, 118, 180, 118, 292, 58, 292)
-base = 290.0
+offset = Vector2(0, -192)
+polygon = PackedVector2Array(44, 122, 82, 122, 86, 160, 76, 170, 76, 194, 46, 194, 46, 170, 38, 160)
+base = 192.0
+
+[node name="MesaProfessor" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 210)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -210)
+polygon = PackedVector2Array(214, 134, 246, 134, 248, 146, 264, 146, 268, 160, 268, 214, 186, 214, 184, 160, 190, 148, 214, 148)
+base = 210.0
+
+[node name="Lixeira" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 204)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -204)
+polygon = PackedVector2Array(268, 174, 292, 174, 292, 206, 268, 206)
+base = 204.0
+
+[node name="Armario" type="Polygon2D" parent="Recortes"]
+position = Vector2(0, 200)
+script = ExtResource("10_recorte")
+offset = Vector2(0, -200)
+polygon = PackedVector2Array(534, 102, 582, 102, 582, 204, 534, 204)
+base = 200.0
 
 [node name="CarteiraVelha" type="Polygon2D" parent="Recortes"]
-position = Vector2(0, 462)
+position = Vector2(0, 332)
 script = ExtResource("10_recorte")
-offset = Vector2(0, -462)
-polygon = PackedVector2Array(32, 372, 112, 372, 112, 470, 32, 470)
-base = 462.0
+offset = Vector2(0, -332)
+polygon = PackedVector2Array(32, 248, 66, 248, 68, 268, 78, 270, 78, 336, 22, 336, 20, 270, 30, 268)
+base = 332.0
 
-[node name="Bia" parent="." instance=ExtResource("3_bia")]
-position = Vector2(156, 478)
+[node name="Personagens" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DaviEncolhido" type="StaticBody2D" parent="Personagens"]
+position = Vector2(566, 262)
+script = ExtResource("x3")
+flag = "seguindo:davi"
+
+[node name="Sprite" type="Sprite2D" parent="Personagens/DaviEncolhido"]
+texture = ExtResource("x1")
+offset = Vector2(0, -28)
+hframes = 3
+vframes = 4
+frame = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Personagens/DaviEncolhido"]
+shape = SubResource("xr2")
+
+[node name="Bia" parent="."instance=ExtResource("3_bia")]
+position = Vector2(106, 340)
 
 [node name="Ambiente" type="AudioStreamPlayer" parent="." groups=["som_em_loop"]]
 stream = ExtResource("4_amb")
@@ -225,10 +332,11 @@ autoplay = true
 bus = &"Music"
 
 [node name="ArCondicionado" type="AudioStreamPlayer2D" parent="." groups=["som_em_loop"]]
-position = Vector2(765, 105)
+position = Vector2(510, 70)
 stream = ExtResource("s0")
+volume_db = -6.0
 autoplay = true
-max_distance = 450.0
+max_distance = 300.0
 bus = &"SFX"
 
 [node name="HUD" parent="." instance=ExtResource("6_hud")]

@@ -16,6 +16,23 @@ extends Node2D
 ## Diálogo que começa sozinho quando a fase abre (deixe vazio para nenhum).
 @export_file("*.json") var dialogo_ao_entrar := ""
 
+## Som dos passos da Bia nesta fase (vazio = o padrão, passos no concreto).
+## Ex.: passosMolhados.mp3 no subsolo e nos banheiros (chão molhado).
+@export var som_dos_passos: AudioStream
+## Ajuste de volume dos passos (dB). Cada arquivo tem uma altura diferente.
+@export var volume_dos_passos := -6.0
+
+## Montagem — sem os amigos que seguem a Bia (cenas onde eles já estão posicionados).
+@export var sem_seguidores := false
+
+## Montagem — amigos que seguem a Bia depois de encontrados (flag "seguindo:<nome>").
+const AMIGOS := {
+	"davi": preload("res://assets/personagens/davi.png"),
+	"yasmin": preload("res://assets/personagens/yasmin.png"),
+	"theo": preload("res://assets/personagens/theo.png"),
+}
+var _seguidores := {}
+
 @onready var fundo: Sprite2D = $Fundo
 @onready var bia: CharacterBody2D = $Bia
 
@@ -25,9 +42,18 @@ func _ready() -> void:
 	# A Bia e os Recortes entram nessa ordem; o fundo fica sempre atrás.
 	y_sort_enabled = true
 	fundo.z_index = -1
+	# Os itens no chão (power bank...) entram no Y-Sort um por um. Sem isto, o nó
+	# "Interagiveis" inteiro conta como um objeto só, na altura 0, e todos os itens
+	# ficavam por baixo dos recortes (cadeiras, bancos, estantes).
+	if has_node("Interagiveis"):
+		$Interagiveis.y_sort_enabled = true
 	if como_marina:
 		bia.virar_marina()
 	_posicionar_bia()
+	if som_dos_passos:
+		var passos: AudioStreamPlayer2D = bia.get_node("Passos")
+		passos.stream = som_dos_passos
+		passos.volume_db = volume_dos_passos
 	_limitar_camera()
 	_repetir_sons_de_ambiente()
 	if sombras_dos_moveis:
@@ -109,3 +135,17 @@ func _criar_sombras() -> void:
 		oclusor.occluder = poligono
 		oclusor.position = forma.position
 		moveis.add_child(oclusor)
+
+
+## Montagem — cria um Seguidor para cada amigo que já está com a Bia.
+## Confere a cada quadro porque um amigo pode entrar no grupo no meio da fase.
+func _process(_delta: float) -> void:
+	if como_marina or sem_seguidores:
+		return
+	for nome in AMIGOS:
+		if not _seguidores.has(nome) and Historia.tem("seguindo:" + nome):
+			var s := Seguidor.new()
+			s.atraso = 32 * (_seguidores.size() + 1)   # cada amigo um pouco mais atrás
+			add_child(s)
+			s.preparar(bia, AMIGOS[nome])
+			_seguidores[nome] = s

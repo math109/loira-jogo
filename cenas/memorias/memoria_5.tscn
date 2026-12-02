@@ -1,0 +1,81 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/fases/fase.gd" id="1_fase"]
+[ext_resource type="Texture2D" path="res://assets/cenarios/banheiro_1998.png" id="2_fundo"]
+[ext_resource type="PackedScene" path="res://cenas/personagens/bia.tscn" id="3_bia"]
+[ext_resource type="AudioStream" path="res://assets/audio/ambiente/waterDrop.mp3" id="4_amb"]
+[ext_resource type="PackedScene" path="res://cenas/ui/hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/objetos/interagivel.gd" id="7_inter"]
+[ext_resource type="Script" path="res://scripts/objetos/porta.gd" id="8_porta"]
+[ext_resource type="Script" path="res://scripts/fases/entrada.gd" id="9_entrada"]
+[ext_resource type="Script" path="res://scripts/fases/recorte.gd" id="10_recorte"]
+[ext_resource type="Script" path="res://scripts/memorias/memoria_5.gd" id="x1"]
+
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Topo"]
+size = Vector2(640, 206)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Esquerda"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Direita"]
+size = Vector2(10, 428)
+
+[sub_resource type="RectangleShape2D" id="S_Paredes_Baixo"]
+size = Vector2(640, 76)
+
+[node name="Memoria5" type="Node2D"]
+script = ExtResource("x1")
+como_marina = true
+dialogo_ao_entrar = "res://dados/dialogos/memoria_5_chegada.json"
+
+[node name="Escuridao" type="CanvasModulate" parent="."]
+color = Color(0.82, 0.74, 0.6, 1)
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("2_fundo")
+centered = false
+
+[node name="Paredes" type="StaticBody2D" parent="."]
+
+[node name="Topo" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(320.0, 103.0)
+shape = SubResource("S_Paredes_Topo")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(5.0, 214.0)
+shape = SubResource("S_Paredes_Esquerda")
+
+[node name="Direita" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(635.0, 214.0)
+shape = SubResource("S_Paredes_Direita")
+
+[node name="Baixo" type="CollisionShape2D" parent="Paredes"]
+position = Vector2(320.0, 390.0)
+shape = SubResource("S_Paredes_Baixo")
+
+[node name="Moveis" type="StaticBody2D" parent="."]
+
+[node name="Interagiveis" type="Node2D" parent="."]
+
+[node name="Portas" type="Node2D" parent="."]
+
+[node name="Entradas" type="Node2D" parent="."]
+
+[node name="Recortes" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Sombra" type="Polygon2D" parent="."]
+position = Vector2(20, 350)
+color = Color(0, 0, 0, 0.55)
+polygon = PackedVector2Array(0, 0, 26, 0, 30, 6, -4, 6)
+
+[node name="Bia" parent="."instance=ExtResource("3_bia")]
+position = Vector2(102, 330)
+
+[node name="Ambiente" type="AudioStreamPlayer" parent="." groups=["som_em_loop"]]
+stream = ExtResource("4_amb")
+volume_db = -1.0
+autoplay = true
+bus = &"Music"
+
