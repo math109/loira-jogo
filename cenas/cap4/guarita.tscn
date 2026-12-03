@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://q4ldud77r505" path="res://assets/audio/sfx/56_radio_chiado.wav" id="s0"]
 [ext_resource type="Script" uid="uid://da7y7bpnpcfft" path="res://scripts/objetos/interagivel_condicional.gd" id="x1"]
 [ext_resource type="Script" uid="uid://d3ml6ru6wcocw" path="res://scripts/objetos/ao_completar.gd" id="x2"]
+[ext_resource type="Texture2D" path="res://assets/items/recorte_jornal.png" id="img_jornal"]
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_Topo"]
 size = Vector2(640, 212)
@@ -158,6 +159,10 @@ altura_do_aviso = 50.0
 
 [node name="Forma" type="CollisionShape2D" parent="Interagiveis/Jornal" unique_id=1007785495]
 shape = SubResource("A_Jornal")
+
+[node name="Desenho" type="Sprite2D" parent="Interagiveis/Jornal"]
+rotation = 0.3
+texture = ExtResource("img_jornal")
 
 [node name="Prego" type="Area2D" parent="Interagiveis" unique_id=1189782274]
 position = Vector2(395, 222)

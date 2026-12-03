@@ -17,6 +17,7 @@ Feito em **Godot 4.7** (renderer Compatibility).
 | Celular | Tab | Y |
 
 ## Organização
+- `PLANO.md` — o cronograma das aulas.
 - `aulas/` — uma explicação por aula, linha por linha.
 - `cenas/` — cenas do Godot (`.tscn`). `scripts/` — código (`.gd`).
 - `assets/` — cenários, personagens, itens, fontes e áudio (`musica`, `ambiente`, `sfx`).

@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://dqvpn2g22d0d0" path="res://scripts/objetos/aparece_com_flag.gd" id="x3"]
 [ext_resource type="Texture2D" uid="uid://gptlre41ymke" path="res://assets/personagens/loira.png" id="x4"]
 [ext_resource type="Script" uid="uid://bfpr3sl5rn4gs" path="res://scripts/efeitos/particulas.gd" id="x5"]
+[ext_resource type="Texture2D" path="res://assets/luz/halo.png" id="luz_halo"]
 
 [sub_resource type="RectangleShape2D" id="S_Paredes_Topo"]
 size = Vector2(640, 255)
@@ -131,6 +132,49 @@ altura_do_aviso = 70.0
 [node name="Forma" type="CollisionShape2D" parent="Interagiveis/Riscos" unique_id=1468449045]
 shape = SubResource("A_Riscos")
 
+[node name="Desenho" type="Node2D" parent="Interagiveis/Riscos"]
+script = ExtResource("x3")
+some = "fragmento:F19"
+
+[node name="BrilhoRiscos" type="PointLight2D" parent="Interagiveis/Riscos/Desenho"]
+position = Vector2(0, -22)
+color = Color(0.85, 0.9, 1, 1)
+energy = 0.8
+texture = ExtResource("luz_halo")
+texture_scale = 0.3
+
+[node name="Risco1" type="Polygon2D" parent="Interagiveis/Riscos/Desenho"]
+color = Color(0.92, 0.9, 0.85, 1)
+polygon = PackedVector2Array(-10, -30, -9, -30, -7, -14, -8, -14)
+
+[node name="Risco2" type="Polygon2D" parent="Interagiveis/Riscos/Desenho"]
+color = Color(0.92, 0.9, 0.85, 1)
+polygon = PackedVector2Array(-6, -31, -5, -31, -3, -15, -4, -15)
+
+[node name="Risco3" type="Polygon2D" parent="Interagiveis/Riscos/Desenho"]
+color = Color(0.92, 0.9, 0.85, 1)
+polygon = PackedVector2Array(-2, -30, -1, -30, 1, -16, 0, -16)
+
+[node name="Risco4" type="Polygon2D" parent="Interagiveis/Riscos/Desenho"]
+color = Color(0.92, 0.9, 0.85, 1)
+polygon = PackedVector2Array(-12, -22, 2, -24, 2, -23, -12, -21)
+
+[node name="Risco5" type="Polygon2D" parent="Interagiveis/Riscos/Desenho"]
+color = Color(0.92, 0.9, 0.85, 1)
+polygon = PackedVector2Array(5, -29, 6, -29, 7, -18, 6, -18)
+
+[node name="Risco6" type="Polygon2D" parent="Interagiveis/Riscos/Desenho"]
+color = Color(0.92, 0.9, 0.85, 1)
+polygon = PackedVector2Array(8, -28, 9, -28, 10, -17, 9, -17)
+
+[node name="Risco7" type="Polygon2D" parent="Interagiveis/Riscos/Desenho"]
+color = Color(0.92, 0.9, 0.85, 1)
+polygon = PackedVector2Array(11, -27, 12, -27, 12, -19, 11, -19)
+
+[node name="Risco8" type="Polygon2D" parent="Interagiveis/Riscos/Desenho"]
+color = Color(0.92, 0.9, 0.85, 1)
+polygon = PackedVector2Array(4, -22, 14, -26, 14, -25, 4, -21)
+
 [node name="Presilha" type="Area2D" parent="Interagiveis" unique_id=416339951]
 position = Vector2(110, 335)
 script = ExtResource("x1")
@@ -141,6 +185,33 @@ altura_do_aviso = 30.0
 
 [node name="Forma" type="CollisionShape2D" parent="Interagiveis/Presilha" unique_id=1190265688]
 shape = SubResource("A_Presilha")
+
+[node name="Desenho" type="Node2D" parent="Interagiveis/Presilha"]
+script = ExtResource("x3")
+some = "fragmento:F11"
+
+[node name="BrilhoPresilha" type="PointLight2D" parent="Interagiveis/Presilha/Desenho"]
+position = Vector2(0, 0)
+color = Color(1, 0.6, 0.78, 1)
+energy = 1.4
+texture = ExtResource("luz_halo")
+texture_scale = 0.25
+
+[node name="LacoEsq" type="Polygon2D" parent="Interagiveis/Presilha/Desenho"]
+color = Color(1, 0.45, 0.68, 1)
+polygon = PackedVector2Array(-8, -5, 0, 0, -8, 5)
+
+[node name="LacoDir" type="Polygon2D" parent="Interagiveis/Presilha/Desenho"]
+color = Color(1, 0.45, 0.68, 1)
+polygon = PackedVector2Array(8, -5, 0, 0, 8, 5)
+
+[node name="Presilha" type="Polygon2D" parent="Interagiveis/Presilha/Desenho"]
+color = Color(0.95, 0.85, 0.3, 1)
+polygon = PackedVector2Array(-7, -1, 7, -1, 7, 1, -7, 1)
+
+[node name="No" type="Polygon2D" parent="Interagiveis/Presilha/Desenho"]
+color = Color(0.75, 0.2, 0.42, 1)
+polygon = PackedVector2Array(-2, -2, 2, -2, 2, 2, -2, 2)
 
 [node name="CadernoSalvar" parent="Interagiveis" unique_id=983079922 instance=ExtResource("6_ibna5")]
 position = Vector2(600, 320)
